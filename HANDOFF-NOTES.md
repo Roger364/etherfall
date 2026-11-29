@@ -21,3 +21,8 @@ Point à relire en priorité : `cleanReply()` rejette une réponse qui contient 
 - `sanitizeHistory` traite `ARIA:` ligne par ligne avant de supprimer les retours à la ligne, et neutralise les balises `<etat_de_colonie>`.
 - Les retours anticipés de `localAnswer` passent par la même fonction de troncature que le chemin principal.
 - Le libellé « atterrisseur seul » est traduit, et les noms de structures du brief suivent la langue demandée.
+
+## Suite de la troisième revue
+
+- `sanitizeHistory` force désormais le rôle à `user` ou `assistant`, pour empêcher qu’un message `system` forgé atteigne le modèle.
+- Le marqueur d’état est neutralisé avec ou sans accent sur le `E` ; deux tests couvrent ces cas.
