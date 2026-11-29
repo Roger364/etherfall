@@ -159,10 +159,12 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 
 - [ ] `bun install --frozen-lockfile` réussit sans modifier le lockfile.
 - [ ] `bun run test:voice` → exit 0.
+- [ ] `bun run test:engine` → exit 0.
+- [ ] `bun run test:assistant` → exit 0.
 - [ ] `bun run check:i18n` → exit 0 (834 clés UI, 293 chaînes de contenu, 5 langues).
 - [ ] `bunx tsc --noEmit` → exit 0.
 - [ ] `bun run build` → exit 0 ; hash JS = `f856e621…a008` si la source n'a pas changé.
-- [ ] `bunx wrangler dev --port 8787` répond sur `/`, `/api/voice-config` et `/api/tts`.
+- [ ] `bunx wrangler dev --port 8787` répond sur `/`, `/api/voice-config`, `/api/ai-config` et `/api/tts`.
 
 ### 8.2 Smoke test sur le sous-domaine
 
