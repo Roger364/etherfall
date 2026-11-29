@@ -1,15 +1,11 @@
-# Notes de l’auteur — revue du déterminisme
+# Notes de l’auteur — revue de la sauvegarde
 
-Portée de cette étape : moteur de jeu uniquement — `src/game/engine.ts`, `rng.ts`, `contracts.ts`, `events.ts`, `types.ts` et `scripts/test-engine.ts`.
+Portée de cette étape : `src/game/engine.ts` (`isValidSave`, `loadGame`), `src/game/store.tsx` et `scripts/test-engine.ts`.
 
-Hors périmètre volontaire : `src/components/Cosmos.tsx` (étoiles décoratives), `src/game/audio.ts` (bruit de fond) et `src/components/Intro.tsx` (graine choisie par le joueur). Le hasard y est visuel ou d’entrée ; il ne doit pas être déterministe.
+Objectif : une sauvegarde corrompue ou partielle ne doit jamais figer le jeu sur un événement introuvable ; les valeurs dérivées sont recalculées au chargement ; la sauvegarde est vidée avant fermeture ou changement de visibilité, et immédiatement sur les états décisifs (event, finale, fin de partie).
 
-Vérification attendue : `bun run test:engine` contient désormais un test de rejeu sur 12 cycles avec la graine 42. Ce test échouait avant la modification (`nextEventIn` 37 contre 43, offres de contrat différentes).
+Hors périmètre volontaire : le déterminisme du moteur, déjà audité et validé à l’étape précédente, et les commits docs ajoutés par Hermes.
 
-Point à relire en priorité : les anciennes sauvegardes sans `rng` ni `idSeq` reçoivent une graine dérivée de `seed`, `sol` et `cycle`. Confirmer que cette migration ne casse pas la reprise ni la génération des offres.
+Vérification attendue : `bun run test:engine` couvre l’id d’événement inconnu, les nombres non finis, le clamp de la balise, le recalcul de la puissance, le rejet d’un id d’événement mal formé et la reprise d’une sauvegarde pré-RNG.
 
-## Corrections après la première revue
-
-- `loadGame()` conserve désormais l'`idSeq` persisté et prend aussi en compte les ids de toasts ; deux tests dédiés couvrent ces cas.
-- `randomPick()` lève une erreur explicite sur un pool vide au lieu de renvoyer `undefined` ; un test couvre ce cas.
-- Les deux chemins refusés de `upgrade()` utilisent désormais un brouillon au lieu de muter l'état d'entrée ; trois tests couvrent la pureté et le rejeu.
+Point à relire en priorité : `recompute(parsed)` est appelé en fin de chargement et écrase volontairement les caches dérivés (`power`, `jobs`, `eff`, `offline`) ; confirmer qu’aucune valeur sauvegardée utile n’est ainsi perdue.

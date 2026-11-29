@@ -21,6 +21,8 @@ const GameCtx = createContext<Ctx | null>(null);
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, () => loadGame() ?? createIntro());
+  const latestState = useRef(state);
+  latestState.current = state;
 
   const speed = state.speed;
   const missionPaused = isMissionDecision(state.mission.status);
@@ -38,9 +40,30 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.clearTimeout(saveTimer.current);
     if (state.status === 'intro') return;
+    const decisive = state.status !== 'playing' || Boolean(state.event) || Boolean(state.finale);
+    if (decisive) {
+      saveGame(state);
+      return;
+    }
     saveTimer.current = window.setTimeout(() => saveGame(state), 600);
     return () => window.clearTimeout(saveTimer.current);
   }, [state]);
+
+  useEffect(() => {
+    const flush = () => {
+      const current = latestState.current;
+      if (current.status !== 'intro') saveGame(current);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   // Dev-only inspection hook: lets the board and the simulation be debugged from the console.
   useEffect(() => {

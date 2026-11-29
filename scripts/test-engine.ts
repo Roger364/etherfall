@@ -129,5 +129,38 @@ assert(
   'rejected upgrade replays identically',
 );
 
+// Test 12: corrupted saves are repaired instead of freezing the game
+store[SAVE_KEY] = JSON.stringify({ ...s0, event: { id: 'event-that-does-not-exist' } });
+assert(loadGame()?.event === null, 'loadGame drops unknown event ids');
+clearSave();
+
+store[SAVE_KEY] = JSON.stringify({
+  ...s0,
+  speed: 99,
+  beaconProgress: 42,
+  resources: { ...s0.resources, metal: null },
+  stats: { built: 'bad', events: 3, cycles: 0, demolitions: 0 },
+  power: { produced: 999, demand: 999, load: 999 },
+});
+const repaired = loadGame();
+assert(repaired?.speed === 1, 'loadGame falls back to safe speed');
+assert(repaired?.beaconProgress === 6, 'loadGame clamps beacon progress');
+assert(repaired?.resources.metal === 0, 'loadGame repairs non-finite resources');
+assert(repaired?.stats.built === 0, 'loadGame repairs non-finite stats');
+assert(repaired?.power.produced === s0.power.produced, 'loadGame recomputes derived power');
+clearSave();
+
+store[SAVE_KEY] = JSON.stringify({ ...s0, event: { id: 7 } });
+assert(!isValidSave(JSON.parse(store[SAVE_KEY])), 'isValidSave rejects malformed event ids');
+clearSave();
+
+const legacySave = { ...s0 } as Record<string, unknown>;
+delete legacySave.rng;
+delete legacySave.idSeq;
+store[SAVE_KEY] = JSON.stringify(legacySave);
+const legacyLoaded = loadGame();
+assert(Number.isFinite(legacyLoaded?.rng) && (legacyLoaded?.idSeq ?? 0) >= 1, 'pre-RNG saves still load');
+clearSave();
+
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

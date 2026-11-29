@@ -5,6 +5,7 @@ import {
   MAX_LEVEL,
   OBJECTIVES,
   RESOURCES,
+  SPEEDS,
   TECH_MAP,
   TERRAIN,
   isDay,
@@ -80,6 +81,15 @@ export const SAVE_KEY = 'aetherfall.save.v3';
 export const VERSION = 3;
 
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+const finiteOr = (value: unknown, fallback: number): number =>
+  isFiniteNumber(value) ? value : fallback;
 
 const blank = (): Record<ResourceId, number> => ({
   metal: 0,
@@ -1273,17 +1283,16 @@ export function isValidSave(parsed: unknown): parsed is GameState {
   if (!parsed || typeof parsed !== 'object') return false;
   const s = parsed as Partial<GameState>;
   if (s.version !== VERSION) return false;
-  if (typeof s.seed !== 'number' || !Number.isFinite(s.seed)) return false;
-  if (typeof s.status !== 'string' || !['intro', 'playing', 'won', 'lost'].includes(s.status)) return false;
-  if (s.status === 'intro') return false;
-  if (!s.tiles || typeof s.tiles !== 'object') return false;
-  if (Object.keys(s.tiles).length === 0) return false;
+  if (!isFiniteNumber(s.seed)) return false;
+  if (s.status !== 'playing' && s.status !== 'won' && s.status !== 'lost') return false;
+  if (!s.tiles || typeof s.tiles !== 'object' || Object.keys(s.tiles).length === 0) return false;
   if (!s.resources || typeof s.resources !== 'object') return false;
-  if (typeof s.population !== 'number' || !Number.isFinite(s.population)) return false;
-  if (typeof s.sol !== 'number' || !Number.isFinite(s.sol)) return false;
-  if (typeof s.cycle !== 'number' || !Number.isFinite(s.cycle)) return false;
-  if (!Array.isArray(s.techs)) return false;
+  if (!isFiniteNumber(s.population) || s.population < 0) return false;
+  if (!isFiniteNumber(s.sol) || s.sol < 1) return false;
+  if (!isFiniteNumber(s.cycle)) return false;
+  if (!isStringArray(s.techs)) return false;
   if (!Array.isArray(s.log)) return false;
+  if (s.event != null && (!s.event || typeof s.event.id !== 'string')) return false;
   return true;
 }
 
@@ -1310,7 +1319,11 @@ export function loadGame(): GameState | null {
       typeof parsed.runId === 'string' && parsed.runId
         ? parsed.runId
         : `legacy-${parsed.seed}-${parsed.sol}-${parsed.cycle}`;
-    parsed.event = parsed.event ?? null;
+    const savedEventId = parsed.event?.id;
+    parsed.event =
+      savedEventId && EVENTS.some((event) => event.id === savedEventId)
+        ? { id: savedEventId }
+        : null;
     parsed.threat = parsed.threat ?? null;
     parsed.storyFlags = Array.isArray(parsed.storyFlags)
       ? parsed.storyFlags.filter((flag): flag is string => typeof flag === 'string')
@@ -1323,6 +1336,66 @@ export function loadGame(): GameState | null {
         : parsed.status === 'won'
           ? 'escape'
           : null;
+    // Migration and damage control: older saves lack rng/idSeq, and a corrupted
+    // save must never leave the UI waiting on a modal that cannot render.
+    parsed.status = parsed.status === 'won' || parsed.status === 'lost' ? parsed.status : 'playing';
+    parsed.speed = Object.keys(SPEEDS).map(Number).includes(parsed.speed) ? parsed.speed : 1;
+    parsed.population = Math.max(0, Math.floor(finiteOr(parsed.population, 0)));
+    parsed.popCap = Math.max(parsed.population, Math.floor(finiteOr(parsed.popCap, parsed.population)));
+    parsed.morale = clamp(finiteOr(parsed.morale, 60), 0, 100);
+    parsed.moraleTarget = clamp(finiteOr(parsed.moraleTarget, parsed.morale), 0, 100);
+    parsed.hunger = Math.max(0, finiteOr(parsed.hunger, 0));
+    parsed.growth = Math.max(0, finiteOr(parsed.growth, 0));
+    parsed.sol = Math.max(1, Math.floor(finiteOr(parsed.sol, 1)));
+    parsed.cycle = clamp(Math.floor(finiteOr(parsed.cycle, 0)), 0, CYCLES_PER_SOL - 1);
+    parsed.nextEventIn = Math.max(1, Math.floor(finiteOr(parsed.nextEventIn, 44)));
+    parsed.beaconProgress = clamp(Math.floor(finiteOr(parsed.beaconProgress, 0)), 0, 6);
+    for (const res of RESOURCES) parsed.resources[res.id] = finiteOr(parsed.resources[res.id], 0);
+    clampResources(parsed.resources);
+    if (!parsed.deltas || typeof parsed.deltas !== 'object') parsed.deltas = blank();
+    for (const res of RESOURCES) parsed.deltas[res.id] = finiteOr(parsed.deltas[res.id], 0);
+    parsed.techs = isStringArray(parsed.techs)
+      ? parsed.techs.filter((id) => Boolean(TECH_MAP[id]))
+      : [];
+    parsed.objectives = isStringArray(parsed.objectives)
+      ? parsed.objectives.filter((id) => OBJECTIVES.some((objective) => objective.id === id))
+      : [];
+    parsed.eventHistory = isStringArray(parsed.eventHistory) ? parsed.eventHistory : [];
+    parsed.daily = typeof parsed.daily === 'string' ? parsed.daily : null;
+    parsed.selection = typeof parsed.selection === 'string' ? parsed.selection : null;
+    parsed.buildMode =
+      typeof parsed.buildMode === 'string' && BUILDINGS[parsed.buildMode] ? parsed.buildMode : null;
+    parsed.offline = Math.max(0, finiteOr(parsed.offline, 0));
+    parsed.eff = parsed.eff && typeof parsed.eff === 'object' ? parsed.eff : {};
+    if (!parsed.power || typeof parsed.power !== 'object') {
+      parsed.power = { produced: 0, demand: 0, load: 0 };
+    }
+    if (!parsed.jobs || typeof parsed.jobs !== 'object') {
+      parsed.jobs = { total: 0, filled: 0 };
+    }
+    parsed.stats = {
+      built: Math.max(0, finiteOr(parsed.stats?.built, 0)),
+      events: Math.max(0, finiteOr(parsed.stats?.events, 0)),
+      cycles: Math.max(0, finiteOr(parsed.stats?.cycles, 0)),
+      demolitions: Math.max(0, finiteOr(parsed.stats?.demolitions, 0)),
+    };
+    parsed.modifiers = Array.isArray(parsed.modifiers)
+      ? parsed.modifiers.filter(
+          (modifier) =>
+            modifier &&
+            typeof modifier === 'object' &&
+            typeof modifier.id === 'string' &&
+            isFiniteNumber(modifier.cycles),
+        )
+      : [];
+    parsed.threat =
+      parsed.threat &&
+      typeof parsed.threat === 'object' &&
+      typeof parsed.threat.id === 'string' &&
+      typeof parsed.threat.kind === 'string' &&
+      isFiniteNumber(parsed.threat.dueSol)
+        ? parsed.threat
+        : null;
     parsed.crewOrders = normalizeCrewOrders(parsed.crewOrders);
     parsed.mission = normalizeMission(parsed);
     parsed.doctrine =
@@ -1358,10 +1431,12 @@ export function loadGame(): GameState | null {
               : parsed.daily
                 ? []
                 : makeOffers(parsed),
-          completed: savedContracts.completed ?? 0,
-          failed: savedContracts.failed ?? 0,
+          completed: Math.max(0, finiteOr(savedContracts.completed, 0)),
+          failed: Math.max(0, finiteOr(savedContracts.failed, 0)),
         }
       : createContractBoard(parsed);
+    if (parsed.event) parsed.finale = null;
+    recompute(parsed);
     return parsed;
   } catch {
     return null;
