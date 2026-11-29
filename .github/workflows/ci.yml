@@ -32,7 +32,9 @@ jobs:
       - run: bun run build
       - name: Vérifier les empreintes du build
         run: |
+          rows="$(bun -e 'const r = await Bun.file("build.ref.json").json(); if (!Array.isArray(r.assets) || r.assets.length === 0) process.exit(1); for (const a of r.assets) console.log(`${a.sha256}\t${a.path}`);')"
+          test -n "$rows"
           while IFS=$'\t' read -r sha path; do
             test -f "$path"
             echo "$sha  $path" | sha256sum --check --status
-          done < <(jq -r '.assets[] | [.sha256, .path] | @tsv' build.ref.json)
+          done <<< "$rows"
