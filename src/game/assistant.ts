@@ -73,15 +73,16 @@ export function sanitizeHistory(history: ChatMsg[], depth: number): ChatMsg[] {
   return history.slice(-depth).map((message) => ({
     role: message.role,
     content: message.content
-      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .replace(/^ARIA\s*[:：]\s*/gim, '')
+      .replace(/<\/?etat_de_colonie>/gi, '[etat]')
       .replace(/\bSYSTEM\s*:/gi, '[system]')
       .replace(/ÉTAT DE LA COLONIE\s*:/gi, '[etat]')
-      .replace(/^ARIA\s*[:：]\s*/i, '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
       .slice(0, 500),
   }));
 }
 
-function cleanReply(raw: string, settings: AriaTextSettings): string {
+export function cleanReply(raw: string, settings: AriaTextSettings): string {
   const stripped = raw
     .replace(/^ARIA\s*[:：]\s*/i, '')
     .replace(/\*\*(.*?)\*\*/g, '$1')
@@ -90,7 +91,11 @@ function cleanReply(raw: string, settings: AriaTextSettings): string {
     .trim();
   if (
     settings.loreStrict &&
-    /Tu es ARIA|RÈGLES DU JEU|Always reply in|ÉTAT DE LA COLONIE|<\/?etat_de_colonie>/i.test(stripped)
+    (/^Tu es ARIA,/im.test(stripped) ||
+      /^RÈGLES DU JEU:/im.test(stripped) ||
+      /^Always reply in /im.test(stripped) ||
+      /^ÉTAT DE LA COLONIE:/im.test(stripped) ||
+      /<\/?etat_de_colonie>/i.test(stripped))
   ) {
     throw new Error('Prompt leaked into reply');
   }
@@ -142,7 +147,10 @@ function alerts(s: GameState, lang: Lang = getLang()): string[] {
 export function buildBrief(s: GameState, lang: Lang = getLang()): string {
   const next = OBJECTIVES.find((o) => !s.objectives.includes(o.id));
   const built = Object.values(s.tiles)
-    .map((tile) => (tile.building ? BUILDINGS[tile.building]?.name : null))
+    .map((tile) => {
+      const name = tile.building ? BUILDINGS[tile.building]?.name : null;
+      return name ? trIn(lang, name) : null;
+    })
     .filter((n): n is string => Boolean(n));
   const shown = built.length > 12 ? `${built.slice(0, 12).join(', ')}, …` : built.join(', ');
   const res = RESOURCES.map(
@@ -155,7 +163,7 @@ export function buildBrief(s: GameState, lang: Lang = getLang()): string {
 POPULATION ${s.population}/${s.popCap} · ${tIn(lang, 'right.morale').toUpperCase()} ${Math.round(s.morale)}% · ${tIn(lang, 'tile.jobs').toUpperCase()} ${s.jobs.filled}/${s.jobs.total} · ${tIn(lang, 'left.defense').toUpperCase()} ${fmt(s.defense)}
 ${tIn(lang, 'tile.energy').toUpperCase()}: ${fmt(s.power.produced)} / ${fmt(s.power.demand)} · ${signed(s.power.produced - s.power.demand)}
 ${tIn(lang, 'left.resources').toUpperCase()}: ${res}
-${tIn(lang, 'right.structures').toUpperCase()}: ${shown || 'atterrisseur seul'} · ${tIn(lang, 'right.breakthroughs').toUpperCase()} ${s.techs.length}/${TECHS.length} · ${tIn(lang, 'left.directives').toUpperCase()} ${s.objectives.length}/${OBJECTIVES.length}
+${tIn(lang, 'right.structures').toUpperCase()}: ${shown || tIn(lang, 'aria.onlyCore')} · ${tIn(lang, 'right.breakthroughs').toUpperCase()} ${s.techs.length}/${TECHS.length} · ${tIn(lang, 'left.directives').toUpperCase()} ${s.objectives.length}/${OBJECTIVES.length}
 ${tIn(lang, 'overlay.current').toUpperCase()}: ${next ? `${trIn(lang, next.title)} — ${trIn(lang, next.hint)}` : tIn(lang, 'aria.allDone')}
 ALERTES: ${urgent.length ? urgent.join(' ') : tIn(lang, 'aria.urgentNone')}`;
 }
@@ -287,11 +295,16 @@ export function localAnswer(
     : t('aria.local.noThreat');
   const tech = cheapestTech(s);
   const techLine = tech ? t('aria.local.techNext', { name: tr(tech.name), cost: tech.cost }) : '';
+  const finish = (text: string): string => {
+    const words = text.replace(/\s+/g, ' ').trim().split(/\s+/);
+    if (words.length <= settings.maxWords) return words.join(' ');
+    return `${words.slice(0, settings.maxWords).join(' ').replace(/[ ,;:.]+$/, '')}…`;
+  };
 
   if (INTENT.thanks.test(q)) {
-    return t('aria.local.thanks', { next: nextShort }).replace(/\s+/g, ' ').trim();
+    return finish(t('aria.local.thanks', { next: nextShort }));
   }
-  if (INTENT.greeting.test(q)) return greet(s);
+  if (INTENT.greeting.test(q)) return finish(greet(s));
 
   let intent: string;
   let body: string;
@@ -424,11 +437,7 @@ export function localAnswer(
   if (tail && answer.length < 340 && settings.detail !== 'bref') {
     answer = `${answer} ${tail}`.replace(/\s+/g, ' ').trim();
   }
-  const words = answer.split(/\s+/);
-  if (words.length > settings.maxWords) {
-    answer = `${words.slice(0, settings.maxWords).join(' ').replace(/[ ,;:.]+$/, '')}…`;
-  }
-  return answer;
+  return finish(answer);
 }
 
 export async function askAria(

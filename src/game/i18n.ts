@@ -2033,6 +2033,13 @@ const UI: Record<string, UIRow> = {
     'Alle Direktiven sind erfüllt.',
     'Todas las directivas están completadas.',
   ],
+  'aria.onlyCore': [
+    'atterrisseur seul',
+    'lander only',
+    'solo atterratore',
+    'nur Lander',
+    'solo aterrizador',
+  ],
   'aria.helpTail': [
     'Demandez-moi l’énergie, l’eau, la nourriture, la recherche, la défense ou la balise pour un point précis.',
     'Ask me about power, water, food, research, defence or the beacon for specifics.',

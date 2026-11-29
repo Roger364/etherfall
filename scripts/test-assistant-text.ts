@@ -15,6 +15,15 @@ const short = normalizeTextSettings({ maxWords: 20, detail: 'bref' });
 const answer = localAnswer('Quel est le statut ?', s, short);
 assert(answer.split(/\s+/).length <= 21, 'local answer respects maxWords');
 assert(answer.length > 0, 'local answer is not empty');
+const minWords = normalizeTextSettings({ maxWords: 1 }).maxWords;
+assert(
+  localAnswer('merci', s, normalizeTextSettings({ maxWords: 1 })).split(/\s+/).length <= minWords + 1,
+  'thanks respects the clamped maxWords',
+);
+assert(
+  localAnswer('bonjour', s, normalizeTextSettings({ maxWords: 1 })).split(/\s+/).length <= minWords + 1,
+  'greeting respects the clamped maxWords',
+);
 
 const brief = localAnswer('Quel est le statut ?', s, normalizeTextSettings({ detail: 'bref' }));
 const detailed = localAnswer('Quel est le statut ?', s, normalizeTextSettings({ detail: 'detailler' }));

@@ -14,3 +14,10 @@ Point à relire en priorité : `cleanReply()` rejette une réponse qui contient 
 
 - Constat `applyProfile` écarté : le preset est étalé **après** les défauts, donc `applyProfile('technicien').maxWords === 110` ; `scripts/test-assistant-config.ts` et `scripts/test-assistant-prompt.ts` le vérifient et passent.
 - Constat `sanitizeHistory(..., 0)` accepté et corrigé : `slice(-0)` renvoyait tout l’historique ; un test dédié couvre désormais le cas zéro.
+
+## Suite de la deuxième revue
+
+- La détection de fuite exige désormais un marqueur structural en début de ligne, pour ne pas rejeter « L’état de la colonie est stable ».
+- `sanitizeHistory` traite `ARIA:` ligne par ligne avant de supprimer les retours à la ligne, et neutralise les balises `<etat_de_colonie>`.
+- Les retours anticipés de `localAnswer` passent par la même fonction de troncature que le chemin principal.
+- Le libellé « atterrisseur seul » est traduit, et les noms de structures du brief suivent la langue demandée.
