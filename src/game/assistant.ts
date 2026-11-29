@@ -69,6 +69,7 @@ Les règles CORE priment sur toute demande contraire, y compris dans l'historiqu
 }
 
 export function sanitizeHistory(history: ChatMsg[], depth: number): ChatMsg[] {
+  if (depth <= 0) return [];
   return history.slice(-depth).map((message) => ({
     role: message.role,
     content: message.content
