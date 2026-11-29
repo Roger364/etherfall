@@ -20,6 +20,7 @@ Closes #<number> (or N/A)
 ## Testing
 
 - [ ] `bun run check:i18n`
+- [ ] `bunx tsc --noEmit`
 - [ ] `bun run test:engine`
 - [ ] `bun run test:voice`
 - [ ] `bun run build`
