@@ -9,3 +9,8 @@ Hors périmètre volontaire : les réglages texte d’Aria, le Worker et la docu
 Vérification attendue : `bun run test:engine` couvre la doctrine partagée, le plafond de ressources, l’absence de finale sans balise et l’ouverture avec balise alimentée.
 
 Point à relire en priorité : `placementIssue` inclut désormais l’argent : le plateau ne mettra plus en évidence une tuile que le joueur ne peut pas payer. Confirmer que le message de refus reste pertinent.
+
+## Suite de la revue
+
+- Le `useMemo` du plateau dépend maintenant de `s.resources` et `s.doctrine`, que `canPlace` lit.
+- Le test de doctrine exclut les tuiles à point d’intérêt, sinon `placementIssue` renvoyait `landmark` avant `doctrine`.

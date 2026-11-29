@@ -345,7 +345,7 @@ export function Board() {
         );
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tiles, s.selection, s.buildMode, s.eff, s.techs, s.tiles],
+    [tiles, s.selection, s.buildMode, s.eff, s.techs, s.tiles, s.resources, s.doctrine],
   );
 
   return (

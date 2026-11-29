@@ -198,7 +198,7 @@ clearSave();
 // Test 14: shared placement rules and clamped rewards
 const doctrineDef = Object.values(BUILDINGS).find((def) => def.requiresDoctrine);
 const freeKey = Object.keys(s0.tiles).find(
-  (key) => !s0.tiles[key].building && s0.tiles[key].terrain !== 'rift',
+  (key) => !s0.tiles[key].building && s0.tiles[key].terrain !== 'rift' && !s0.tiles[key].landmark,
 );
 if (doctrineDef && freeKey) {
   const wrongDoctrine = {
