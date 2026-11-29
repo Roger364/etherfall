@@ -25,7 +25,7 @@ import { ASR_SHORT_SOURCE } from './voice-fixtures';
 
 const ORIGIN = (
   process.env.VOICE_PROOF_BASE ||
-  'https://therfall-colonie-xylos-9-r0zy7b.freebuff.site'
+  'https://etherfall.bissestudio.ch'
 ).replace(/\/$/, '');
 const AUDIO = process.env.ASR_SHORT_AUDIO || 'evidence/aria-asr-short.mp3';
 const REPORT = process.env.ASR_SHORT_REPORT || 'evidence/asr-short-capture.json';

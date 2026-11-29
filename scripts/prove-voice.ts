@@ -24,7 +24,7 @@ import { AB_SOURCE, LONG_SOURCE, RICH_SOURCE } from './voice-fixtures';
 
 const ORIGIN = (
   process.env.VOICE_PROOF_BASE ||
-  'https://therfall-colonie-xylos-9-r0zy7b.freebuff.site'
+  'https://etherfall.bissestudio.ch'
 ).replace(/\/$/, '');
 const REPORT = process.env.VOICE_PROOF_OUT || 'evidence/voice-automation-proof.json';
 const AB_DIR = 'evidence/voice-ab';

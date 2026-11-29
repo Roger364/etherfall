@@ -18,7 +18,7 @@ import { ASR_SHORT_SOURCE, LEXICON_SOURCE, LONG_SOURCE } from './voice-fixtures'
 
 const ORIGIN = (
   process.env.VOICE_PROOF_BASE ||
-  'https://therfall-colonie-xylos-9-r0zy7b.freebuff.site'
+  'https://etherfall.bissestudio.ch'
 ).replace(/\/$/, '');
 const UNIT_SOURCE = 'Ferrite. Cristal. Énergie. Ferrite et cristal.';
 const UNIT_AUDIO = 'evidence/aria-asr-units.mp3';

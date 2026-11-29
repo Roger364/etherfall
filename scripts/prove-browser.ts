@@ -27,7 +27,7 @@ import { LONG_SOURCE, RESUME_LINE, SHORT_LINE } from './voice-fixtures';
 
 const ORIGIN = (
   process.env.VOICE_PROOF_BASE ||
-  'https://therfall-colonie-xylos-9-r0zy7b.freebuff.site'
+  'https://etherfall.bissestudio.ch'
 ).replace(/\/$/, '');
 const REPORT = process.env.BROWSER_PROOF_OUT || 'evidence/browser-voice-proof.json';
 const LOG = process.env.BROWSER_PROOF_LOG || 'evidence/browser-voice-proof.log';
