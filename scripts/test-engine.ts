@@ -107,5 +107,27 @@ let emptyPoolThrew = false;
 try { randomPick(s0, []); } catch { emptyPoolThrew = true; }
 assert(emptyPoolThrew, 'randomPick rejects empty pools');
 
+// Test 11: a rejected upgrade never mutates the input state
+const baseState = startGame(11);
+const firstKey = Object.keys(baseState.tiles)[0];
+const maxed = {
+  ...baseState,
+  tiles: {
+    ...baseState.tiles,
+    [firstKey]: { ...baseState.tiles[firstKey], building: 'habitat', level: 3 },
+  },
+};
+const beforeSeq = maxed.idSeq;
+const beforeToasts = maxed.toasts.length;
+const firstUpgrade = reducer(maxed, { type: 'upgrade', key: firstKey });
+const secondUpgrade = reducer(maxed, { type: 'upgrade', key: firstKey });
+assert(maxed.idSeq === beforeSeq, 'upgrade leaves input idSeq untouched');
+assert(maxed.toasts.length === beforeToasts, 'upgrade leaves input toasts untouched');
+assert(
+  firstUpgrade.idSeq === secondUpgrade.idSeq &&
+    JSON.stringify(firstUpgrade.toasts) === JSON.stringify(secondUpgrade.toasts),
+  'rejected upgrade replays identically',
+);
+
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

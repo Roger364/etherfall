@@ -12,3 +12,4 @@ Point à relire en priorité : les anciennes sauvegardes sans `rng` ni `idSeq` r
 
 - `loadGame()` conserve désormais l'`idSeq` persisté et prend aussi en compte les ids de toasts ; deux tests dédiés couvrent ces cas.
 - `randomPick()` lève une erreur explicite sur un pool vide au lieu de renvoyer `undefined` ; un test couvre ce cas.
+- Les deux chemins refusés de `upgrade()` utilisent désormais un brouillon au lieu de muter l'état d'entrée ; trois tests couvrent la pureté et le rejeu.

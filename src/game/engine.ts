@@ -884,13 +884,15 @@ function upgrade(s0: GameState, key: string): GameState {
   if (!tile || !def || def.upgradable === false) return s0;
   const level = levelOf(tile);
   if (level >= MAX_LEVEL) {
-    toast(s0, t('toast.maxLevel'), 'info');
-    return s0;
+    const s = draftState(s0);
+    toast(s, t('toast.maxLevel'), 'info');
+    return s;
   }
   const cost = upgradeCost(def, level);
   if (!canPay(s0.resources, cost)) {
-    toast(s0, t('toast.poorUpgrade'), 'bad');
-    return s0;
+    const s = draftState(s0);
+    toast(s, t('toast.poorUpgrade'), 'bad');
+    return s;
   }
   const s = draftState(s0);
   const undo = { ...s0, lastUndo: null };
