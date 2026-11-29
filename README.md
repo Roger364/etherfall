@@ -22,3 +22,7 @@ MIT — see [LICENSE](LICENSE).
 ## Security
 
 See [SECURITY.md](SECURITY.md).
+
+## Contact
+
+contact@bissestudio.ch
