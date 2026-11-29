@@ -1,16 +1,11 @@
-# Notes de l’auteur — revue du durcissement HTTP et du bundle
+# Notes de l’auteur — revue du repli daily et de la limite distribuée
 
-Portée : `public/_headers`, `index.html`, `wrangler.jsonc`, `vite.config.ts`, `build.ref.json`, `docs/CLOUDFLARE.md`, `docs/INTEGRATION.md`, `docs/PERFORMANCE.md`, `docs/VOICE.md`, `.github/workflows/ci.yml`.
+Portée : `src/game/assistant.ts`, `scripts/test-assistant-text.ts`, `docs/AI-TEXT.md`, `build.ref.json` et les docs de build (`CLOUDFLARE`, `INTEGRATION`, `PERFORMANCE`, `VOICE`).
 
-Objectif : headers HTTP de sécurité (CSP exacte, HSTS, nosniff, referrer, permissions), observabilité Cloudflare activée, séparation React/application pour supprimer le warning Vite, metadata SEO de base, et références de build recalculées sur les trois assets réels.
+Objectif : garantir l’équité des daily challenges en interdisant tout appel LLM dès que `state.daily` est posé, puis documenter la règle Cloudflare de limitation de débit à poser côté dashboard (hors dépôt).
 
-Hors périmètre volontaire : le code de jeu, le modèle Aria, le Worker chat et les tests, déjà audités.
+Hors périmètre volontaire : le code de jeu, le Worker, l’UI et la CI, déjà audités. Le hash du bundle a été recalculé après cette modification.
 
-Vérification attendue : `bun run build` produit `react-BdZgHC1P.js`, `index-BIH1tvbb.js` et `style-B8HIwzB2.css` avec les hashes de `build.ref.json` ; la CI itère sur les trois assets.
+Vérification attendue : `bun run test:assistant` contient `daily challenge forces a local answer` ; `bun run build` produit `index-BnWf5ypH.js` dont le SHA-256 est `48dd65d189c268232e5830709982ecc77bf8b22b75acdced889086a14b9fda19`.
 
-Point à relire en priorité : la CSP HTTP et la CSP meta se cumulent ; confirmer que l’intersection reste compatible avec l’application (Google Fonts, Hugging Face, same-origin, blob/media). La limitation de débit reste en mémoire par isolate : non traitée ici.
-
-## Suite de la revue
-
-- La CI vérifie d’abord avec Bun que `assets` est un tableau non vide : un `build.ref.json` invalide fait maintenant échouer le job au lieu d’être avalé par une boucle vide. Aucune dépendance à `jq`, absent de l’environnement local.
-- `Permissions-Policy` ferme aussi le micro : aucun flux `getUserMedia`/`MediaRecorder` n’existe dans l’application livrée.
+Point à relire en priorité : `askAria()` refuse la requête en daily, donc l’UI passe dans son `catch` et affiche `localAnswer()` avec le badge `local`. Confirmer que ce badge n’est pas trompeur pour le joueur.

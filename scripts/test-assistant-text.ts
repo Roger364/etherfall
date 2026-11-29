@@ -1,5 +1,5 @@
 import { applyProfile, normalizeTextSettings } from '../src/game/assistantConfig';
-import { localAnswer } from '../src/game/assistant';
+import { askAria, localAnswer } from '../src/game/assistant';
 import { startGame } from '../src/game/engine';
 
 let failures = 0;
@@ -36,6 +36,14 @@ assert(first === second, 'local answer is deterministic for a given profile');
 const calm = localAnswer('Bonjour', s, normalizeTextSettings({ tone: 'calme' }));
 const playful = localAnswer('Bonjour', s, normalizeTextSettings({ tone: 'joueur' }));
 assert(typeof calm === 'string' && typeof playful === 'string', 'all tones produce text');
+
+let dailyBlocked = false;
+try {
+  await askAria([], { ...s, daily: 'daily-42' } as typeof s, 'fr', normalizeTextSettings(null));
+} catch {
+  dailyBlocked = true;
+}
+assert(dailyBlocked, 'daily challenge forces a local answer');
 
 console.log(failures === 0 ? '\nASSISTANT TEXT OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

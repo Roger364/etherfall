@@ -88,7 +88,7 @@ Le build doit produire :
 ```text
 dist/index.html
 dist/assets/react-BdZgHC1P.js
-dist/assets/index-BIH1tvbb.js
+dist/assets/index-BnWf5ypH.js
 dist/assets/style-B8HIwzB2.css
 dist/aria/*.jpg
 ```
@@ -96,8 +96,8 @@ dist/aria/*.jpg
 Vérification du hash de référence :
 
 ```bash
-sha256sum dist/assets/index-BIH1tvbb.js
-# 40c1bff7adcc5b818f4d40e0a6269f5438c5130aa3fd575fe5aebfa2d837c585
+sha256sum dist/assets/index-BnWf5ypH.js
+# 48dd65d189c268232e5830709982ecc77bf8b22b75acdced889086a14b9fda19
 ```
 
 Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
@@ -170,7 +170,7 @@ curl -fsS -D /tmp/etherfall-tts.headers \
   -o /tmp/etherfall-tts.mp3
 
 sha256sum /tmp/etherfall-tts.mp3
-curl -fsS "$HOST/assets/index-BIH1tvbb.js" | sha256sum
+curl -fsS "$HOST/assets/index-BnWf5ypH.js" | sha256sum
 ```
 
 Contrôles :
@@ -178,7 +178,7 @@ Contrôles :
 - `200` HTML sur `/` ; `content-type: text/html`.
 - `200` JSON sur `/api/voice-config`.
 - `200` audio sur `/api/tts`, `X-TTS-Voice: fr-FR-DeniseNeural`, `X-TTS-Chars` exact, corps > 1 000 octets.
-- Le hash de l'asset JS servi = `40c1bff7…c585`.
+- Le hash de l'asset JS servi = `48dd65d1…da19`.
 - Certificat TLS valide ; pas de redirection vers `workers.dev`.
 - `curl -I` ne montre pas de `cf-mitigated: challenge`.
 

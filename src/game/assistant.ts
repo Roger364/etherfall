@@ -446,7 +446,9 @@ export async function askAria(
   lang: Lang = getLang(),
   settings: AriaTextSettings = normalizeTextSettings(null),
 ): Promise<string> {
-  if (!settings.enabled) throw new Error('AI disabled');
+  // A daily challenge must stay identical for every player: their personal
+  // text settings cannot change the advice they receive.
+  if (!settings.enabled || Boolean(s.daily)) throw new Error('AI disabled');
   if (Date.now() < chatUnavailableUntil) throw new Error('API fallback');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 22000);

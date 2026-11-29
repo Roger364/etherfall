@@ -3,7 +3,7 @@
 ## Bundle (build de référence)
 
 - `dist/assets/react-BdZgHC1P.js` : 141 614 B (45,44 KB gzip), SHA-256 `02650a84…75d5`.
-- `dist/assets/index-BIH1tvbb.js` : 464 870 B (151,72 KB gzip), SHA-256 `40c1bff7…c585`.
+- `dist/assets/index-BnWf5ypH.js` : 464 879 B (151,73 KB gzip), SHA-256 `48dd65d1…da19`.
 - `dist/assets/style-B8HIwzB2.css` : 76 929 B (16,20 KB gzip).
 - `manualChunks` sépare React de l’application : plus aucun chunk > 500 kB, chargement initial total ≈ 213 KB gzip avec la CSS.
 - Piste suivante si nécessaire : lazy-load de `Cosmos`, `Board` et `Overlays`, et self-hosting des polices.

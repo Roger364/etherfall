@@ -75,7 +75,7 @@ Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si ell
 - `historyDepth=0` supprimant tout l’historique, malgré le piège `slice(-0)`.
 - `cleanReply()` rejette une réponse contenant un marqueur structurel du prompt quand `loreStrict` est vrai, sans rejeter une phrase légitime comme « L’état de la colonie est stable ».
 - Le Worker borne `max_tokens` à 80–320, `temperature` à 0–1, 12 messages hors système et 4 000 caractères par message.
-- Rate limiting : 20 requêtes chat/min par IP dans le Worker. Ce compteur reste local à un isolate ; une limite distribuée est prévue à l’étape suivante.
+- Rate limiting local : 20 requêtes chat/min par IP dans le Worker. Ce compteur reste local à un isolate ; la règle distribuée recommandée est décrite en §9.
 
 ## 7. Tests
 
@@ -85,11 +85,29 @@ bun run check:i18n       # 834 clés UI, 5 langues
 bun run build
 ```
 
-Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite et la longueur des réponses locales.
+Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite, la longueur des réponses locales et le repli forcé en daily challenge.
 
 ## 8. Limites connues
 
 - Le rate limiting est en mémoire par isolate : contournable à l’échelle du edge.
 - Aucun budget global de dépense ni dashboard de taux de repli pour l’instant.
 - La validation du lore est structurelle (marqueurs, rôles, longueur) ; elle ne garantit pas qu’un chiffre inventé sera détecté.
-- Le mode daily challenge n’impose pas encore `enabled=false` : l’équité entre joueurs n’est donc pas garantie si un joueur modifie ses réglages.
+- En daily challenge, `askAria()` refuse tout appel réseau dès que `state.daily` est posé : les réglages personnels ne changent pas les conseils reçus. Le repli local reste identique pour tous les joueurs.
+
+## 9. Limite de débit distribuée recommandée
+
+Le compteur du Worker (`chatRateLimit`) est une première ligne de défense, mais il vit dans un isolate et peut contourner la limite à l’échelle du edge. Ajouter dans le dashboard Cloudflare, sur le zone `etherfall.bissestudio.ch` :
+
+```text
+Rule name: etherfall-chat-20-per-min
+Expression: (http.request.path eq "/api/chat" and http.request.method eq "POST")
+Action: Block
+Rate: 20 requests / 1 minute / IP
+```
+
+Puis, dans l’observabilité :
+- alerte si le taux de `X-Chat-Fallback` dépasse 20 % sur 10 minutes ;
+- alerte si la latence p95 de `/api/chat` dépasse 8 s ;
+- retenue de 100 % des traces Worker (`head_sampling_rate: 1`, déjà activé dans `wrangler.jsonc`).
+
+Cette règle est volontairement décrite et non appliquée ici : elle dépend du compte Cloudflare et ne doit pas être modifiée depuis le dépôt sans accord de Ro.
