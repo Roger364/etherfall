@@ -26,3 +26,4 @@ Point à relire en priorité : `cleanReply()` rejette une réponse qui contient 
 
 - `sanitizeHistory` force désormais le rôle à `user` ou `assistant`, pour empêcher qu’un message `system` forgé atteigne le modèle.
 - Le marqueur d’état est neutralisé avec ou sans accent sur le `E` ; deux tests couvrent ces cas.
+- Le garde-fou de `cleanReply()` utilise la même regex insensible aux accents, pour rejeter aussi la forme non accentée d’une fuite de prompt.

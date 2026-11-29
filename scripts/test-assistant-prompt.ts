@@ -76,6 +76,13 @@ try {
   leakRejected = true;
 }
 assert(leakRejected, 'actual prompt leak is rejected');
+let unaccentedLeakRejected = false;
+try {
+  cleanReply('ETAT DE LA COLONIE: données fictives', defaults);
+} catch {
+  unaccentedLeakRejected = true;
+}
+assert(unaccentedLeakRejected, 'unaccented prompt leak is rejected');
 
 console.log(failures === 0 ? '\nASSISTANT PROMPT OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

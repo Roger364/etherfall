@@ -94,7 +94,7 @@ export function cleanReply(raw: string, settings: AriaTextSettings): string {
     (/^Tu es ARIA,/im.test(stripped) ||
       /^RÈGLES DU JEU:/im.test(stripped) ||
       /^Always reply in /im.test(stripped) ||
-      /^ÉTAT DE LA COLONIE:/im.test(stripped) ||
+      /^[EÉÈÊË]TAT\s+DE\s+LA\s+COLONIE:/im.test(stripped) ||
       /<\/?etat_de_colonie>/i.test(stripped))
   ) {
     throw new Error('Prompt leaked into reply');
