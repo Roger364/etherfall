@@ -28,4 +28,5 @@ evidence/voice-ab/
 
 # Temp
 *.tmp
-"
+"HANDOFF.md
+tests/audits/
