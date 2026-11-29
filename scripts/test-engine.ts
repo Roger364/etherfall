@@ -1,5 +1,6 @@
-import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, VERSION } from '../src/game/engine';
+import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, SAVE_KEY, VERSION } from '../src/game/engine';
 import { createIntro } from '../src/game/engine';
+import { randomPick } from '../src/game/rng';
 import type { Action } from '../src/game/types';
 
 // Minimal localStorage mock for bun
@@ -79,6 +80,32 @@ function replay(seed: number, actions: Action[]) {
 const ticks: Action[] = Array.from({ length: 12 }, () => ({ type: 'tick' }));
 assert(startGame(42).runId === startGame(42).runId, 'runId deterministic for same seed');
 assert(replay(42, ticks) === replay(42, ticks), 'same seed and actions replay identically');
+
+// Test 8: reloading keeps the persisted id cursor
+const seqState = startGame(7);
+store[SAVE_KEY] = JSON.stringify({
+  ...seqState,
+  log: [{ id: 2, sol: 1, text: 'old', kind: 'info' }],
+  toasts: [],
+  idSeq: 50,
+});
+assert(loadGame()?.idSeq === 50, 'loadGame preserves persisted idSeq');
+clearSave();
+
+// Test 9: toast ids also advance the cursor
+store[SAVE_KEY] = JSON.stringify({
+  ...seqState,
+  log: [],
+  toasts: [{ id: 60, text: 'old', kind: 'info' }],
+  idSeq: 50,
+});
+assert(loadGame()?.idSeq === 61, 'loadGame accounts for toast ids');
+clearSave();
+
+// Test 10: an empty random pool fails loudly instead of returning undefined
+let emptyPoolThrew = false;
+try { randomPick(s0, []); } catch { emptyPoolThrew = true; }
+assert(emptyPoolThrew, 'randomPick rejects empty pools');
 
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

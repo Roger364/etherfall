@@ -7,3 +7,8 @@ Hors périmètre volontaire : `src/components/Cosmos.tsx` (étoiles décoratives
 Vérification attendue : `bun run test:engine` contient désormais un test de rejeu sur 12 cycles avec la graine 42. Ce test échouait avant la modification (`nextEventIn` 37 contre 43, offres de contrat différentes).
 
 Point à relire en priorité : les anciennes sauvegardes sans `rng` ni `idSeq` reçoivent une graine dérivée de `seed`, `sol` et `cycle`. Confirmer que cette migration ne casse pas la reprise ni la génération des offres.
+
+## Corrections après la première revue
+
+- `loadGame()` conserve désormais l'`idSeq` persisté et prend aussi en compte les ids de toasts ; deux tests dédiés couvrent ces cas.
+- `randomPick()` lève une erreur explicite sur un pool vide au lieu de renvoyer `undefined` ; un test couvre ce cas.

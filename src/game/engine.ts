@@ -1292,10 +1292,13 @@ export function loadGame(): GameState | null {
     const parsed = JSON.parse(raw) as GameState;
     if (!isValidSave(parsed)) return null;
     // Continue ids after the restored log so React keys never collide.
-    const restoredIds = (parsed.log ?? [])
-      .map((entry) => Number(entry?.id))
-      .filter((id) => Number.isFinite(id));
-    parsed.idSeq = Math.max(1, ...restoredIds, 0) + 1;
+    const restoredIds = [
+      ...(parsed.log ?? []).map((entry) => Number(entry?.id)),
+      ...(parsed.toasts ?? []).map((toast) => Number(toast?.id)),
+    ].filter((id) => Number.isFinite(id));
+    const persistedSeq = Number(parsed.idSeq);
+    const baseSeq = Number.isFinite(persistedSeq) ? Math.floor(persistedSeq) : 1;
+    parsed.idSeq = Math.max(baseSeq, 1, ...restoredIds.map((id) => id + 1));
     parsed.rng = Number.isFinite(parsed.rng)
       ? parsed.rng >>> 0
       : ((parsed.seed ^ Math.imul(parsed.sol, 2654435761) ^ parsed.cycle) >>> 0) || 1;

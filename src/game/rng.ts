@@ -20,5 +20,6 @@ export function randomInt(s: GameState, maxExclusive: number): number {
 }
 
 export function randomPick<T>(s: GameState, values: readonly T[]): T {
+  if (values.length === 0) throw new Error('randomPick: empty pool');
   return values[randomInt(s, values.length)];
 }
