@@ -1,17 +1,11 @@
-# Notes de l’auteur — revue de la sauvegarde
+# Notes de l’auteur — revue du modèle et du prompt d’Aria
 
-Portée de cette étape : `src/game/engine.ts` (`isValidSave`, `loadGame`), `src/game/store.tsx` et `scripts/test-engine.ts`.
+Portée : `src/game/assistantConfig.ts` (nouveau), `src/game/assistant.ts`, `scripts/test-assistant-*.ts`, `package.json`.
 
-Objectif : une sauvegarde corrompue ou partielle ne doit jamais figer le jeu sur un événement introuvable ; les valeurs dérivées sont recalculées au chargement ; la sauvegarde est vidée avant fermeture ou changement de visibilité, et immédiatement sur les états décisifs (event, finale, fin de partie).
+Objectif : rendre le texte d’Aria configurable sans jamais rendre le noyau de lore négociable. `CORE` reste codé en dur ; `STYLE` dérive des réglages ; l’état de jeu est délimité comme donnée ; l’historique est nettoyé et borné.
 
-Hors périmètre volontaire : le déterminisme du moteur, déjà audité et validé à l’étape précédente, et les commits docs ajoutés par Hermes.
+Hors périmètre volontaire : l’interface de réglage, les clés i18n, le Worker et la CI —ils viennent aux sous-étapes suivantes.
 
-Vérification attendue : `bun run test:engine` couvre l’id d’événement inconnu, les nombres non finis, le clamp de la balise, le recalcul de la puissance, le rejet d’un id d’événement mal formé et la reprise d’une sauvegarde pré-RNG.
+Vérification attendue : `bun run test:assistant` couvre les bornes, les profils, le rejet des modèles libres, la présence du CORE, le marquage des données, le nettoyage de l’historique, la langue explicite du brief et la longueur des réponses locales.
 
-Point à relire en priorité : `recompute(parsed)` est appelé en fin de chargement et écrase volontairement les caches dérivés (`power`, `jobs`, `eff`, `offline`) ; confirmer qu’aucune valeur sauvegardée utile n’est ainsi perdue.
-
-## Corrections après la première revue
-
-- `isValidSave` n’interdit plus les valeurs réparables par `loadGame` (population, sol, cycle, techs) ; les tests vérifient la réparation.
-- Les modifiers sans `effect` et le contrat actif corrompu sont filtrés au chargement ; deux tests couvrent ces cas.
-- `flush()` annule le timer débouncé avant d’écrire, pour éviter qu’un ancien état n’écrase la sauvegarde finale.
+Point à relire en priorité : `cleanReply()` rejette une réponse qui contient des marqueurs du prompt système quand `loreStrict` est vrai ; confirmer que cela ne supprime pas des réponses légitimes.
