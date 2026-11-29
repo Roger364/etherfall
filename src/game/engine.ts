@@ -13,6 +13,7 @@ import {
   upgradeCost,
 } from './data';
 import { DIRS, tileKey } from './hex';
+import { randomInt } from './rng';
 import { generateMap } from './map';
 import { EVENTS, pickEvent } from './events';
 import { LANDMARKS } from './landmarks';
@@ -78,9 +79,6 @@ import type {
 export const SAVE_KEY = 'aetherfall.save.v3';
 export const VERSION = 3;
 
-let seq = 1;
-const nextId = () => seq++;
-
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 const blank = (): Record<ResourceId, number> => ({
@@ -93,12 +91,12 @@ const blank = (): Record<ResourceId, number> => ({
 });
 
 function log(s: GameState, text: string, kind: LogKind = 'info') {
-  s.log.push({ id: nextId(), sol: s.sol, text, kind });
+  s.log.push({ id: s.idSeq++, sol: s.sol, text, kind });
   if (s.log.length > 90) s.log = s.log.slice(-90);
 }
 
 function toast(s: GameState, text: string, kind: 'good' | 'bad' | 'info' = 'info') {
-  s.toasts.push({ id: nextId(), text, kind });
+  s.toasts.push({ id: s.idSeq++, text, kind });
   if (s.toasts.length > 4) s.toasts = s.toasts.slice(-4);
 }
 
@@ -120,6 +118,8 @@ export function createIntro(): GameState {
   return {
     version: VERSION,
     seed: 0,
+    rng: 1,
+    idSeq: 1,
     runId: 'intro',
     status: 'intro',
     tiles: {},
@@ -176,7 +176,6 @@ export function startGame(
   difficulty: Difficulty = 'normal',
 ): GameState {
   // Every run starts its own counters, including log/toast ids.
-  seq = 1;
   const settings = difficultyFor(difficulty);
   const tiles = generateMap(seed);
   const core = tileKey(0, 0);
@@ -184,7 +183,9 @@ export function startGame(
   const s: GameState = {
     ...createIntro(),
     seed,
-    runId: `${seed}-${Date.now().toString(36)}-${seq}`,
+    rng: seed >>> 0,
+    idSeq: 1,
+    runId: `${seed}-${daily ?? 'run'}-1`,
     status: 'playing',
     mission: createMission('first-breath', 1, seed),
     tiles,
@@ -725,13 +726,13 @@ function tick(prev: GameState): GameState {
   if (s.nextEventIn <= 0 && (s.stats.cycles > 16 || firstContact)) {
     const ev = firstContact
       ? EVENTS.find((entry) => entry.id === 'first-contact') ??
-        pickEvent(s.eventHistory, s.storyFlags, s.doctrine)
-      : pickEvent(s.eventHistory, s.storyFlags, s.doctrine);
+        pickEvent(s)
+      : pickEvent(s);
     s.lastUndo = null;
     s.event = { id: ev.id };
     recordArchiveEvent(ev.id);
     s.nextEventIn = Math.round(
-      (36 + Math.floor(Math.random() * 24)) *
+      (36 + randomInt(s, 24)) *
         settings.eventInterval *
         (missionSettings?.eventInterval ?? 1),
     );
@@ -1252,11 +1253,12 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, toasts: state.toasts.filter((t) => t.id !== action.id) };
     case 'undo':
       return state.lastUndo ? { ...state.lastUndo, lastUndo: null } : state;
-    case 'restart':
-      return startGame(Math.floor(Math.random() * 1_000_000), null, state.difficulty);
+    case 'restart': {
+      const nextSeed = (Math.imul(state.seed, 1664525) + 1013904223 + state.idSeq) >>> 0;
+      return startGame(nextSeed, null, state.difficulty);
+    }
     case 'menu':
       clearSave();
-      seq = 1;
       return createIntro();
     default:
       return state;
@@ -1290,7 +1292,13 @@ export function loadGame(): GameState | null {
     const parsed = JSON.parse(raw) as GameState;
     if (!isValidSave(parsed)) return null;
     // Continue ids after the restored log so React keys never collide.
-    seq = Math.max(seq, ...(parsed.log ?? []).map((entry) => entry.id), 0) + 1;
+    const restoredIds = (parsed.log ?? [])
+      .map((entry) => Number(entry?.id))
+      .filter((id) => Number.isFinite(id));
+    parsed.idSeq = Math.max(1, ...restoredIds, 0) + 1;
+    parsed.rng = Number.isFinite(parsed.rng)
+      ? parsed.rng >>> 0
+      : ((parsed.seed ^ Math.imul(parsed.sol, 2654435761) ^ parsed.cycle) >>> 0) || 1;
     parsed.toasts = [];
     parsed.lastUndo = null;
     parsed.runId =
