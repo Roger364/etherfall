@@ -1,6 +1,8 @@
-import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, SAVE_KEY, VERSION } from '../src/game/engine';
+import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, grantResources, recompute, SAVE_KEY, VERSION } from '../src/game/engine';
 import { createIntro } from '../src/game/engine';
 import { randomPick } from '../src/game/rng';
+import { placementIssue } from '../src/game/placement';
+import { BUILDINGS, CAPS } from '../src/game/data';
 import type { Action } from '../src/game/types';
 
 // Minimal localStorage mock for bun
@@ -192,6 +194,46 @@ store[SAVE_KEY] = JSON.stringify({
 const contractLoaded = loadGame();
 assert(contractLoaded?.contracts.active === null, 'loadGame drops corrupt active contract');
 clearSave();
+
+// Test 14: shared placement rules and clamped rewards
+const doctrineDef = Object.values(BUILDINGS).find((def) => def.requiresDoctrine);
+const freeKey = Object.keys(s0.tiles).find(
+  (key) => !s0.tiles[key].building && s0.tiles[key].terrain !== 'rift',
+);
+if (doctrineDef && freeKey) {
+  const wrongDoctrine = {
+    ...s0,
+    doctrine: doctrineDef.requiresDoctrine === 'orbital' ? 'xeno' : 'orbital',
+  } as typeof s0;
+  assert(
+    placementIssue(wrongDoctrine, doctrineDef.id, freeKey) === 'doctrine',
+    'shared placement rule enforces doctrine',
+  );
+}
+const capped = startGame(43);
+capped.resources.metal = CAPS.metal;
+grantResources(capped, { metal: 999 });
+assert(capped.resources.metal === CAPS.metal, 'grantResources clamps caps');
+
+const noBeacon = { ...s0, beaconProgress: 6, finale: null, event: null } as typeof s0;
+assert(reducer(noBeacon, { type: 'tick' }).finale === null, 'finale requires a live beacon');
+const beaconTile = s0.tiles['1,0'];
+const solarTile = s0.tiles['0,1'];
+if (beaconTile && solarTile && beaconTile.terrain !== 'rift' && solarTile.terrain !== 'rift') {
+  const withBeacon = {
+    ...s0,
+    beaconProgress: 6,
+    finale: null,
+    event: null,
+    tiles: {
+      ...s0.tiles,
+      '1,0': { ...beaconTile, building: 'beacon', level: 1 },
+      '0,1': { ...solarTile, building: 'solar_array', level: 3 },
+    },
+  } as typeof s0;
+  recompute(withBeacon);
+  assert(reducer(withBeacon, { type: 'tick' }).finale === 'choice', 'finale opens when beacon is powered');
+}
 
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);
