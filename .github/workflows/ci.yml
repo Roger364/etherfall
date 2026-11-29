@@ -17,6 +17,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test:voice
       - run: bun run test:engine
+      - run: bun run test:assistant
       - run: bun run check:i18n
       - run: bunx tsc --noEmit
       - run: bun run build

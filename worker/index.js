@@ -14,6 +14,24 @@ const ARIA_VOICE = 'fr-FR-DeniseNeural';
 const KOKORO_MAX_CHARS = 300;
 const KOKORO_TIMEOUT_MS = 30000;
 const PENDROKAR_HOST = 'pendrokar-kokoro-tts.hf.space';
+const AI_MODELS = ['openai-fast'];
+const AI_TEXT_DEFAULTS = {
+  enabled: true,
+  profile: 'conseiller',
+  tone: 'calme',
+  style: 'tactique',
+  detail: 'standard',
+  language: 'auto',
+  maxSentences: 3,
+  maxWords: 60,
+  maxTokens: 200,
+  temperature: 0.7,
+  historyDepth: 8,
+  loreStrict: true,
+  offline: 'local',
+  retryMs: 50000,
+  modelProfile: 'openai-fast',
+};
 
 function nativeKokoro({ host, voice, locale, provider, label, upstream }) {
   return {
@@ -1299,6 +1317,23 @@ function voiceConfig() {
   );
 }
 
+function aiConfig() {
+  return new Response(
+    JSON.stringify({
+      version: 1,
+      models: AI_MODELS,
+      defaults: AI_TEXT_DEFAULTS,
+    }),
+    {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    },
+  );
+}
+
 // The anonymous Pollinations tier allows one reply every 45 s per egress IP.
 // Quota failures become a local answer, and the client retries after 50 s.
 async function chat(request, env) {
@@ -1318,8 +1353,40 @@ async function chat(request, env) {
   }
   const declared = Number(request.headers.get('Content-Length') || '0');
   if (declared > 20000) return new Response('Chat payload too large', { status: 413 });
-  const body = await request.text();
-  if (!body || body.length > 20000) return new Response('Invalid chat payload', { status: 400 });
+  const rawBody = await request.text();
+  if (!rawBody || rawBody.length > 20000) return new Response('Invalid chat payload', { status: 400 });
+
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return new Response('Invalid chat JSON', { status: 400 });
+  }
+  if (!payload || typeof payload !== 'object' || !Array.isArray(payload.messages)) {
+    return new Response('Invalid chat messages', { status: 400 });
+  }
+  if (typeof payload.model !== 'string' || !AI_MODELS.includes(payload.model)) {
+    return new Response('Model not allowed', { status: 400 });
+  }
+  const clampNumber = (value, fallback, min, max) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  };
+  payload.temperature = clampNumber(payload.temperature, 0.7, 0, 1);
+  payload.max_tokens = Math.round(clampNumber(payload.max_tokens, 200, 80, 320));
+  const cleanMessages = payload.messages
+    .filter((message) => message && typeof message === 'object' && typeof message.content === 'string')
+    .map((message) => ({
+      role:
+        message.role === 'system' ? 'system' : message.role === 'assistant' ? 'assistant' : 'user',
+      content: message.content.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 4000),
+    }));
+  const systemMessages = cleanMessages.filter((message) => message.role === 'system').slice(0, 1);
+  const chatMessages = cleanMessages.filter((message) => message.role !== 'system').slice(-12);
+  payload.messages = [...systemMessages, ...chatMessages];
+  if (!payload.messages.length) return new Response('No usable chat messages', { status: 400 });
+  const body = JSON.stringify(payload);
+  if (body.length > 20000) return new Response('Chat payload too large', { status: 413 });
 
   const fallback = (reason) =>
     new Response(JSON.stringify({ fallback: true }), {
@@ -1360,6 +1427,9 @@ async function chat(request, env) {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
+        'X-Chat-Model': payload.model,
+        'X-Chat-Tokens': String(payload.max_tokens),
+        'X-Chat-Messages': String(payload.messages.length),
       },
     });
   } catch (error) {
@@ -1458,6 +1528,9 @@ export default {
     }
     if (url.pathname === '/api/voice-config') {
       return voiceConfig();
+    }
+    if (url.pathname === '/api/ai-config') {
+      return aiConfig();
     }
     if (!env.ASSETS) {
       return new Response('Assets binding unavailable', { status: 500 });

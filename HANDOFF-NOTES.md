@@ -1,15 +1,11 @@
-# Notes de l’auteur — revue de l’interface de configuration texte
+# Notes de l’auteur — revue du Worker, de la CI et de la documentation
 
-Portée : `src/components/Assistant.tsx` et `src/game/i18n.ts`.
+Portée : `worker/index.js`, `vite.config.ts`, `.github/workflows/ci.yml`, `docs/AI-TEXT.md`.
 
-Objectif : exposer les réglages déjà validés (profil, ton, style, détail, langue, longueur, créativité, interrupteur IA, lore strict) dans le panneau d’ARIA, avec un test local sans réseau et un accusé de réception accessible.
+Objectif : le Worker ne relaie plus aveuglément le corps client — il valide le modèle contre une allowlist, borne température/tokens/historique/taille des messages, normalise les rôles et ajoute des en-têtes d’observation. Il expose aussi `GET /api/ai-config` pour les valeurs par défaut. La CI exécute désormais `test:assistant`.
 
-Hors périmètre volontaire : le modèle de configuration, le prompt et les tests associés, déjà audités ; le Worker et la CI viennent à la sous-étape suivante.
+Hors périmètre volontaire : le modèle de configuration, le prompt et l’interface, déjà audités.
 
-Vérification attendue : `bun run build` et `bun run check:i18n` passent ; le nombre de clés UI passe de 804 à 834, toutes en 5 langues.
+Vérification attendue : `node --check worker/index.js`, `bun run build`, `bun run test:engine`, `bun run test:assistant`, `bun run test:voice`, `bun run check:i18n` — tous verts.
 
-Point à relire en priorité : le bouton « Tester localement » ajoute un message `local: true` au journal ; confirmer qu’aucun appel réseau n’est déclenché et que le badge local reste honnête.
-
-## Suite de la revue
-
-- Le sélecteur de profil utilise désormais `aria.textProfile` ; `aria.textTitle` sert de titre au panneau.
+Point à relire en priorité : le Worker accepte un message `system` venant du client (c’est le prompt CORE/STYLE construit côté navigateur). Confirmer que la limite à un seul message système et le filtrage des rôles empêchent un client hostile d’ajouter des instructions système multiples.
