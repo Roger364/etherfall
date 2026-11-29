@@ -28,4 +28,6 @@ evidence/voice-ab/
 
 # Temp
 *.tmp
-"
+"HANDOFF.md
+tests/audits/
+.kilo/.mask-count

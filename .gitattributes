@@ -1,0 +1,4 @@
+run-audit.sh text eol=lf
+generate-handoff.sh text eol=lf
+tests/check-workflow.sh text eol=lf
+.kilo/** text eol=lf
