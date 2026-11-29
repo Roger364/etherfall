@@ -1,5 +1,4 @@
 import type { Doctrine, GameState, LogKind, StoryChainId } from './types';
-import { randomPick } from './rng';
 
 export interface EventChoice {
   label: string;
@@ -461,16 +460,20 @@ function chainReady(event: GameEvent, history: string[], flags: string[], doctri
 }
 
 /** Story beats take priority when the previous choice opened the next door. */
-export function pickEvent(s: GameState): GameEvent {
-  const nextBeat = EVENTS.filter((e) =>
-    chainReady(e, s.eventHistory, s.storyFlags, s.doctrine),
-  ).sort((a, b) => (b.chain?.stage ?? 0) - (a.chain?.stage ?? 0))[0];
+export function pickEvent(
+  history: string[],
+  flags: string[] = [],
+  doctrine: Doctrine | null = null,
+): GameEvent {
+  const nextBeat = EVENTS.filter((e) => chainReady(e, history, flags, doctrine)).sort(
+    (a, b) => (b.chain?.stage ?? 0) - (a.chain?.stage ?? 0),
+  )[0];
   if (nextBeat) return nextBeat;
 
   const randomPool = EVENTS.filter((e) => !e.once && !e.chain);
-  const unseen = randomPool.filter((e) => !s.eventHistory.includes(e.id));
+  const unseen = randomPool.filter((e) => !history.includes(e.id));
   const pool = unseen.length ? unseen : randomPool;
-  return randomPick(s, pool);
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 export function storyChainOf(eventId: string | null): StoryChainId | null {

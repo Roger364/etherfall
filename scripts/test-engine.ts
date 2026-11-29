@@ -1,6 +1,5 @@
 import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, VERSION } from '../src/game/engine';
 import { createIntro } from '../src/game/engine';
-import type { Action } from '../src/game/types';
 
 // Minimal localStorage mock for bun
 const store: Record<string, string> = {};
@@ -57,28 +56,6 @@ clearSave();
 // Test 6: menu resets
 const menu = reducer(s0, { type: 'menu' });
 assert(menu.status === 'intro', 'menu resets to intro');
-
-// Test 7: identical seeds and actions replay identically
-function replay(seed: number, actions: Action[]) {
-  let state = startGame(seed);
-  for (const action of actions) state = reducer(state, action);
-  return JSON.stringify({
-    runId: state.runId,
-    rng: state.rng,
-    idSeq: state.idSeq,
-    nextEventIn: state.nextEventIn,
-    event: state.event?.id ?? null,
-    offers: state.contracts.offers.map((offer) => offer.id),
-    log: state.log.map((entry) => [entry.id, entry.text]),
-    resources: state.resources,
-    sol: state.sol,
-    cycle: state.cycle,
-    stats: state.stats,
-  });
-}
-const ticks: Action[] = Array.from({ length: 12 }, () => ({ type: 'tick' }));
-assert(startGame(42).runId === startGame(42).runId, 'runId deterministic for same seed');
-assert(replay(42, ticks) === replay(42, ticks), 'same seed and actions replay identically');
 
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);
