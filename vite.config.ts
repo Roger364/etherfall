@@ -29,7 +29,15 @@ function directVoiceConfig(): Plugin {
 
 export default defineConfig({
   plugins: [react(), directVoiceConfig()],
-  build: { target: 'es2020', cssCodeSplit: false },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        manualChunks: { react: ['react', 'react-dom'] },
+      },
+    },
+  },
   server: {
     proxy: {
       '/api/tts': {

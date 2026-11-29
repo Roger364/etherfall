@@ -1,6 +1,16 @@
 {
-  "js": "dist/assets/index-BW9y4V9Z.js",
-  "jsSha256": "f856e621bb29883c71812e0fc9bb015f51f6f8c0fe08f50d078197226a008113",
-  "css": "dist/assets/style-B8HIwzB2.css",
-  "cssSha256": "25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8"
+  "assets": [
+    {
+      "path": "dist/assets/react-BdZgHC1P.js",
+      "sha256": "02650a84e54a06322b948e2ac3f425984b3b9a8f12b29b0a1f4758c0e82175d5"
+    },
+    {
+      "path": "dist/assets/index-BIH1tvbb.js",
+      "sha256": "40c1bff7adcc5b818f4d40e0a6269f5438c5130aa3fd575fe5aebfa2d837c585"
+    },
+    {
+      "path": "dist/assets/style-B8HIwzB2.css",
+      "sha256": "25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8"
+    }
+  ]
 }

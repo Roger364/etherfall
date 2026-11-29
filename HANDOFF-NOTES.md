@@ -1,16 +1,11 @@
-# Notes de l’auteur — revue des correctifs de gameplay
+# Notes de l’auteur — revue du durcissement HTTP et du bundle
 
-Portée : `src/game/placement.ts` (nouveau), `src/game/engine.ts`, `src/components/Board.tsx`, `scripts/test-engine.ts`.
+Portée : `public/_headers`, `index.html`, `wrangler.jsonc`, `vite.config.ts`, `build.ref.json`, `docs/CLOUDFLARE.md`, `docs/INTEGRATION.md`, `docs/PERFORMANCE.md`, `docs/VOICE.md`, `.github/workflows/ci.yml`.
 
-Objectif : une tuile mise en évidence sur le plateau ne peut plus être refusée par le réducteur ; toutes les récompenses passent par un octroi borné ; la finale exige une balise encore présente et alimentée.
+Objectif : headers HTTP de sécurité (CSP exacte, HSTS, nosniff, referrer, permissions), observabilité Cloudflare activée, séparation React/application pour supprimer le warning Vite, metadata SEO de base, et références de build recalculées sur les trois assets réels.
 
-Hors périmètre volontaire : les réglages texte d’Aria, le Worker et la documentation de build, déjà audités. Les hashes de build seront régénérés en fin d’étape 5, ces changements modifiant le bundle.
+Hors périmètre volontaire : le code de jeu, le modèle Aria, le Worker chat et les tests, déjà audités.
 
-Vérification attendue : `bun run test:engine` couvre la doctrine partagée, le plafond de ressources, l’absence de finale sans balise et l’ouverture avec balise alimentée.
+Vérification attendue : `bun run build` produit `react-BdZgHC1P.js`, `index-BIH1tvbb.js` et `style-B8HIwzB2.css` avec les hashes de `build.ref.json` ; la CI itère sur les trois assets.
 
-Point à relire en priorité : `placementIssue` inclut désormais l’argent : le plateau ne mettra plus en évidence une tuile que le joueur ne peut pas payer. Confirmer que le message de refus reste pertinent.
-
-## Suite de la revue
-
-- Le `useMemo` du plateau dépend maintenant de `s.resources` et `s.doctrine`, que `canPlace` lit.
-- Le test de doctrine exclut les tuiles à point d’intérêt, sinon `placementIssue` renvoyait `landmark` avant `doctrine`.
+Point à relire en priorité : la CSP HTTP et la CSP meta se cumulent ; confirmer que l’intersection reste compatible avec l’application (Google Fonts, Hugging Face, same-origin, blob/media). La limitation de débit reste en mémoire par isolate : non traitée ici.

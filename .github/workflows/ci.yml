@@ -32,11 +32,7 @@ jobs:
       - run: bun run build
       - name: Vérifier les empreintes du build
         run: |
-          js="$(jq -r .js build.ref.json)"
-          js_sha="$(jq -r .jsSha256 build.ref.json)"
-          css="$(jq -r .css build.ref.json)"
-          css_sha="$(jq -r .cssSha256 build.ref.json)"
-          test -f "$js"
-          test -f "$css"
-          echo "$js_sha  $js" | sha256sum --check --status
-          echo "$css_sha  $css" | sha256sum --check --status
+          while IFS=$'\t' read -r sha path; do
+            test -f "$path"
+            echo "$sha  $path" | sha256sum --check --status
+          done < <(jq -r '.assets[] | [.sha256, .path] | @tsv' build.ref.json)
