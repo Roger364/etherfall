@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-28",
+  "app": "http://127.0.0.1:5173/",
+  "service": {
+    "name": "Kokoro TTS on the public Mowdep Hugging Face Space",
+    "url": "https://huggingface.co/spaces/Mowdep/kokoro-french",
+    "endpoint": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+    "voice": "ff_siwis",
+    "language": "fr-FR",
+    "account": "none",
+    "apiKey": "none",
+    "format": "RIFF/WAVE PCM 16-bit mono 24000 Hz"
+  },
+  "rootCauseAndFix": {
+    "symptom": "The direct Kokoro request returned HTTP 400: There was an error parsing the body.",
+    "cause": "The current Gradio build on the Space rejects the valid JSON payload when the request Content-Type has no charset parameter.",
+    "fix": "src/game/voice.ts now sends Content-Type: application/json; charset=utf-8 for the direct submit.",
+    "verifiedBeforeFix": "HTTP 400 with application/json",
+    "verifiedAfterFix": "HTTP 200, event id returned, SSE complete event, WAV downloaded"
+  },
+  "activationPlayback": {
+    "action": "Voice was toggled off and back on from the ARIA panel; ARIA spoke 'Voix IA activée, commandant.'",
+    "network": [
+      {
+        "method": "OPTIONS",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/673aed0fde3342a8803e9de6a407b6d9",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/27d0e688c1a29beaeb5c36a66c34323f38d8a20b0795045ec824d06f661cb71d/audio.wav",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:5173/9a7b8911-cb40-47d3-bc9b-915d1f75134c",
+        "status": 206,
+        "type": "Media"
+      }
+    ],
+    "audioElement": {
+      "provider": "kokoro-fr-space-direct",
+      "voice": "ff_siwis",
+      "playback": "ended",
+      "durationSeconds": 2.9,
+      "speechSynthesisSpeaking": false
+    },
+    "savedAudio": {
+      "path": "evidence/aria-kokoro-fr-activation.wav",
+      "bytes": 139308,
+      "sampleRate": 24000,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 2.9,
+      "rms": 4802,
+      "peak": 32767
+    }
+  },
+  "conversationPlayback": {
+    "question": "Quel est l'état du réseau ?",
+    "reply": "Commandant, le réseau est stable : l’énergie produit 4,5 par cycle et la consommation est nulle, soit un surplus de 4,5. L’atterrisseur Aurore est le seul bâtiment indiqué ; aucun extracteur n’est encore relié, donc aucune extraction n’est en cours.",
+    "network": [
+      {
+        "method": "POST",
+        "url": "https://text.pollinations.ai/openai",
+        "status": 200,
+        "note": "Existing text assistant request; not the voice service."
+      },
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/70480b2366db4489a06f27fdab88c520",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/b838eea774a374c231712d51286dd9a79fbb10044ac517bc48c26d5cb17907cf/audio.wav",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:5173/cdea8d27-a085-4787-930b-841a8f294014",
+        "status": 206,
+        "type": "Media"
+      }
+    ],
+    "observedWhilePlaying": {
+      "provider": "kokoro-fr-space-direct",
+      "voice": "ff_siwis",
+      "playback": "playing",
+      "currentTimeSeconds": 5.57,
+      "durationSeconds": 14.89,
+      "paused": false,
+      "readyState": 4,
+      "speechSynthesisSpeaking": false
+    },
+    "savedAudio": {
+      "path": "evidence/aria-kokoro-fr-live.wav",
+      "sampleRate": 24000,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 14.89,
+      "rms": 4109,
+      "peak": 32767
+    }
+  },
+  "fallback": {
+    "simulation": "window.fetch was temporarily made to reject every request to mowdep-kokoro-french.hf.space, then the ARIA voice was toggled off and back on.",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:5173/api/tts?voice=fr-FR-DeniseNeural&rate=1.00&q=Voix%20intelligence%20artificielle%20activ%C3%A9e%2C%20commandant.",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:5173/b5911271-2499-4110-b958-5799ea5a364d",
+        "status": 206,
+        "type": "Media"
+      }
+    ],
+    "audioElement": {
+      "provider": "microsoft-edge-neural",
+      "voice": "fr-FR-DeniseNeural",
+      "playback": "ended",
+      "durationSeconds": 3.94
+    },
+    "ui": {
+      "state": "VOIX DE SECOURS",
+      "statusNote": null,
+      "console": "No console errors; only a Vite hot-update debug line was present."
+    },
+    "result": "The UI stayed functional, no uncaught error appeared, no error message was shown, and the Edge fallback audio played."
+  },
+  "deployment": {
+    "siteId": "b7f3e2c4-9a1d-4c6e-8f2b-3d5a7c9e1b4f",
+    "buildAsset": "assets/index-Brd46fNp.js",
+    "preview": {
+      "url": "https://therfall-colonie-xylos-9-r0zy7b-preview.freebuff.site",
+      "requestId": "aetherfall-preview-voice-20261128-01",
+      "receipt": "8354f8c5-be4b-400a-a43d-e430f323de1d",
+      "receiptState": "succeeded",
+      "published": true,
+      "deployedAt": "2026-11-28T20:12:23.777Z",
+      "voiceConfig": {
+        "endpoint": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "voice": "ff_siwis",
+        "provider": "kokoro-fr-space-direct"
+      },
+      "verifiedVoice": {
+        "action": "TESTER LA VOIX on the deployed preview",
+        "network": [
+          "OPTIONS https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "POST https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/9dc5c117cae644d7b88d76999d79fa2d 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/92dac4f8b1714b296f3634ed3bc9e8a5b0b1a7dbc11da82a00a704bddbd9d36b/audio.wav 200",
+          "GET blob:https://therfall-colonie-xylos-9-r0zy7b-preview.freebuff.site/d362a13d-865b-49ed-b12d-2d760aa9ea18 206 (Media)"
+        ],
+        "audioElement": {
+          "provider": "kokoro-fr-space-direct",
+          "voice": "ff_siwis",
+          "playback": "playing",
+          "currentTimeSeconds": 2.247294,
+          "durationSeconds": 4.12,
+          "paused": false,
+          "error": null,
+          "speechSynthesisSpeaking": false
+        }
+      }
+    },
+    "production": {
+      "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+      "requestId": "aetherfall-prod-voice-20261128-01",
+      "receipt": "40006c7b-bd3e-4360-b53a-21816ec92d8a",
+      "receiptState": "succeeded",
+      "published": true,
+      "deployedAt": "2026-11-28T20:15:08.428Z",
+      "servedAsset": "assets/index-Brd46fNp.js",
+      "voiceConfig": {
+        "endpoint": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "voice": "ff_siwis",
+        "provider": "kokoro-fr-space-direct"
+      },
+      "verifiedVoice": {
+        "action": "ARIA opened on the deployed production origin; greeting spoken",
+        "network": [
+          "GET https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/api/voice-config 200",
+          "OPTIONS https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "POST https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/877f9214fac8484ba301ba47011b50a3 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/7cba61a5845ad100a9324fd5fdf90bff6c631b937fd63e856d7bf93e1472e734/audio.wav 200",
+          "GET blob:https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/e1237d6a-4bb3-4450-a0c8-085ffcf28d43 206 (Media)"
+        ],
+        "audioElement": {
+          "provider": "kokoro-fr-space-direct",
+          "voice": "ff_siwis",
+          "playback": "playing",
+          "currentTimeSeconds": 1.90713,
+          "durationSeconds": 9.71,
+          "paused": false,
+          "error": null,
+          "speechSynthesisSpeaking": false
+        }
+      }
+    }
+  },
+  "checks": {
+    "voiceTests": "bun run test:voice — OK",
+    "i18n": "bun run check:i18n — OK, 687 UI keys, 259 content strings, 5 languages",
+    "typecheck": "bunx tsc --noEmit — OK",
+    "build": "bun run build — OK, dist/assets/index-Brd46fNp.js",
+    "browser": "Local Vite preview at 127.0.0.1:5173, Chromium"
+  },
+  "limitations": [
+    "The physical speaker output cannot be measured by the browser automation; playback is evidenced by a non-paused media element with advancing currentTime and a non-silent WAV downloaded from the same service response.",
+    "The fallback test deliberately simulated a direct-service outage; no real outage was caused."
+  ]
+}

@@ -1,0 +1,15 @@
+SHORT (page capture)
+expected: Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.
+transcript: Au moins 0,6 par cycle, moral 70,5%, réserve 50 ferrites, 15 cristals.
+
+LONG (page merged audio)
+expected: Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque: deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle; une fonderie de ferrite en rapporte 8. Gardez 25 ferrite et 15 cristal pour la tourelle suivante.
+transcript: Sol 1, cycle 1 sur 12, 4 sur 4 colons, moral 70%, recherche et développement plus 30%. Réserve 50 férites, 15 cristals, moins 3 énergies. Les extracteurs de férites et de cristals tournent à pleine charge, la biomasse alimente les serres et la cryopompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38, aucun module hors ligne. La priorité reste la balise de saut, 180 points de recherche, puis 6 cycles d'alimentation. Population 4 sur 6, emploi 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque, 2 tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eaux et 1,4 nourriture par cycle, un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno-adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle, une fonderie de férite en rapporte 8. Gardez 25 férite et 15 cristal pour la tourelle suivante.
+
+UNIT PROBE (isolated diagnostic)
+expected: Ferrite. Cristal. Énergie. Ferrite et cristal.
+transcript: férite, cristal, énergie, férite et cristal.
+
+LEXICON PROBE (isolated diagnostic)
+expected: Xylos neuf, Étherfall, intelligence artificielle. Défense au moins 5, moral au plus 3, plus ou moins 2, rendement fois 1,25, apport plus 12 unités d’énergie. recherche et développement 50 ferrite, 15 cristal, moins 0,6 par cycle, 70,5 pour cent.
+transcript: Xylo 9, éterphale, intelligence artificielle. Défense au moins 5, morale au plus 3, plus ou moins 2, rendement x 1,25, apport plus 12 unités d'énergie. Recherche et développement 50 ferrites, 15 cristals, moins 0,6 par cycle, 70,5%.

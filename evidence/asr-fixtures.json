@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-11-29T00:51:48.946Z",
+  "origin": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+  "build": {
+    "path": "/assets/index-CmV90r1Z.js",
+    "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/assets/index-CmV90r1Z.js",
+    "bytes": 591678,
+    "sha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf"
+  },
+  "browserProofCapturedAt": "2026-11-29T00:39:53.606Z",
+  "short": {
+    "source": "Eau −0.6/cycle, moral 70.5 %, réserve 50 FE · 15 CR.",
+    "expected": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+    "audio": "evidence/aria-asr-short.mp3",
+    "capture": "evidence/asr-short-capture.json"
+  },
+  "long": {
+    "source": "Sol 1, cycle 1/12 : 4/4 colons, moral 70 %, R&D +30 %. Réserve 50 FE · 15 CR, −3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge ; la biomasse alimente les serres et la cryo-pompe maintient l'eau à −0,6/cycle. Le réseau produit 42 unités d'énergie pour une demande de 38 ; aucun module hors ligne. La priorité reste la balise de saut : 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque : deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle ; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 CR par cycle ; une fonderie de ferrite en rapporte 8. Gardez 25 FE et 15 CR pour la tourelle suivante.",
+    "expected": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque: deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle; une fonderie de ferrite en rapporte 8. Gardez 25 ferrite et 15 cristal pour la tourelle suivante.",
+    "audio": "evidence/aria-browser-long-merged.mp3",
+    "chunks": [
+      "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque: deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle; un stock sous 10 déclenche l'alerte.",
+      "Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle; une fonderie de ferrite en rapporte 8. Gardez 25 ferrite et 15 cristal pour la tourelle suivante."
+    ],
+    "chunkDurations": [
+      58.44,
+      18.48
+    ],
+    "boundaryApproxSeconds": 58.44,
+    "browserProof": "evidence/browser-voice-proof.json"
+  },
+  "unitProbe": {
+    "source": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+    "expected": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+    "audio": "evidence/aria-asr-units.mp3",
+    "provider": "microsoft-edge-neural",
+    "voice": "fr-FR-DeniseNeural",
+    "charsHeader": 46,
+    "bytes": 80352,
+    "sha256": "1ade1ee1ff201ba17ea0bbc5cb2680295a74c92b666e4dbc2636b9a0db164a64"
+  },
+  "lexiconProbe": {
+    "source": "Xylos-9, ÆTHERFALL, IA. Défense ≥ 5, moral ≤ 3, ±2, rendement ×1,25, apport +12⚡. R&D 50 FE · 15 CR, −0,6/cycle, 70,5 %.",
+    "expected": "Xylos neuf, Étherfall, intelligence artificielle. Défense au moins 5, moral au plus 3, plus ou moins 2, rendement fois 1,25, apport plus 12 unités d’énergie. recherche et développement 50 ferrite, 15 cristal, moins 0,6 par cycle, 70,5 pour cent.",
+    "audio": "evidence/aria-asr-lexicon.mp3",
+    "provider": "microsoft-edge-neural",
+    "voice": "fr-FR-DeniseNeural",
+    "charsHeader": 245,
+    "bytes": 247104,
+    "sha256": "fa6c578ccec28a9463a03407feeed5b4cb2aae8a011446e06af8ef85b7e4277f"
+  }
+}

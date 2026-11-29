@@ -1,0 +1,55 @@
+{
+  "phase": "short ASR capture from the public page",
+  "capturedAt": "2026-11-29T00:51:46.797Z",
+  "origin": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+  "browser": "159.0.8154.6 headless",
+  "build": {
+    "path": "/assets/index-CmV90r1Z.js",
+    "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/assets/index-CmV90r1Z.js",
+    "bytes": 591678,
+    "sha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf"
+  },
+  "source": "Eau −0.6/cycle, moral 70.5 %, réserve 50 FE · 15 CR.",
+  "expected": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+  "request": {
+    "q": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+    "charsHeader": 78,
+    "provider": "microsoft-edge-neural",
+    "voice": "fr-FR-DeniseNeural",
+    "contentType": "audio/mpeg",
+    "bytes": 96768,
+    "sha256": "addee9f9a6b58c883675410c17b818c41d564809de64c406f2c198b03174250a",
+    "durationSeconds": 8.064,
+    "file": "evidence/aria-asr-short.mp3"
+  },
+  "playback": {
+    "startLatencyMs": 1306,
+    "ended": true,
+    "maxTimeSeconds": 8.064,
+    "durationSeconds": 8.064,
+    "provider": "microsoft-edge-neural",
+    "voice": "fr-FR-DeniseNeural",
+    "cache": "worker",
+    "speechSynthesisCalls": 0
+  },
+  "ttsRequests": [
+    {
+      "at": 1795913498574,
+      "q": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+      "charsHeader": 78,
+      "bytes": 96768
+    }
+  ],
+  "checks": {
+    "capturedFromPage": true,
+    "normalizedTextExact": true,
+    "charsHeaderExact": true,
+    "edgeNeuralExact": true,
+    "audioNonEmpty": true,
+    "playbackEnded": true,
+    "noBrowserFallback": true,
+    "consoleErrors": 0,
+    "ttsFailures": 0
+  },
+  "log": "evidence/asr-short-capture.log"
+}

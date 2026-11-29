@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-28",
+  "app": "http://127.0.0.1:5173/",
+  "engine": "Vite 6.4.6 / Chromium preview",
+  "providerSelection": {
+    "chosen": "Kokoro TTS on the public Mowdep Hugging Face Space",
+    "voice": "ff_siwis",
+    "language": "fr-FR",
+    "format": "RIFF WAVE, PCM 16-bit mono 24000 Hz",
+    "auth": "none",
+    "account": "none",
+    "reason": "Neural French voice, direct browser CORS access, and a real WAV response."
+  },
+  "endpointDelivery": {
+    "route": "/api/voice-config",
+    "devServerStatus": 200,
+    "devServerPayload": {
+      "endpoint": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+      "voice": "ff_siwis",
+      "provider": "kokoro-fr-space-direct"
+    },
+    "workerStatus": 200,
+    "clientBundle": "The provider hostname is absent from dist. The client only contains /api/voice-config and /api/tts.",
+    "clientHardcodedEndpoint": false
+  },
+  "initialLoad": {
+    "ttsRequests": 0,
+    "observedNetwork": "Only app modules, portraits, fonts and Vite assets before ARIA is opened."
+  },
+  "directPlayback": {
+    "requests": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:5173/api/voice-config",
+        "status": 200,
+        "type": "Fetch"
+      },
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200,
+        "type": "Fetch"
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/668e41f3aa91477c9d328fa86b0c3134",
+        "status": 200,
+        "type": "Fetch"
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/e0a45256d7ce8f764ba74746a79d11e4f202611b6a45481d0dd7e1d633d8ad03/audio.wav",
+        "status": 200,
+        "type": "Fetch"
+      },
+      {
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:5173/b28a2360-21fd-4bc3-b943-fefd0473990a",
+        "status": 206,
+        "type": "Media"
+      }
+    ],
+    "audioElement": {
+      "provider": "kokoro-fr-space-direct",
+      "voice": "ff_siwis",
+      "cache": "direct",
+      "playback": "ended",
+      "duration": 12.52
+    },
+    "consoleErrors": []
+  },
+  "longReplyPlayback": {
+    "chunks": 3,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/9dff061368024b858593abb7d72e0d1d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/8269e8614536ae1c3acf4aaa6cf21b0e4fb84feca9bffaf5b58ac594d883fcb2/audio.wav",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/78054251f7d443fba71d5a4fc25831a9",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/855a77e62bbaeeb251bdf59575e65a37bb325326515dc74f39de26acd05b3aff/audio.wav",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/1e51296371f943e1b1150c0c03424e5d",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "https://mowdep-kokoro-french.hf.space/gradio_api/file=/tmp/gradio/50ad66894ca9293f563e1777f92193e63a97cb25a5a8187fd33a5b0822587b13/audio.wav",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "url": "blob:http://127.0.0.1:5173/1166f527-ed0f-4241-aeee-9cd7ec9398e5",
+        "status": 206,
+        "type": "Media"
+      }
+    ],
+    "audioElement": {
+      "provider": "kokoro-fr-space-direct",
+      "voice": "ff_siwis",
+      "cache": "direct",
+      "playback": "playing",
+      "currentTime": 3.77,
+      "duration": 38.02
+    },
+    "consoleErrors": []
+  },
+  "fallback": {
+    "simulation": "window.fetch rejected every request to mowdep-kokoro-french.hf.space",
+    "workerRequest": "GET http://127.0.0.1:5173/api/tts?voice=fr-FR-DeniseNeural&rate=1.00&q=... 200",
+    "audioElement": {
+      "provider": "google-translate",
+      "voice": "fr-FR-google",
+      "cache": "worker",
+      "playback": "ended",
+      "duration": 5.35
+    },
+    "serviceNote": "Voix Élodie indisponible — repli sur Google Translate.",
+    "consoleErrors": []
+  },
+  "fullOutageFallback": {
+    "simulation": "window.fetch rejected both the Kokoro host and /api/tts",
+    "serviceNote": "Voix tierce indisponible — voix de secours du navigateur.",
+    "speechSynthesis": {
+      "speakingDuringFallback": true,
+      "browserFrenchVoices": 7
+    },
+    "consoleErrors": []
+  },
+  "reviewPass": {
+    "longReplyResult": "Three Kokoro chunks were merged into a single 38.02 s WAV and played directly.",
+    "timeout": "The direct budget is 75 s so multi-chunk replies do not fall back mid-request."
+  },
+  "checks": {
+    "build": {
+      "command": "bun run build",
+      "result": "pass",
+      "bundle": "dist/assets/index-Bh3URFlw.js",
+      "providerHostnameInBundle": false
+    },
+    "i18n": {
+      "command": "bun run check:i18n",
+      "result": "pass",
+      "uiKeys": 668,
+      "contentStrings": 250,
+      "languages": 5
+    },
+    "voiceTests": {
+      "command": "bun run test:voice",
+      "result": "pass",
+      "covers": ["lexicon", "chunk splitting", "WAV merge and header", "inconsistent chunks"]
+    }
+  },
+  "deployment": {
+    "preview": {
+      "url": "https://therfall-colonie-xylos-9-r0zy7b-preview.freebuff.site",
+      "deploymentId": "aetherfall-preview-deploy-021",
+      "state": "succeeded",
+      "published": true,
+      "bundle": "assets/index-Bh3URFlw.js",
+      "configRoute": {
+        "status": 200,
+        "contentType": "application/json",
+        "provider": "kokoro-fr-space-direct",
+        "voice": "ff_siwis"
+      },
+      "browserDirectPlayback": {
+        "provider": "kokoro-fr-space-direct",
+        "voice": "ff_siwis",
+        "cache": "direct",
+        "playback": "ended",
+        "duration": 9.71,
+        "network": [
+          "GET /api/voice-config 200",
+          "OPTIONS https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "POST https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/<event> 200",
+          "GET https://mowdep-kokoro-french.hf.space/gradio_api/file=<audio.wav> 200"
+        ],
+        "consoleErrors": []
+      }
+    },
+    "production": {
+      "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+      "deploymentId": "aetherfall-prod-deploy-014",
+      "state": "succeeded",
+      "published": true,
+      "bundle": "assets/index-Bh3URFlw.js",
+      "configRoute": {
+        "status": 200,
+        "contentType": "application/json",
+        "provider": "kokoro-fr-space-direct",
+        "voice": "ff_siwis"
+      },
+      "workerTts": {
+        "status": 200,
+        "contentType": "audio/wav",
+        "bytes": 57388,
+        "provider": "kokoro-fr-space",
+        "voice": "ff_siwis"
+      },
+      "browserDirectPlayback": {
+        "provider": "kokoro-fr-space-direct",
+        "voice": "ff_siwis",
+        "cache": "direct",
+        "playback": "ended",
+        "duration": 12.59,
+        "consoleErrors": []
+      }
+    }
+  },
+  "previewCleanup": {
+    "saveRemoved": true,
+    "voiceSettingsRemoved": true,
+    "remainingLocalStorage": ["aetherfall.lang"],
+    "state": "Intro menu, no ARIA panel, no audio element."
+  }
+}

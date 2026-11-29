@@ -1,0 +1,30 @@
+{
+  "name": "aetherfall",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check:i18n": "bun scripts/check-i18n.ts",
+    "test:voice": "bun scripts/test-voice.ts",
+    "test:engine": "bun scripts/test-engine.ts",
+    "prove:voice": "bun scripts/prove-voice.ts",
+    "prove:browser": "bun scripts/prove-browser.ts",
+    "prove:asr": "bun scripts/capture-asr-short.ts && bun scripts/asr-fixtures.ts && python scripts/prove-asr.py",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.65.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7",
+    "wrangler": "^4.169.0"
+  }
+}

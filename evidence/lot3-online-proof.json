@@ -1,0 +1,4708 @@
+{
+  "phase": 3,
+  "capturedAt": "2026-11-29T00:52:39.925207+00:00",
+  "production": {
+    "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+    "requestId": "1f7c9a2e-5b3d-4c8a-9e6f-2a4b8c1d7e90",
+    "operationId": "7c6956ab-8ab2-42ba-821d-09832c825f41",
+    "state": "succeeded",
+    "published": true,
+    "deployedAt": "2026-11-29T00:37:52.455Z",
+    "build": {
+      "js": "assets/index-CmV90r1Z.js",
+      "css": "assets/style-B8HIwzB2.css"
+    },
+    "previous": {
+      "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+      "requestId": "aetherfall-prod-asr-plus-20261129-12",
+      "operationId": "39904f95-f002-4c07-b3dc-c9b0ee1e536a",
+      "state": "succeeded",
+      "published": true,
+      "deployedAt": "2026-11-29T00:16:08.262Z",
+      "build": {
+        "js": "assets/index-6GR78sKQ.js",
+        "css": "assets/style-B8HIwzB2.css"
+      },
+      "historical": true,
+      "note": "build précédent (normalisation explicite de +) ; remplacé par le build qui normalise aussi ≥/≤ et ajoute la sonde lexicale ASR"
+    },
+    "historical": false,
+    "note": "Build final : ≥/≤ normalisés en « au moins »/« au plus », en plus de +, des décimales, unités et symboles déjà couverts. Sonde ASR lexicale ajoutée (Xylos-9, ÆTHERFALL, IA, ±, ×, ⚡, R&D, FE, CR)."
+  },
+  "voice": {
+    "endpoint": "/api/tts?q=…&voice=kokoro-fr&rate=1",
+    "provider": "kokoro-fr-space",
+    "voice": "ff_siwis",
+    "lang": "fr-FR",
+    "upstream": "https://huggingface.co/spaces/Mowdep/kokoro-french",
+    "httpStatus": 200,
+    "contentType": "audio/wav",
+    "file": "evidence/aria-lot3.wav",
+    "bytes": 183340,
+    "durationSeconds": 3.818667,
+    "sha256": "ff404beebcd02f072cb70f76b5a9c643de8a5707bf7ffa6558f145f1c0aa7116",
+    "historical": true,
+    "note": "preuve Kokoro du build index-CA0yPr53.js ; la voix par défaut est maintenant Edge Denise"
+  },
+  "subtitles": {
+    "observedInProduction": true,
+    "audioDurationSeconds": 12.586667,
+    "caption": "Aucune technologie: un laboratoire xéno produit de la recherche et développement.",
+    "source": "Assistant.tsx onTime + aria-caption",
+    "historical": true
+  },
+  "browserVoiceProduction": {
+    "capturedAt": "2026-11-28T21:26:00Z",
+    "buildServed": "assets/index-CA0yPr53.js",
+    "origin": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+    "directKokoro": {
+      "provider": "kokoro-fr-space-direct",
+      "voice": "ff_siwis",
+      "network": [
+        "GET /api/voice-config 200",
+        "OPTIONS https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+        "POST https://mowdep-kokoro-french.hf.space/gradio_api/call/predict 200",
+        "GET https://mowdep-kokoro-french.hf.space/gradio_api/call/predict/<event> 200",
+        "GET https://mowdep-kokoro-french.hf.space/gradio_api/file=<audio>.wav 200",
+        "GET blob:https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/<id> 206 (Media)"
+      ],
+      "consoleErrors": [],
+      "ariaGreeting": {
+        "text": "Liaison établie, commandant. Sol 1 · nuit · cycle 10/12. Aucune technologie : un laboratoire xéno produit de la R&D. Je peux analyser vos flux, choisir une structure ou tracer un cap.",
+        "audioElement": {
+          "playback": "playing",
+          "currentTimeSeconds": 1.814192,
+          "durationSeconds": 12.565333,
+          "paused": false,
+          "provider": "kokoro-fr-space-direct",
+          "voice": "ff_siwis",
+          "status": "VOIX ACTIVE"
+        },
+        "caption": "Liaison établie, commandant.",
+        "laterSample": {
+          "currentTimeSeconds": 11.087185,
+          "durationSeconds": 12.565333,
+          "paused": false,
+          "playback": "playing",
+          "caption": "Je peux analyser vos flux, choisir une structure ou tracer un cap."
+        }
+      },
+      "dialogueReply": {
+        "question": "Analyse ma colonie",
+        "replyOpening": "Commandant, votre colonie est stable mais encore sans production de recherche…",
+        "audioElement": {
+          "playback": "playing",
+          "currentTimeSeconds": 1.854779,
+          "durationSeconds": 30.946667,
+          "paused": false,
+          "provider": "kokoro-fr-space-direct",
+          "voice": "ff_siwis",
+          "status": "VOIX ACTIVE"
+        },
+        "caption": "Commandant, votre colonie est stable mais encore sans production de recherche: 4 habitants, moral à 67 pour cent,",
+        "laterSample": {
+          "currentTimeSeconds": 11.449682,
+          "durationSeconds": 30.946667,
+          "paused": false,
+          "playback": "playing",
+          "caption": "L’urgence est de suivre la directive en posant un bio-extracteur sur un secteur de xénoflore relié à l’atterrisseur;"
+        }
+      }
+    },
+    "fallback": {
+      "simulation": "window.fetch was patched to reject every request to mowdep-kokoro-french.hf.space before opening ARIA; /api/voice-config and the same-origin Worker fallback remained reachable.",
+      "network": [
+        "GET /api/tts?voice=fr-FR-DeniseNeural&rate=1.00&q=… 200"
+      ],
+      "audioElement": {
+        "playback": "playing",
+        "currentTimeSeconds": 2.386,
+        "durationSeconds": 16.008,
+        "paused": false,
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "status": "VOIX ACTIVE"
+      },
+      "caption": "Liaison établie, commandant.",
+      "laterSample": {
+        "currentTimeSeconds": 10.90347,
+        "durationSeconds": 16.008,
+        "paused": false,
+        "playback": "playing",
+        "caption": "Aucune technologie: un laboratoire xéno produit de la recherche et développement."
+      },
+      "visibleNote": "Voix Élodie indisponible — repli sur fr-FR-DeniseNeural (Edge).",
+      "consoleErrors": []
+    },
+    "historical": true,
+    "note": "mesures du build index-CA0yPr53.js, conservées pour historique"
+  },
+  "phase3ProductionChecks": {
+    "archiveEmptyFromIntro": true,
+    "landmarkMarkers": 3,
+    "landmarkCard": {
+      "name": "Épave de sonde",
+      "choices": [
+        "Fouiller la coque",
+        "Écouter la balise"
+      ],
+      "hint": "Une seule interaction. Le choix reste dans l’archive."
+    },
+    "landmarkOutcomeRecorded": true,
+    "xenoArchiveEntry": "probe-wreck",
+    "finaleModal": {
+      "title": "La balise est prête",
+      "choices": [
+        "Quitter Xylos-9",
+        "Rester sur Xylos-9"
+      ],
+      "colonyUnlockedWithCampaign": true
+    },
+    "ending": {
+      "id": "colony",
+      "title": "Xylos-9 devient une cité.",
+      "epilogueDoctrine": "Aucune doctrine",
+      "epilogueScars": 0,
+      "epilogueSurvivors": 4,
+      "ariaLine": "Vous restez. La colonie n’est plus une expédition, commandant."
+    },
+    "archiveAfterRun": {
+      "runs": 1,
+      "endings": [
+        "colony"
+      ],
+      "bestScore": 290
+    }
+  },
+  "phase3LocalChecks": {
+    "chain": "crew : Fièvre xéno → Séisme profond → Faune cristalline",
+    "stageFlags": [
+      "chain-crew-1",
+      "chain-crew-2",
+      "chain-crew-3"
+    ],
+    "choiceFlagsAdded": true,
+    "ariaBarkObserved": "Les colons se souviendront de ce que vous venez de faire.",
+    "secondEnding": "escape",
+    "colonyLockedWithoutCampaign": true,
+    "archivePersistsAcrossMenu": true,
+    "legacySaveLoaded": true,
+    "landmarkBlockedBuild": true,
+    "legacyDefaults": {
+      "storyFlags": [],
+      "lastStory": null,
+      "landmarks": 0,
+      "runIdFallback": "legacy-…"
+    },
+    "runArchiveDeduplicatedInStrictMode": true
+  },
+  "liveReverification": {
+    "capturedAt": "2026-11-28T22:57:00Z",
+    "scope": "Instantané historique de la voix française de production sur le build index-DhBte_4F.js : fournisseur, voix, locale, synthèse complète, absence de repli navigateur silencieux, comparaison avec la base vocale précédente.",
+    "production": {
+      "published": true,
+      "deployedAt": "2026-11-28T22:52:22.828Z",
+      "requestId": "aetherfall-prod-fastfr-20261128-08",
+      "operationId": "b3ff8724-d1e4-4bb5-b09a-d80e70347cf4",
+      "rootHttp": 200,
+      "buildServed": "assets/index-DhBte_4F.js",
+      "buildBytes": 589655,
+      "defaultVoice": "edge-denise",
+      "provider": "microsoft-edge-neural",
+      "voice": "fr-FR-DeniseNeural",
+      "locale": "fr-FR",
+      "upstream": "microsoft-edge-read-aloud"
+    },
+    "currentBuild": {
+      "note": "build index-BOa7B0t9.js — réponses locales améliorées, sans LLM",
+      "localAnswers": {
+        "sampledOn": "assets/index-IfhW058O.js",
+        "verifiedOn": "assets/index-DhBte_4F.js",
+        "method": "questions posées dans l’interface publique sur un état de colonie réel",
+        "samples": [
+          {
+            "question": "Analyse ma colonie",
+            "intent": "status",
+            "answer": "Analyse locale. Sol 6, jour, cycle 5/12 : 3/4 colons, moral 61 %, énergie 4/0. Aucune technologie : un laboratoire xéno produit de la R&D. Prochaine directive : Extraire la biomasse — Placez un bio-extracteur sur un secteur de xénoflore, relié au réseau."
+          },
+          {
+            "question": "Que construire maintenant ?",
+            "intent": "build",
+            "answer": "Verdict. Aucune technologie : un laboratoire xéno produit de la R&D. Construction recommandée : Laboratoire xéno sur un secteur libre — 50 FE · 15 CR, −3 énergie. Prochaine directive : Extraire la biomasse."
+          },
+          {
+            "question": "Pourquoi mon réseau coupe ?",
+            "intent": "energy",
+            "answer": "Relevé tactique. Le réseau sort 4 pour 0. Si la chaîne est continue, ajoutez une éolienne ionique la nuit ou une voile solaire le jour ; sinon, reliez les bâtiments isolés par un relais."
+          },
+          {
+            "question": "Combien de ferrite ?",
+            "intent": "economy",
+            "answer": "Relevé tactique. Ferrite 122.5 (+0.5/cycle), cristal 39.7 (+0.1/cycle), biomasse 45 (±0/cycle). Construction recommandée : Laboratoire xéno sur un secteur libre — 50 FE · 15 CR, −3 énergie."
+          },
+          {
+            "question": "La défense tient ?",
+            "intent": "defense",
+            "answer": "Analyse locale. Défense 0. Aucune menace immédiate. Tourelles actives : 0. La grille défensive (60 R&D) débloque la tourelle à impulsion."
+          },
+          {
+            "question": "Merci",
+            "intent": "thanks",
+            "answer": "À votre service, commandant. Prochaine directive : Extraire la biomasse."
+          }
+        ],
+        "variation": "ouvertures et formulations choisies par hash stable (question, graine, sol, cycle) : 6 variantes sur 6 cycles pour une même question",
+        "languages": "12 questions × 5 langues sur état simulé : 0 placeholder, longueurs 64–340 caractères",
+        "captionFix": "les décimales ne sont plus coupées : caption observée « Ferrite 138 (+0.5/cycle), cristal 44.4 (+0.1/cycle), biomasse 45 (±0/cycle). »",
+        "tts": {
+          "question": "Combien de ferrite ?",
+          "build": "assets/index-DhBte_4F.js",
+          "ttsMs": 1967,
+          "clickToFirstSoundMs": 2345,
+          "bytes": 243648,
+          "bitrate": 96000,
+          "audioDurationSeconds": 20.304,
+          "captionProgressed": true
+        }
+      },
+      "textProxy": {
+        "route": "/api/chat",
+        "http": 200,
+        "upstreamStatus": 402,
+        "upstreamError": "FREE_LIMIT: 1 reply every 45 seconds per IP",
+        "header": "X-Chat-Fallback: 402",
+        "body": "{\"fallback\":true}",
+        "retryWindowSeconds": 50,
+        "optionalToken": "POLLINATIONS_TOKEN (secret Worker, non configuré)",
+        "behavior": "réponse locale immédiate, aucune requête en échec côté navigateur",
+        "retryAttempt": {
+          "afterSeconds": 308,
+          "http": 200,
+          "upstreamStatus": 402,
+          "durationMs": 566,
+          "note": "après la fenêtre de 50 s, la requête repart bien, mais l’IP de sortie partagée du Worker est encore limitée"
+        }
+      },
+      "consoleErrors": 0,
+      "networkFailures": 0
+    },
+    "earlierBuildMeasurements": [
+      {
+        "build": "assets/index-BJAHYUoH.js",
+        "deploymentId": "09fdea89-8114-4775-8d96-426e5671e949",
+        "label": "build antérieur — ne pas lire comme le build courant",
+        "longReply": {
+          "audioDurationSeconds": 34.27,
+          "clickToFirstSoundMs": 3769,
+          "ttsMs": 3434
+        }
+      },
+      {
+        "build": "assets/index-CyAtrVXo.js",
+        "deploymentId": "8d747810-1882-46f8-82f3-686c6e3ed578",
+        "label": "build antérieur — ne pas lire comme le build courant",
+        "longReply": {
+          "audioDurationSeconds": 16.32,
+          "clickToFirstSoundMs": 4138,
+          "ttsMs": 4108
+        },
+        "continuity": {
+          "maxGapSeconds": 0.22
+        }
+      },
+      {
+        "build": "assets/index-DquTxk61.js",
+        "deploymentId": "f980dad2-0a03-4c1b-a4cf-4019b174c99a",
+        "label": "build antérieur — ne pas lire comme le build courant",
+        "longReply": {
+          "audioDurationSeconds": 19.46,
+          "clickToFirstSoundMs": 5592,
+          "llmMs": 3076,
+          "ttsMs": 2488
+        },
+        "shortReply": {
+          "audioDurationSeconds": 3.94,
+          "clickToFirstSoundMs": 1217
+        },
+        "shortCached": {
+          "audioDurationSeconds": 6.65,
+          "clickToFirstSoundMs": 140
+        },
+        "greetingCached": {
+          "clickToFirstSoundMs": 299
+        },
+        "apiEdge": {
+          "timeTotalSeconds": [
+            1.642,
+            2.119,
+            1.924,
+            2.185,
+            2.538
+          ],
+          "meanVolumeDb": -20.8,
+          "maxVolumeDb": -5.5,
+          "bitrate": 96000
+        }
+      },
+      {
+        "build": "assets/index-DB2FkgX3.js",
+        "deploymentId": "4398f27f-01b2-4624-a6cc-a5bc0e952c65",
+        "label": "build antérieur — ne pas lire comme le build courant",
+        "longReply": {
+          "audioDurationSeconds": 31.15,
+          "clickToFirstSoundMs": 4352
+        },
+        "shortReply": {
+          "clickToFirstSoundMs": 1084
+        },
+        "continuity": {
+          "maxGapSeconds": 0.22
+        },
+        "apiMedia": {
+          "meanVolumeDb": -21
+        }
+      }
+    ],
+    "voiceBaseline": {
+      "note": "mesures vocales du build index-xtoBASXo.js ; le moteur vocal est inchangé, seules les réponses locales et le découpage des sous-titres ont évolué depuis",
+      "longReply": {
+        "trigger": "chip « Analyse ma colonie », débit 1,10× (texte non caché)",
+        "replyChars": 285,
+        "audioDurationSeconds": 20.112,
+        "clickToReplyMs": 527,
+        "clickToFirstSoundMs": 3384,
+        "replyToFirstSoundMs": 2857,
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "captionAtStart": "Analyse locale. Aucune technologie…",
+        "replyGenerationMs": 527,
+        "ttsMs": 2835,
+        "note": "réponse locale immédiate après un /api/chat 200 (fallback 402 FREE_LIMIT) ; les 2 835 ms suivants sont la synthèse Edge du bloc de 20,11 s"
+      },
+      "shortReply": {
+        "trigger": "bouton « Tester la voix », débit 1,10×",
+        "cached": true,
+        "audioDurationSeconds": 6.05,
+        "clickToFirstSoundMs": 19,
+        "ttsMs": 2,
+        "note": "URL TTS déjà en cache navigateur (transfert 0)"
+      },
+      "continuity": {
+        "samples": 266,
+        "playingSamples": 100,
+        "firstCurrentTime": 0.18,
+        "lastCurrentTime": 19.98,
+        "maxGapSeconds": 0.22,
+        "gapsOverOneSecond": 0,
+        "waitingEvents": 1,
+        "waitingAtCurrentTime": 0,
+        "ended": true,
+        "note": "échantillonnage toutes les 200 ms pendant la réplique longue ; un seul waiting à ct 0, avant le premier son"
+      },
+      "stopAndRestart": {
+        "stopControl": "Arrêter la lecture",
+        "playingAtStop": 1.13,
+        "afterStop": {
+          "currentTime": 0,
+          "paused": true,
+          "caption": null
+        },
+        "restartMs": 366,
+        "note": "le bouton mute du header n’a pas coupé la phrase en cours lors de l’essai ; le bouton Arrêter, lui, vide la lecture et le sous-titre"
+      },
+      "captions": {
+        "advanced": true,
+        "source": "aria-caption",
+        "sentences": [
+          "Bonjour commandant.",
+          "Tous les systèmes sont nominaux.",
+          "Je reste à votre écoute."
+        ],
+        "timesMs": [
+          187,
+          1952,
+          4354
+        ],
+        "clearedAtMs": 6149,
+        "audioSeconds": 6.05
+      },
+      "apiMedia": {
+        "durationSeconds": 20.112,
+        "bitrate": 96000,
+        "bytes": 241344,
+        "meanVolumeDb": -21.1,
+        "maxVolumeDb": -5
+      },
+      "measuredOnBuild": "assets/index-xtoBASXo.js"
+    },
+    "voiceProductionProof": {
+      "capturedAt": "2026-11-28T22:56:00Z",
+      "build": "assets/index-DhBte_4F.js",
+      "note": "mesures faites sur la page de production, simulation en pause, voix activée, réglage edge-denise à 1,10× ; les deux réponses ARIA ont été prononcées par Edge, sans appel à speechSynthesis",
+      "service": {
+        "name": "Microsoft Edge neural TTS (Read Aloud)",
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "locale": "fr-FR",
+        "upstream": "microsoft-edge-read-aloud",
+        "endpoint": "GET /api/tts (Worker same-origin)",
+        "format": "MP3 24 kHz mono 96 kbps",
+        "auth": "aucune clé, aucun compte",
+        "chain": [
+          "edge",
+          "google-translate",
+          "browser speechSynthesis (dernier recours explicite)"
+        ]
+      },
+      "deployedBuildProof": {
+        "rootHttp": 200,
+        "bundleHttp": 200,
+        "bundle": "assets/index-DhBte_4F.js",
+        "bytes": 589655,
+        "deniseOccurrences": 2,
+        "speechSynthesisOccurrences": 7,
+        "ttsRouteOccurrences": 1,
+        "xttsProviderOccurrences": 1,
+        "browserSettings": {
+          "lang": "fr",
+          "voiceOn": true,
+          "voiceId": "edge-denise",
+          "speed": 1.1
+        },
+        "note": "bundle récupéré depuis la racine de production ; Denise et la route TTS y sont présentes, et le navigateur a réellement demandé voice=fr-FR-DeniseNeural"
+      },
+      "directApiProof": {
+        "request": "GET /api/tts?voice=fr-FR-DeniseNeural&rate=1.10&q=Point de situation. Ferrite 138 (plus 0.5 par cycle), cristal 44.4 (plus 0.1 par cycle), biomasse 45 (plus ou moins 0 par cycle). 2 sur 4 colons, moral 42 pour cent, énergie 4 sur 0. Recherche et développement : prochaine percée. Construction recommandée : pompe cryogénique sur glacier de méthane. 50 ferrite, 15 cristal, moins 2 énergie.",
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "locale": "fr-FR",
+        "upstream": "microsoft-edge-read-aloud",
+        "bytes": 326016,
+        "durationSeconds": 27.168,
+        "bitrate": 96000,
+        "sha256": "813df3854057d92248836b5a414c7da39ef0d5891855fe720cd44012f1d5d1c4",
+        "file": "evidence/aria-edge-rich.mp3",
+        "text": "Point de situation. Ferrite 138 (plus 0.5 par cycle), cristal 44.4 (plus 0.1 par cycle), biomasse 45 (plus ou moins 0 par cycle). 2 sur 4 colons, moral 42 pour cent, énergie 4 sur 0. Recherche et développement : prochaine percée. Construction recommandée : pompe cryogénique sur glacier de méthane. 50 ferrite, 15 cristal, moins 2 énergie.",
+        "note": "synthèse contrôlée du même endpoint et de la même voix, avec tout le vocabulaire ; la mesure ARIA ci-dessous reste la preuve du chemin applicatif"
+      },
+      "ariaNormalPath": {
+        "noBrowserFallback": {
+          "normalPathSpeechSynthesisCalls": 0,
+          "audioElementProvider": "microsoft-edge-neural",
+          "audioElementVoice": "fr-FR-DeniseNeural",
+          "audioElementCache": "worker",
+          "workerRequestHeaders": {
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "lang": "fr-FR",
+            "upstream": "microsoft-edge-read-aloud"
+          },
+          "codePath": "Assistant.tsx speakWith -> AriaVoice.play -> fetchWorkerAudio ; onFail ne passe à speakSystem qu’après un échec, avec aria.noteThird et le statut VOIX DE SECOURS",
+          "note": "aucun appel à speechSynthesis sur les deux réponses normales ; le repli navigateur n’est pas sur le chemin heureux"
+        },
+        "economy": {
+          "question": "Combien de ferrite ?",
+          "answer": "Analyse locale. Ferrite 94.5 (+0.5/cycle), cristal 31.3 (+0.1/cycle), biomasse 45 (±0/cycle). Construction recommandée : Laboratoire xéno sur un secteur libre — 50 FE · 15 CR, −3 énergie.",
+          "spokenText": "Analyse locale. Ferrite 94.5 (+0.5 par cycle), cristal 31.3 (+0.1 par cycle), biomasse 45 (plus ou moins 0 par cycle). Construction recommandée: Laboratoire xéno sur un secteur libre. 50 ferrite, 15 cristal, moins 3 énergie.",
+          "answerChars": 187,
+          "spokenChars": 224,
+          "request": "GET /api/tts?voice=fr-FR-DeniseNeural&rate=1.10&q=Analyse locale. Ferrite 94.5 (+0.5 par cycle), cristal 31.3 (+0.1 par cycle), biomasse 45 (plus ou moins 0 par cycle). Construction recommandée: Laboratoire xéno sur un secteur libre. 50 ferrite, 15 cristal, moins 3 énergie.",
+          "status": 200,
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "locale": "fr-FR",
+          "upstream": "microsoft-edge-read-aloud",
+          "clickToTtsRequestMs": 365,
+          "ttsMs": 1967,
+          "clickToFirstSoundMs": 2345,
+          "bytes": 243648,
+          "audioDurationSeconds": 20.304,
+          "bitrate": 96000,
+          "maxGapSeconds": 0.17,
+          "samples": 136,
+          "waitingEvents": 1,
+          "waitingAtCurrentTime": 0,
+          "ended": true,
+          "endCurrentTime": 20.3,
+          "speechSynthesisCalls": 0,
+          "consoleErrors": 0,
+          "networkFailures": 0
+        },
+        "status": {
+          "question": "Analyse ma colonie",
+          "answer": "Analyse locale. Sol 1, nuit, cycle 10/12 : 4/4 colons, moral 75 %, énergie 4.5/0. Aucune technologie : un laboratoire xéno produit de la R&D. Prochaine directive : Extraire la biomasse — Placez un bio-extracteur sur un secteur de xénoflore, relié au réseau.",
+          "spokenText": "Analyse locale. Sol 1, nuit, cycle 10 sur 12: 4 sur 4 colons, moral 75 pour cent, énergie 4.5 sur 0. Aucune technologie: un laboratoire xéno produit de la recherche et développement. Prochaine directive: Extraire la biomasse. Placez un bio-extracteur sur un secteur de xénoflore, relié au réseau.",
+          "answerChars": 257,
+          "spokenChars": 296,
+          "request": "GET /api/tts?voice=fr-FR-DeniseNeural&rate=1.10&q=Analyse locale. Sol 1, nuit, cycle 10 sur 12: 4 sur 4 colons, moral 75 pour cent, énergie 4.5 sur 0. Aucune technologie: un laboratoire xéno produit de la recherche et développement. Prochaine directive: Extraire la biomasse. Placez un bio-extracteur sur un secteur de xénoflore, relié au réseau.",
+          "status": 200,
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "locale": "fr-FR",
+          "upstream": "microsoft-edge-read-aloud",
+          "clickToTtsRequestMs": 5,
+          "ttsMs": 2019,
+          "clickToFirstSoundMs": 2038,
+          "bytes": 268992,
+          "audioDurationSeconds": 22.416,
+          "bitrate": 96000,
+          "maxGapSeconds": 0.18,
+          "samples": 150,
+          "waitingEvents": 1,
+          "waitingAtCurrentTime": 0,
+          "ended": true,
+          "endCurrentTime": 22.42,
+          "speechSynthesisCalls": 0,
+          "consoleErrors": 0,
+          "networkFailures": 0
+        },
+        "vocabularyCoverage": {
+          "economy": [
+            "ferrite",
+            "cristal",
+            "biomasse",
+            "chiffres",
+            "unités",
+            "Laboratoire xéno",
+            "FE",
+            "CR"
+          ],
+          "status": [
+            "colons",
+            "R&D",
+            "biomasse",
+            "bio-extracteur",
+            "pour cent",
+            "ratios",
+            "énergie"
+          ],
+          "allRequested": [
+            "ferrite",
+            "cristal",
+            "biomasse",
+            "colons",
+            "R&D",
+            "noms de bâtiments",
+            "chiffres",
+            "unités"
+          ],
+          "note": "les deux réponses réelles couvrent ensemble tout le vocabulaire demandé ; la réponse économie est la mesure principale de durée/continuité"
+        },
+        "pronunciationNormalization": {
+          "before": "Ferrite 94.5 (+0.5/cycle), cristal 31.3 (+0.1/cycle), biomasse 45 (±0/cycle). Construction recommandée : Laboratoire xéno sur un secteur libre — 50 FE · 15 CR, −3 énergie.",
+          "after": "Ferrite 94.5 (+0.5 par cycle), cristal 31.3 (+0.1 par cycle), biomasse 45 (plus ou moins 0 par cycle). Construction recommandée: Laboratoire xéno sur un secteur libre. 50 ferrite, 15 cristal, moins 3 énergie.",
+          "rules": [
+            "R&D -> recherche et développement",
+            "% -> pour cent",
+            "x/y -> x sur y",
+            "/cycle -> par cycle",
+            "± -> plus ou moins",
+            "FE -> ferrite",
+            "CR -> cristal",
+            "− -> moins",
+            "· -> virgule",
+            "Xylos-9 -> Xylos neuf",
+            "ÆTHERFALL -> Étherfall"
+          ],
+          "check": "scripts/test-voice.ts, assertion dédiée ; bun run test:voice = 0",
+          "note": "normalisation du texte envoyé à Edge, sans modifier les réponses locales affichées ; pas d’écoute humaine ni de transcription automatique dans cette preuve"
+        }
+      },
+      "fallbackSimulation": {
+        "method": "override temporaire de window.fetch pour rejeter /api/tts, puis question « Merci » ; page rechargée après le test",
+        "speechSynthesisCalls": 1,
+        "uiNote": "Voix tierce indisponible — voix de secours du navigateur.",
+        "uiStatus": "VOIX DE SECOURS",
+        "audioElementProvider": "",
+        "consoleErrors": 0,
+        "networkFailures": 0,
+        "note": "le repli navigateur est visible, nommé et seulement déclenché après l’échec de la voix tierce ; aucun repli silencieux"
+      },
+      "comparisonToPreviousBaseline": {
+        "baseline": {
+          "build": "assets/index-xtoBASXo.js",
+          "trigger": "chip « Analyse ma colonie », débit 1,10×",
+          "chars": 285,
+          "audioDurationSeconds": 20.112,
+          "ttsMs": 2835,
+          "clickToFirstSoundMs": 3384,
+          "bytes": 241344,
+          "maxGapSeconds": 0.22,
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "source": "liveReverification.voiceBaseline.longReply"
+        },
+        "currentEconomy": {
+          "chars": 187,
+          "audioDurationSeconds": 20.304,
+          "ttsMs": 1967,
+          "clickToFirstSoundMs": 2345,
+          "bytes": 243648,
+          "maxGapSeconds": 0.17
+        },
+        "deltas": {
+          "ttsMs": -868,
+          "ttsPercent": -30.6,
+          "clickToFirstSoundMs": -1039,
+          "clickToFirstSoundPercent": -30.7,
+          "bytes": 2304,
+          "bytesPercent": 0.95,
+          "audioDurationSeconds": 0.192,
+          "maxGapSeconds": -0.05
+        },
+        "statusAnswer": {
+          "chars": 257,
+          "audioDurationSeconds": 22.416,
+          "ttsMs": 2019,
+          "clickToFirstSoundMs": 2038,
+          "bytes": 268992,
+          "maxGapSeconds": 0.18
+        },
+        "interpretation": "même fournisseur et même voix que la base précédente ; sur cette mesure, la synthèse et le premier son sont environ 30 % plus rapides, avec une continuité au moins aussi bonne. Les textes diffèrent (187 contre 285 caractères), donc la durée audio brute n’est pas une comparaison à l’octet près."
+      },
+      "audioFiles": [
+        {
+          "path": "evidence/aria-edge-rich.mp3",
+          "source": "synthèse contrôlée /api/tts, texte complet",
+          "bytes": 326016,
+          "seconds": 27.168,
+          "bitrate": 96000,
+          "sha256": "813df3854057d92248836b5a414c7da39ef0d5891855fe720cd44012f1d5d1c4"
+        },
+        {
+          "path": "evidence/aria-edge-final-economy.mp3",
+          "source": "re-synthèse curl du même texte normalisé",
+          "bytes": 240192,
+          "seconds": 20.016,
+          "bitrate": 96000,
+          "sha256": "cee055c755214dc95f32d2fe32cac560834d46654510c86b6e4ba022bbcd530a",
+          "note": "le blob réellement joué dans le navigateur faisait 243 648 octets et 20,304 s ; Edge varie légèrement entre deux synthèses, les valeurs navigateur font foi"
+        },
+        {
+          "path": "evidence/aria-edge-final-status.mp3",
+          "source": "re-synthèse curl du même texte normalisé",
+          "bytes": 269856,
+          "seconds": 22.488,
+          "bitrate": 96000,
+          "sha256": "a33c2bc59a294cc2048a9ef90a859d0799bd5c6be88af9f60ca89873ea706ad5",
+          "note": "le blob réellement joué dans le navigateur faisait 268 992 octets et 22,416 s ; les valeurs navigateur font foi"
+        }
+      ]
+    },
+    "historical": true,
+    "note": "Instantané du build index-DhBte_4F.js (2026-11-28). Les preuves courantes sont automatedVoiceProof et browserAutomatedProof sur index-CmV90r1Z.js."
+  },
+  "qualityGates": {
+    "tsc": "0",
+    "i18n": "0 — 804 UI keys, 293 content strings, 5 languages",
+    "voiceTests": "0 — lexicon (dont +, ≥, ≤), splitting, WAV merge, decimal comma",
+    "build": "0 — Vite production, assets/index-CmV90r1Z.js (591678 B, sha256 61bf5dca…)",
+    "proveVoice": "0 — build index-CmV90r1Z.js, Denise 412704 B / 34.392 s / 1214 ms ; A/B médiane 1032 ms",
+    "proveBrowser": "0 — build index-CmV90r1Z.js, mute 209 ms, cache 297 ms vs 1397 ms, 0 nouvelle requête, long ended 76.92 s",
+    "asr": "0 (prove:asr exit) — canonical WER 0 % short/long, 5 % lexicon (2 notations ASR nommées), chunks 0 %/0 %, 25 écarts bruts classés, 0 unresolved"
+  },
+  "limits": [
+    "Phase 3 was tested through the production DOM and localStorage, not with an automated browser test suite.",
+    "No screenshots were captured for this lot; layout was checked through the rendered DOM and CSS review.",
+    "Pollinations anonymous text tier allows one reply every 45 s per egress IP; the Worker shares its egress, so LLM replies are intermittent and the app falls back locally, retrying after 50 s.",
+    "No keyless replacement passed probing (Akash 301/405, Hack Club 404, Airforce 401); a free Pollinations key can be set as the POLLINATIONS_TOKEN secret to lift the limit.",
+    "The HUD mute button was clicked in a real headless Chromium page on build index-CmV90r1Z.js (evidence/browser-voice-proof.json): the current ARIA line stopped in 209 ms (audio paused, source released), and a new ARIA line played after the sound was restored. The voice preference stayed on.",
+    "Even after the 50 s retry window, a test request still hit FREE_LIMIT: the Worker egress IP is shared, so reliable LLM replies require a key.",
+    "Local-answer samples were collected on index-IfhW058O.js; the same answer logic runs on index-DhBte_4F.js, where the economy/status questions and the caption fix were re-checked.",
+    "The browser proof was measured on index-CmV90r1Z.js; evidence/aria-asr-short.mp3 and evidence/aria-browser-long-merged.mp3 are the exact page blobs, while the other evidence MP3s are fresh API re-syntheses (Edge varies slightly between renders).",
+    "The explicit-fallback test forced /api/tts to fail inside the page; it was not repeated on a device without a French browser voice.",
+    "Pronunciation is now measured objectively with a local Whisper ASR (evidence/asr-voice-proof.json): canonical WER 0% on the short and long clips, 0%/0% on both merged chunks, and 5% on the isolated lexicon probe (2/40: Étherfall ASR spelling and fois transcribed as x, both listed, not aliased). Strict WER is 21.4%/6.6%/17.5% for short/long/lexicon; the 25 raw differences are all classified (20 orthography, 2 tokenisation, 2 proper nouns, 1 symbol), with 0 unresolved. Human listening and naturalness remain unmeasured.",
+    "The TTS cache is in-memory and bounded (8 clips / 24 MB); it does not survive a reload. Only an exact provider/voice match is stored, so a temporary fallback voice is never replayed as the chosen voice.",
+    "The ASR model is local and key-free; the first run downloads large-v3-turbo (~1.6 GB) from Hugging Face. The repository contains the scripts and evidence, not the model weights. Whisper can normalise punctuation, accents and plurals, hence the strict and canonical scores.",
+    "Les noms propres Xylos et Étherfall ne sont pas jugés : Whisper écrit « Xylo 9 » et « éterphale ». Cela peut être une simplification ASR ou une prononciation à valider à l'oreille ; aucun changement de marque n'a été fait.",
+    "La naturalité, l'accent et l'intonation restent subjectifs ; l'ASR ne mesure que l'intelligibilité lexicale. Une écoute humaine reste nécessaire.",
+    "Le probe lexical n’est pas à 0 % canonique : Étherfall → éterphale et fois → x restent deux écarts ASR connus, listés et classés, pas aliasés."
+  ],
+  "automatedVoiceProof": {
+    "file": "evidence/voice-automation-proof.json",
+    "capturedAt": "2026-11-29T00:38:10.397Z",
+    "build": "assets/index-CmV90r1Z.js",
+    "buildUrl": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/assets/index-CmV90r1Z.js",
+    "bundleBytes": 591678,
+    "bundleSha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf",
+    "provider": "microsoft-edge-neural",
+    "voice": "fr-FR-DeniseNeural",
+    "locale": "fr-FR",
+    "textChars": 489,
+    "bytes": 412704,
+    "durationSeconds": 34.392,
+    "latencyMs": 1214,
+    "noTruncation": true,
+    "longReply": {
+      "textChars": 1106,
+      "chunkCount": 2,
+      "chunkChars": [
+        822,
+        283
+      ],
+      "chunks": [
+        {
+          "label": "long-1",
+          "requestedVoice": "fr-FR-DeniseNeural",
+          "voice": "fr-FR-DeniseNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-DeniseNeural",
+          "lang": "fr-FR",
+          "chars": 822,
+          "charsHeader": 822,
+          "bytes": 701280,
+          "latencyMs": 2001,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 58.44,
+          "sha256": "fbc7162d8411478296883e2904361bcb5ea39ecdc04bd6b9fcf103abfacdd033",
+          "file": "C:\\Users\\Ro\\AppData\\Local\\Temp\\aetherfall-voice-WKHbxc\\chunk-1.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "long-2",
+          "requestedVoice": "fr-FR-DeniseNeural",
+          "voice": "fr-FR-DeniseNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-DeniseNeural",
+          "lang": "fr-FR",
+          "chars": 283,
+          "charsHeader": 283,
+          "bytes": 221760,
+          "latencyMs": 1216,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 18.48,
+          "sha256": "e92126b474294e2d934bf3785abf3d6e5e3fc5a13b11360f3ff7ecefeab6c057",
+          "file": "C:\\Users\\Ro\\AppData\\Local\\Temp\\aetherfall-voice-WKHbxc\\chunk-2.mp3",
+          "exactVoice": true
+        }
+      ],
+      "merged": {
+        "file": "evidence/aria-edge-long-merged.mp3",
+        "bytes": 923040,
+        "durationSeconds": 76.92,
+        "sha256": "f0566f62f954b39c8a96de1ce33c3200dfa01b3760bde9699c3e99be2e4793e3"
+      }
+    },
+    "ab": {
+      "sampleText": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. 50 ferrite, 15 cristal, moins 3 énergie. La cryo-pompe tient l'eau à moins 0,6 par cycle.",
+      "rankingByLatency": [
+        {
+          "voice": "fr-BE-CharlineNeural",
+          "latencyMs": 997,
+          "durationSeconds": 15.24
+        },
+        {
+          "voice": "fr-FR-RemyMultilingualNeural",
+          "latencyMs": 1021,
+          "durationSeconds": 14.184
+        },
+        {
+          "voice": "fr-FR-VivienneMultilingualNeural",
+          "latencyMs": 1031,
+          "durationSeconds": 13.2
+        },
+        {
+          "voice": "fr-FR-DeniseNeural",
+          "latencyMs": 1033,
+          "durationSeconds": 15.336
+        },
+        {
+          "voice": "fr-FR-HenriNeural",
+          "latencyMs": 1038,
+          "durationSeconds": 14.52
+        },
+        {
+          "voice": "fr-FR-EloiseNeural",
+          "latencyMs": 1081,
+          "durationSeconds": 16.368
+        }
+      ],
+      "medianLatencyMs": 1032,
+      "voices": [
+        {
+          "label": "fr-FR-DeniseNeural",
+          "requestedVoice": "fr-FR-DeniseNeural",
+          "voice": "fr-FR-DeniseNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-DeniseNeural",
+          "lang": "fr-FR",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 184032,
+          "latencyMs": 1033,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 15.336,
+          "sha256": "1543a5a006f5246975726d99eadaa3d7efad5904496895c266771bacf4090931",
+          "file": "evidence\\voice-ab\\01-denise.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "fr-FR-VivienneMultilingualNeural",
+          "requestedVoice": "fr-FR-VivienneMultilingualNeural",
+          "voice": "fr-FR-VivienneMultilingualNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-VivienneMultilingualNeural",
+          "lang": "fr-FR",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 158400,
+          "latencyMs": 1031,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 13.2,
+          "sha256": "dc44362fea8531d8ea2d5f1b30b0f48e37a8715100d4d32c17699f976e0a1c72",
+          "file": "evidence\\voice-ab\\02-vivienne.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "fr-FR-EloiseNeural",
+          "requestedVoice": "fr-FR-EloiseNeural",
+          "voice": "fr-FR-EloiseNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-EloiseNeural",
+          "lang": "fr-FR",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 196416,
+          "latencyMs": 1081,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 16.368,
+          "sha256": "a3aa2523b606d2ca2b7f26caa966a665cf421944ff5fbbbb5e0864a89a75a334",
+          "file": "evidence\\voice-ab\\03-eloise.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "fr-FR-HenriNeural",
+          "requestedVoice": "fr-FR-HenriNeural",
+          "voice": "fr-FR-HenriNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-HenriNeural",
+          "lang": "fr-FR",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 174240,
+          "latencyMs": 1038,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 14.52,
+          "sha256": "6a7191e728564c3e9348ea61e537a4ee7920586b148c8c18d78a2e90938acedc",
+          "file": "evidence\\voice-ab\\04-henri.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "fr-FR-RemyMultilingualNeural",
+          "requestedVoice": "fr-FR-RemyMultilingualNeural",
+          "voice": "fr-FR-RemyMultilingualNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-FR-RemyMultilingualNeural",
+          "lang": "fr-FR",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 170208,
+          "latencyMs": 1021,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 14.184,
+          "sha256": "061ee354efa7cdf777bc3cce821bf776df85355ebd8fe7cac32d39c347eeae13",
+          "file": "evidence\\voice-ab\\05-remy.mp3",
+          "exactVoice": true
+        },
+        {
+          "label": "fr-BE-CharlineNeural",
+          "requestedVoice": "fr-BE-CharlineNeural",
+          "voice": "fr-BE-CharlineNeural",
+          "provider": "microsoft-edge-neural",
+          "servedVoice": "fr-BE-CharlineNeural",
+          "lang": "fr-BE",
+          "chars": 194,
+          "charsHeader": 194,
+          "bytes": 182880,
+          "latencyMs": 997,
+          "contentType": "audio/mpeg",
+          "durationSeconds": 15.24,
+          "sha256": "900a5fc817c1afd07fc3b8c467a5e38c5fa80459be40172635989bff93936786",
+          "file": "evidence\\voice-ab\\06-charline.mp3",
+          "exactVoice": true
+        }
+      ]
+    },
+    "checks": {
+      "deployedBuildReachable": true,
+      "providerEdgeNeural": true,
+      "defaultVoiceExact": true,
+      "frenchLocale": true,
+      "noTextTruncation": true,
+      "audioNonEmpty": true,
+      "longReplyMerged": true,
+      "abVoicesTested": 6,
+      "abAllExactFrenchVoices": true
+    },
+    "limits": [
+      "No human listening or speech-to-text judgment: the proof measures provider, voice, locale, text coverage, bytes and duration, not pronunciation quality.",
+      "The long-reply merge is validated by MP3 frame concatenation and ffprobe duration; the in-browser playback path is covered by unit tests, not re-clicked in this script.",
+      "The long reply is proof text, not a live LLM answer: Pollinations remains rate-limited on the shared Worker egress IP.",
+      "MP3 samples are fresh syntheses from the deployed API; Edge varies slightly between renders, so byte counts and durations are indicative."
+    ],
+    "note": "Preuve automatisée rejouée sur la production après le déploiement 7c6956ab-8ab2-42ba-821d-09832c825f41 (build index-CmV90r1Z.js)."
+  },
+  "browserAutomatedProof": {
+    "file": "evidence/browser-voice-proof.json",
+    "log": "evidence/browser-voice-proof.log",
+    "capturedAt": "2026-11-29T00:39:53.606Z",
+    "origin": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+    "browser": "chromium 159.0.8154.6 headless",
+    "browserInfo": {
+      "name": "chromium",
+      "version": "159.0.8154.6",
+      "headless": true
+    },
+    "build": "/assets/index-CmV90r1Z.js",
+    "buildUrl": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/assets/index-CmV90r1Z.js",
+    "buildSha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf",
+    "mute": {
+      "firstPlayback": {
+        "paused": false,
+        "currentTime": 0.273694,
+        "duration": 6.72,
+        "playback": "playing",
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "cache": "worker",
+        "src": true
+      },
+      "firstStartLatencyMs": 1397,
+      "stopLatencyMs": 209,
+      "stoppedAudio": {
+        "paused": true,
+        "currentTime": 0,
+        "duration": null,
+        "playback": "",
+        "provider": "",
+        "voice": "",
+        "cache": "",
+        "src": false
+      },
+      "resumedPlayback": {
+        "paused": false,
+        "currentTime": 0.300894,
+        "duration": 5.736,
+        "playback": "playing",
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "cache": "worker",
+        "src": true
+      },
+      "speechSynthesisCalls": 0
+    },
+    "cache": {
+      "replayStartLatencyMs": 297,
+      "replayCache": "memory",
+      "replayNewTtsRequests": 0,
+      "firstStartLatencyMs": 1397
+    },
+    "longReply": {
+      "textChars": 1106,
+      "chunkChars": [
+        822,
+        283
+      ],
+      "requests": [
+        {
+          "chars": 822,
+          "charsHeader": 822,
+          "bytes": 701280,
+          "contentType": "audio/mpeg"
+        },
+        {
+          "chars": 283,
+          "charsHeader": 283,
+          "bytes": 221760,
+          "contentType": "audio/mpeg"
+        }
+      ],
+      "chunkDurations": [
+        58.44,
+        18.48
+      ],
+      "sumChunkDurations": 76.92,
+      "merged": {
+        "file": "evidence/aria-browser-long-merged.mp3",
+        "bytes": 923040,
+        "durationSeconds": 76.92,
+        "sha256": "296de295e6293fe82f8981d612efc9e3e8bd0f59a72533d7b7e5aac10beea0cd"
+      },
+      "browser": {
+        "durationSeconds": 76.92,
+        "maxTimeSeconds": 76.92,
+        "ended": true,
+        "provider": "microsoft-edge-neural",
+        "voice": "fr-FR-DeniseNeural",
+        "speechSynthesisCalls": 0,
+        "events": [
+          {
+            "name": "emptied",
+            "at": 20651,
+            "currentTime": 0,
+            "duration": null,
+            "paused": true,
+            "playback": "",
+            "provider": "",
+            "voice": "",
+            "src": false
+          },
+          {
+            "name": "emptied",
+            "at": 22112,
+            "currentTime": 0,
+            "duration": null,
+            "paused": false,
+            "playback": "loading",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": true
+          },
+          {
+            "name": "loadedmetadata",
+            "at": 22119,
+            "currentTime": 0,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "loading",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": true
+          },
+          {
+            "name": "playing",
+            "at": 22129,
+            "currentTime": 0,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "loading",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": true
+          },
+          {
+            "name": "pause",
+            "at": 99100,
+            "currentTime": 76.92,
+            "duration": 76.92,
+            "paused": true,
+            "playback": "playing",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": true
+          },
+          {
+            "name": "ended",
+            "at": 99100,
+            "currentTime": 76.92,
+            "duration": 76.92,
+            "paused": true,
+            "playback": "playing",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": true
+          },
+          {
+            "name": "emptied",
+            "at": 99102,
+            "currentTime": 0,
+            "duration": null,
+            "paused": true,
+            "playback": "ended",
+            "provider": "microsoft-edge-neural",
+            "voice": "fr-FR-DeniseNeural",
+            "src": false
+          }
+        ],
+        "samples": [
+          {
+            "at": 22386,
+            "currentTime": 0.229543,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 22918,
+            "currentTime": 0.754305,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 23453,
+            "currentTime": 1.282785,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 23985,
+            "currentTime": 1.828736,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 24509,
+            "currentTime": 2.345069,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 25047,
+            "currentTime": 2.876794,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 25578,
+            "currentTime": 3.421162,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 26109,
+            "currentTime": 3.94403,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 26644,
+            "currentTime": 4.473371,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 27179,
+            "currentTime": 5.021887,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 27698,
+            "currentTime": 5.532532,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 28230,
+            "currentTime": 6.05776,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 28762,
+            "currentTime": 6.605077,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 29301,
+            "currentTime": 7.13566,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 29831,
+            "currentTime": 7.658622,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 30367,
+            "currentTime": 8.209436,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 30885,
+            "currentTime": 8.71955,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 31419,
+            "currentTime": 9.264698,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 31954,
+            "currentTime": 9.795986,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 32492,
+            "currentTime": 10.326293,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 33023,
+            "currentTime": 10.851628,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 33555,
+            "currentTime": 11.395401,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 34073,
+            "currentTime": 11.906553,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 34606,
+            "currentTime": 12.453044,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 35134,
+            "currentTime": 12.974639,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 35667,
+            "currentTime": 13.50066,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 36200,
+            "currentTime": 14.04622,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 36730,
+            "currentTime": 14.570247,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 37268,
+            "currentTime": 15.100609,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 37799,
+            "currentTime": 15.645775,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 38331,
+            "currentTime": 16.171685,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 38861,
+            "currentTime": 16.692828,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 39384,
+            "currentTime": 17.230572,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 39919,
+            "currentTime": 17.757247,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 40456,
+            "currentTime": 18.28808,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 40989,
+            "currentTime": 18.83524,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 41511,
+            "currentTime": 19.350065,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 42045,
+            "currentTime": 19.877376,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 42579,
+            "currentTime": 20.424286,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 43110,
+            "currentTime": 20.94907,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 43644,
+            "currentTime": 21.476809,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 44165,
+            "currentTime": 22.010336,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 44708,
+            "currentTime": 22.546325,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 45239,
+            "currentTime": 23.069714,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 45771,
+            "currentTime": 23.616577,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 46305,
+            "currentTime": 24.143672,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 46822,
+            "currentTime": 24.653238,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 47352,
+            "currentTime": 25.196068,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 47887,
+            "currentTime": 25.724959,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 48422,
+            "currentTime": 26.252402,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 48952,
+            "currentTime": 26.796617,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 49486,
+            "currentTime": 27.323464,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 50018,
+            "currentTime": 27.847719,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 50549,
+            "currentTime": 28.393299,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 51082,
+            "currentTime": 28.919697,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 51607,
+            "currentTime": 29.436842,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 52143,
+            "currentTime": 29.987028,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 52676,
+            "currentTime": 30.512849,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 53196,
+            "currentTime": 31.024623,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 53730,
+            "currentTime": 31.573102,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 54264,
+            "currentTime": 32.100995,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 54799,
+            "currentTime": 32.626843,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 55321,
+            "currentTime": 33.164142,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 55865,
+            "currentTime": 33.70095,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 56393,
+            "currentTime": 34.221188,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 56915,
+            "currentTime": 34.756721,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 57448,
+            "currentTime": 35.282944,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 57978,
+            "currentTime": 35.825351,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 58512,
+            "currentTime": 36.353277,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 59044,
+            "currentTime": 36.878968,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 59573,
+            "currentTime": 37.420192,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 60105,
+            "currentTime": 37.946424,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 60634,
+            "currentTime": 38.467639,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 61170,
+            "currentTime": 39.0167,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 61706,
+            "currentTime": 39.548364,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 62228,
+            "currentTime": 40.0614,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 62763,
+            "currentTime": 40.610849,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 63298,
+            "currentTime": 41.138313,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 63832,
+            "currentTime": 41.666251,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 64353,
+            "currentTime": 42.200172,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 64889,
+            "currentTime": 42.72923,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 65424,
+            "currentTime": 43.258136,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 65950,
+            "currentTime": 43.796696,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 66495,
+            "currentTime": 44.335383,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 67033,
+            "currentTime": 44.866272,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 67569,
+            "currentTime": 45.415982,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 68087,
+            "currentTime": 45.927696,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 68620,
+            "currentTime": 46.452432,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 69156,
+            "currentTime": 47.003488,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 69691,
+            "currentTime": 47.531946,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 70212,
+            "currentTime": 48.045137,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 70746,
+            "currentTime": 48.592905,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 71277,
+            "currentTime": 49.116479,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 71807,
+            "currentTime": 49.640153,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 72345,
+            "currentTime": 50.192691,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 72878,
+            "currentTime": 50.717245,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 73412,
+            "currentTime": 51.244867,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 73934,
+            "currentTime": 51.779667,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 74467,
+            "currentTime": 52.305731,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 74994,
+            "currentTime": 52.825898,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 75538,
+            "currentTime": 53.384611,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 76071,
+            "currentTime": 53.91083,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 76606,
+            "currentTime": 54.438548,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 77136,
+            "currentTime": 54.98239,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 77670,
+            "currentTime": 55.509334,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 78205,
+            "currentTime": 56.037463,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 78740,
+            "currentTime": 56.586558,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 79261,
+            "currentTime": 57.099328,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 79794,
+            "currentTime": 57.625594,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 80325,
+            "currentTime": 58.171135,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 80857,
+            "currentTime": 58.695096,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 81384,
+            "currentTime": 59.215759,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 81926,
+            "currentTime": 59.772193,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 82458,
+            "currentTime": 60.296296,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 82992,
+            "currentTime": 60.823114,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 83510,
+            "currentTime": 61.35504,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 84053,
+            "currentTime": 61.890764,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 84575,
+            "currentTime": 62.405646,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 85112,
+            "currentTime": 62.956691,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 85643,
+            "currentTime": 63.481021,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 86179,
+            "currentTime": 64.009744,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 86700,
+            "currentTime": 64.543176,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 87234,
+            "currentTime": 65.07096,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 87769,
+            "currentTime": 65.598995,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 88293,
+            "currentTime": 66.13654,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 88833,
+            "currentTime": 66.670214,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 89353,
+            "currentTime": 67.181117,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 89887,
+            "currentTime": 67.730382,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 90423,
+            "currentTime": 68.259349,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 90957,
+            "currentTime": 68.785684,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 91492,
+            "currentTime": 69.335325,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 92013,
+            "currentTime": 69.848876,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 92547,
+            "currentTime": 70.37579,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 93082,
+            "currentTime": 70.925367,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 93616,
+            "currentTime": 71.452143,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 94137,
+            "currentTime": 71.9847,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 94672,
+            "currentTime": 72.514212,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 95198,
+            "currentTime": 73.032595,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 95727,
+            "currentTime": 73.574293,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 96265,
+            "currentTime": 74.107969,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 96801,
+            "currentTime": 74.636392,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 97335,
+            "currentTime": 75.182704,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 97857,
+            "currentTime": 75.697725,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 98390,
+            "currentTime": 76.224444,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          },
+          {
+            "at": 98922,
+            "currentTime": 76.770359,
+            "duration": 76.92,
+            "paused": false,
+            "playback": "playing"
+          }
+        ]
+      }
+    },
+    "checks": {
+      "audioPlayed": true,
+      "muteStoppedUnderOneSecond": true,
+      "voiceSurvivedMute": true,
+      "cacheReplay": true,
+      "longReplyEnded": true,
+      "noTruncation": true,
+      "browserDurationMatchesChunks": true,
+      "noBrowserFallback": true,
+      "consoleErrors": 0,
+      "ttsFailures": 0
+    },
+    "limits": [
+      "No human listening or speech-to-text judgment: this proof observes playback, stop latency, network chunks, X-TTS-Chars, ffprobe durations and the media clock, not pronunciation quality.",
+      "The long reply is injected through the app’s own aetherfall:aria-bark event, which feeds the same speechText/chunk/merge/play path as a real ARIA answer.",
+      "Chromium is Playwright’s headless build on this machine; the page is the public published origin.",
+      "The game is paused during the proof so no authored bark can interrupt the long line.",
+      "The cache replay is observed on the same page and voice: the second identical line reports dataset.cache=memory, makes no new /api/tts request and starts faster than the first synthesis."
+    ]
+  },
+  "voiceLexicon": {
+    "decimalComma": true,
+    "symbols": {
+      "minus": "−",
+      "plus": "+",
+      "comparisonAtLeast": "≥",
+      "comparisonAtMost": "≤",
+      "percent": "%",
+      "plusMinus": "±",
+      "times": "×",
+      "energy": "⚡"
+    },
+    "implementation": "src/game/voice.ts speechText",
+    "test": "bun run test:voice",
+    "examples": [
+      "Eau −0.6/cycle → Eau moins 0,6 par cycle",
+      "moral 70.5 % → moral 70,5 pour cent",
+      "R&D +30 % → recherche et développement plus 30 pour cent",
+      "Défense ≥ 5 → Défense au moins 5",
+      "moral ≤ 3 → moral au plus 3"
+    ],
+    "note": "Affichage inchangé ; +, ≥ et ≤ sont explicites pour tous les fournisseurs TTS. Le probe lexical n’est pas masqué : son score canonique est 5 %, avec les deux écarts ASR listés."
+  },
+  "lastUpdatedAt": "2026-11-29T01:01:08.953779+00:00",
+  "asrProof": {
+    "file": "evidence/asr-voice-proof.json",
+    "transcripts": "evidence/asr-transcripts.txt",
+    "shortCapture": "evidence/asr-short-capture.json",
+    "capturedAt": "2026-11-29T00:52:39.925207+00:00",
+    "build": "/assets/index-CmV90r1Z.js",
+    "bundleSha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf",
+    "asr": {
+      "engine": "faster-whisper",
+      "engineVersion": "1.2.1",
+      "model": "large-v3-turbo",
+      "modelUrl": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+      "install": "python -m pip install --user faster-whisper \"av==16.0.1\"",
+      "command": "python scripts/prove-asr.py",
+      "device": "cpu",
+      "computeType": "int8",
+      "language": "fr",
+      "beamSize": 5,
+      "wordTimestamps": true,
+      "vad": false,
+      "conditionOnPreviousText": false,
+      "modelLoadSeconds": 2.97,
+      "modelCache": "C:/tmp/aria-asr/models",
+      "noApiKey": true
+    },
+    "audio": {
+      "short": {
+        "file": "evidence/aria-asr-short.mp3",
+        "bytes": 96768,
+        "sha256": "addee9f9a6b58c883675410c17b818c41d564809de64c406f2c198b03174250a",
+        "durationSeconds": 8.064
+      },
+      "long": {
+        "file": "evidence/aria-browser-long-merged.mp3",
+        "bytes": 923040,
+        "sha256": "296de295e6293fe82f8981d612efc9e3e8bd0f59a72533d7b7e5aac10beea0cd",
+        "durationSeconds": 76.92
+      },
+      "unitProbe": {
+        "file": "evidence/aria-asr-units.mp3",
+        "bytes": 80352,
+        "sha256": "1ade1ee1ff201ba17ea0bbc5cb2680295a74c92b666e4dbc2636b9a0db164a64",
+        "durationSeconds": 6.696
+      },
+      "lexiconProbe": {
+        "file": "evidence/aria-asr-lexicon.mp3",
+        "bytes": 247104,
+        "sha256": "fa6c578ccec28a9463a03407feeed5b4cb2aae8a011446e06af8ef85b7e4277f",
+        "durationSeconds": 20.592
+      }
+    },
+    "short": {
+      "source": "Eau −0.6/cycle, moral 70.5 %, réserve 50 FE · 15 CR.",
+      "expected": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+      "audio": {
+        "file": "evidence/aria-asr-short.mp3",
+        "bytes": 96768,
+        "sha256": "addee9f9a6b58c883675410c17b818c41d564809de64c406f2c198b03174250a",
+        "durationSeconds": 8.064
+      },
+      "transcript": "Au moins 0,6 par cycle, moral 70,5%, réserve 50 ferrites, 15 cristals.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.06,
+          "text": "Au moins 0,6 par cycle, moral 70,5%, réserve 50 ferrites, 15 cristals.",
+          "avgLogProb": -0.1415,
+          "noSpeechProb": 0.0
+        }
+      ],
+      "words": [
+        {
+          "word": " Au",
+          "start": 0.0,
+          "end": 0.26,
+          "probability": 0.7605
+        },
+        {
+          "word": " moins",
+          "start": 0.26,
+          "end": 0.46,
+          "probability": 0.9975
+        },
+        {
+          "word": " 0",
+          "start": 0.46,
+          "end": 0.66,
+          "probability": 0.9943
+        },
+        {
+          "word": ",6",
+          "start": 0.66,
+          "end": 1.32,
+          "probability": 0.9818
+        },
+        {
+          "word": " par",
+          "start": 1.32,
+          "end": 1.56,
+          "probability": 0.9476
+        },
+        {
+          "word": " cycle,",
+          "start": 1.56,
+          "end": 1.9,
+          "probability": 0.9986
+        },
+        {
+          "word": " moral",
+          "start": 2.3,
+          "end": 2.56,
+          "probability": 0.5598
+        },
+        {
+          "word": " 70",
+          "start": 2.56,
+          "end": 3.12,
+          "probability": 0.9986
+        },
+        {
+          "word": ",5%,",
+          "start": 3.12,
+          "end": 4.28,
+          "probability": 0.8989
+        },
+        {
+          "word": " réserve",
+          "start": 4.28,
+          "end": 5.16,
+          "probability": 0.9966
+        },
+        {
+          "word": " 50",
+          "start": 5.16,
+          "end": 5.52,
+          "probability": 0.9974
+        },
+        {
+          "word": " ferrites,",
+          "start": 5.52,
+          "end": 6.06,
+          "probability": 0.6536
+        },
+        {
+          "word": " 15",
+          "start": 6.28,
+          "end": 6.54,
+          "probability": 0.9998
+        },
+        {
+          "word": " cristals.",
+          "start": 6.54,
+          "end": 7.06,
+          "probability": 0.9213
+        }
+      ],
+      "language": "fr",
+      "languageProbability": 1,
+      "asrDurationSeconds": 8.064,
+      "transcribeSeconds": 7.08,
+      "scores": {
+        "strict": {
+          "referenceTokens": 14,
+          "hypothesisTokens": 14,
+          "distance": 3,
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.2143,
+          "matchRatio": 0.7857
+        },
+        "canonical": {
+          "referenceTokens": 14,
+          "hypothesisTokens": 14,
+          "distance": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.0,
+          "matchRatio": 1.0
+        }
+      },
+      "tokenErrors": [
+        {
+          "type": "substitution",
+          "referenceIndex": 0,
+          "hypothesisIndex": 0,
+          "expected": "eau",
+          "actual": "au",
+          "atSeconds": 0.0,
+          "asrProbability": 0.7605,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 11,
+          "hypothesisIndex": 11,
+          "expected": "ferrite",
+          "actual": "ferrites",
+          "atSeconds": 4.28,
+          "asrProbability": 0.9966,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 13,
+          "hypothesisIndex": 13,
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 5.52,
+          "asrProbability": 0.6536,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        }
+      ],
+      "normalizedTokenErrors": [],
+      "checks": {
+        "decimalCommaPresent": true,
+        "decimalReadAsPoint": false,
+        "minusCount": 1,
+        "expectedMinusCount": 1,
+        "pourCentCount": 1,
+        "expectedPourCentCount": 1,
+        "unitsPresent": true,
+        "tailMatches": true,
+        "startMatches": true,
+        "tokenCountRatio": 1.0,
+        "repeatedFiveGrams": []
+      }
+    },
+    "long": {
+      "source": "Sol 1, cycle 1/12 : 4/4 colons, moral 70 %, R&D +30 %. Réserve 50 FE · 15 CR, −3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge ; la biomasse alimente les serres et la cryo-pompe maintient l'eau à −0,6/cycle. Le réseau produit 42 unités d'énergie pour une demande de 38 ; aucun module hors ligne. La priorité reste la balise de saut : 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque : deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle ; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 CR par cycle ; une fonderie de ferrite en rapporte 8. Gardez 25 FE et 15 CR pour la tourelle suivante.",
+      "expected": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque: deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle; une fonderie de ferrite en rapporte 8. Gardez 25 ferrite et 15 cristal pour la tourelle suivante.",
+      "audio": {
+        "file": "evidence/aria-browser-long-merged.mp3",
+        "bytes": 923040,
+        "sha256": "296de295e6293fe82f8981d612efc9e3e8bd0f59a72533d7b7e5aac10beea0cd",
+        "durationSeconds": 76.92
+      },
+      "transcript": "Sol 1, cycle 1 sur 12, 4 sur 4 colons, moral 70%, recherche et développement plus 30%. Réserve 50 férites, 15 cristals, moins 3 énergies. Les extracteurs de férites et de cristals tournent à pleine charge, la biomasse alimente les serres et la cryopompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38, aucun module hors ligne. La priorité reste la balise de saut, 180 points de recherche, puis 6 cycles d'alimentation. Population 4 sur 6, emploi 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque, 2 tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eaux et 1,4 nourriture par cycle, un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno-adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle, une fonderie de férite en rapporte 8. Gardez 25 férite et 15 cristal pour la tourelle suivante.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.54,
+          "text": "Sol 1, cycle 1 sur 12, 4 sur 4 colons, moral 70%, recherche et développement plus 30%.",
+          "avgLogProb": -0.1208,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 7.54,
+          "end": 11.88,
+          "text": "Réserve 50 férites, 15 cristals, moins 3 énergies.",
+          "avgLogProb": -0.1208,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 12.7,
+          "end": 20.9,
+          "text": "Les extracteurs de férites et de cristals tournent à pleine charge, la biomasse alimente les serres et la cryopompe maintient l'eau à moins 0,6 par cycle.",
+          "avgLogProb": -0.1208,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 21.56,
+          "end": 26.76,
+          "text": "Le réseau produit 42 unités d'énergie pour une demande de 38, aucun module hors ligne.",
+          "avgLogProb": -0.1208,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 26.76,
+          "end": 33.44,
+          "text": "La priorité reste la balise de saut, 180 points de recherche, puis 6 cycles d'alimentation.",
+          "avgLogProb": -0.1038,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 34.36,
+          "end": 38.14,
+          "text": "Population 4 sur 6, emploi 3 sur 4, défense 12.",
+          "avgLogProb": -0.1038,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 39.24,
+          "end": 45.32,
+          "text": "La prochaine menace arrive au sol 3 avec 24 points d'attaque, 2 tourelles suffisent si le noyau reste relié.",
+          "avgLogProb": -0.1038,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 45.92,
+          "end": 50.52,
+          "text": "La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise.",
+          "avgLogProb": -0.1038,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 50.52,
+          "end": 57.48,
+          "text": "Les colons consomment 1,2 eaux et 1,4 nourriture par cycle, un stock sous 10 déclenche l'alerte.",
+          "avgLogProb": -0.0922,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 58.62,
+          "end": 64.3,
+          "text": "Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno-adjacent à l'atterrisseur.",
+          "avgLogProb": -0.0922,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 64.86,
+          "end": 71.54,
+          "text": "Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle, une fonderie de férite en rapporte 8.",
+          "avgLogProb": -0.0922,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 72.6,
+          "end": 75.96,
+          "text": "Gardez 25 férite et 15 cristal pour la tourelle suivante.",
+          "avgLogProb": -0.0922,
+          "noSpeechProb": 0.0
+        }
+      ],
+      "words": [
+        {
+          "word": " Sol",
+          "start": 0.0,
+          "end": 0.48,
+          "probability": 0.8708
+        },
+        {
+          "word": " 1,",
+          "start": 0.48,
+          "end": 0.64,
+          "probability": 0.9718
+        },
+        {
+          "word": " cycle",
+          "start": 0.96,
+          "end": 1.2,
+          "probability": 0.5387
+        },
+        {
+          "word": " 1",
+          "start": 1.2,
+          "end": 1.32,
+          "probability": 0.9975
+        },
+        {
+          "word": " sur",
+          "start": 1.32,
+          "end": 1.5,
+          "probability": 0.9983
+        },
+        {
+          "word": " 12,",
+          "start": 1.5,
+          "end": 1.8,
+          "probability": 0.9977
+        },
+        {
+          "word": " 4",
+          "start": 2.04,
+          "end": 2.36,
+          "probability": 0.9991
+        },
+        {
+          "word": " sur",
+          "start": 2.36,
+          "end": 2.62,
+          "probability": 1.0
+        },
+        {
+          "word": " 4",
+          "start": 2.62,
+          "end": 2.88,
+          "probability": 0.9997
+        },
+        {
+          "word": " colons,",
+          "start": 2.88,
+          "end": 3.28,
+          "probability": 0.879
+        },
+        {
+          "word": " moral",
+          "start": 3.64,
+          "end": 3.9,
+          "probability": 0.724
+        },
+        {
+          "word": " 70%,",
+          "start": 3.9,
+          "end": 5.0,
+          "probability": 0.9543
+        },
+        {
+          "word": " recherche",
+          "start": 5.0,
+          "end": 5.6,
+          "probability": 0.9847
+        },
+        {
+          "word": " et",
+          "start": 5.6,
+          "end": 5.76,
+          "probability": 0.9984
+        },
+        {
+          "word": " développement",
+          "start": 5.76,
+          "end": 6.16,
+          "probability": 0.9999
+        },
+        {
+          "word": " plus",
+          "start": 6.16,
+          "end": 6.46,
+          "probability": 0.987
+        },
+        {
+          "word": " 30%.",
+          "start": 6.46,
+          "end": 7.54,
+          "probability": 0.9975
+        },
+        {
+          "word": " Réserve",
+          "start": 7.54,
+          "end": 8.64,
+          "probability": 0.9938
+        },
+        {
+          "word": " 50",
+          "start": 8.64,
+          "end": 9.04,
+          "probability": 0.9836
+        },
+        {
+          "word": " férites,",
+          "start": 9.04,
+          "end": 9.52,
+          "probability": 0.6782
+        },
+        {
+          "word": " 15",
+          "start": 9.78,
+          "end": 10.06,
+          "probability": 0.9999
+        },
+        {
+          "word": " cristals,",
+          "start": 10.06,
+          "end": 10.62,
+          "probability": 0.9153
+        },
+        {
+          "word": " moins",
+          "start": 10.9,
+          "end": 11.14,
+          "probability": 0.9987
+        },
+        {
+          "word": " 3",
+          "start": 11.14,
+          "end": 11.36,
+          "probability": 0.994
+        },
+        {
+          "word": " énergies.",
+          "start": 11.36,
+          "end": 11.88,
+          "probability": 0.9396
+        },
+        {
+          "word": " Les",
+          "start": 12.7,
+          "end": 13.26,
+          "probability": 0.9994
+        },
+        {
+          "word": " extracteurs",
+          "start": 13.26,
+          "end": 13.82,
+          "probability": 0.9989
+        },
+        {
+          "word": " de",
+          "start": 13.82,
+          "end": 13.98,
+          "probability": 1.0
+        },
+        {
+          "word": " férites",
+          "start": 13.98,
+          "end": 14.34,
+          "probability": 0.9284
+        },
+        {
+          "word": " et",
+          "start": 14.34,
+          "end": 14.48,
+          "probability": 1.0
+        },
+        {
+          "word": " de",
+          "start": 14.48,
+          "end": 14.6,
+          "probability": 1.0
+        },
+        {
+          "word": " cristals",
+          "start": 14.6,
+          "end": 15.04,
+          "probability": 0.9069
+        },
+        {
+          "word": " tournent",
+          "start": 15.04,
+          "end": 15.36,
+          "probability": 0.9995
+        },
+        {
+          "word": " à",
+          "start": 15.36,
+          "end": 15.46,
+          "probability": 1.0
+        },
+        {
+          "word": " pleine",
+          "start": 15.46,
+          "end": 15.7,
+          "probability": 0.9947
+        },
+        {
+          "word": " charge,",
+          "start": 15.7,
+          "end": 16.04,
+          "probability": 0.9998
+        },
+        {
+          "word": " la",
+          "start": 16.3,
+          "end": 16.52,
+          "probability": 0.9996
+        },
+        {
+          "word": " biomasse",
+          "start": 16.52,
+          "end": 17.0,
+          "probability": 0.9988
+        },
+        {
+          "word": " alimente",
+          "start": 17.0,
+          "end": 17.4,
+          "probability": 0.9761
+        },
+        {
+          "word": " les",
+          "start": 17.4,
+          "end": 17.62,
+          "probability": 0.9872
+        },
+        {
+          "word": " serres",
+          "start": 17.62,
+          "end": 17.84,
+          "probability": 0.9486
+        },
+        {
+          "word": " et",
+          "start": 17.84,
+          "end": 17.92,
+          "probability": 0.9995
+        },
+        {
+          "word": " la",
+          "start": 17.92,
+          "end": 18.08,
+          "probability": 0.9999
+        },
+        {
+          "word": " cryopompe",
+          "start": 18.08,
+          "end": 18.62,
+          "probability": 0.9905
+        },
+        {
+          "word": " maintient",
+          "start": 18.62,
+          "end": 19.0,
+          "probability": 0.9989
+        },
+        {
+          "word": " l",
+          "start": 19.0,
+          "end": 19.12,
+          "probability": 0.9998
+        },
+        {
+          "word": "'eau",
+          "start": 19.12,
+          "end": 19.2,
+          "probability": 1.0
+        },
+        {
+          "word": " à",
+          "start": 19.2,
+          "end": 19.34,
+          "probability": 0.9999
+        },
+        {
+          "word": " moins",
+          "start": 19.34,
+          "end": 19.52,
+          "probability": 0.9895
+        },
+        {
+          "word": " 0",
+          "start": 19.52,
+          "end": 19.76,
+          "probability": 0.9997
+        },
+        {
+          "word": ",6",
+          "start": 19.76,
+          "end": 20.4,
+          "probability": 0.9988
+        },
+        {
+          "word": " par",
+          "start": 20.4,
+          "end": 20.62,
+          "probability": 0.9845
+        },
+        {
+          "word": " cycle.",
+          "start": 20.62,
+          "end": 20.9,
+          "probability": 0.9968
+        },
+        {
+          "word": " Le",
+          "start": 21.56,
+          "end": 22.12,
+          "probability": 0.9997
+        },
+        {
+          "word": " réseau",
+          "start": 22.12,
+          "end": 22.44,
+          "probability": 0.9995
+        },
+        {
+          "word": " produit",
+          "start": 22.44,
+          "end": 22.76,
+          "probability": 0.9999
+        },
+        {
+          "word": " 42",
+          "start": 22.76,
+          "end": 23.24,
+          "probability": 0.9997
+        },
+        {
+          "word": " unités",
+          "start": 23.24,
+          "end": 23.64,
+          "probability": 0.9997
+        },
+        {
+          "word": " d",
+          "start": 23.64,
+          "end": 23.78,
+          "probability": 1.0
+        },
+        {
+          "word": "'énergie",
+          "start": 23.78,
+          "end": 24.1,
+          "probability": 0.9999
+        },
+        {
+          "word": " pour",
+          "start": 24.1,
+          "end": 24.36,
+          "probability": 0.9995
+        },
+        {
+          "word": " une",
+          "start": 24.36,
+          "end": 24.52,
+          "probability": 1.0
+        },
+        {
+          "word": " demande",
+          "start": 24.52,
+          "end": 24.88,
+          "probability": 0.9999
+        },
+        {
+          "word": " de",
+          "start": 24.88,
+          "end": 25.1,
+          "probability": 1.0
+        },
+        {
+          "word": " 38,",
+          "start": 25.1,
+          "end": 25.5,
+          "probability": 0.9996
+        },
+        {
+          "word": " aucun",
+          "start": 25.76,
+          "end": 25.98,
+          "probability": 0.9999
+        },
+        {
+          "word": " module",
+          "start": 25.98,
+          "end": 26.34,
+          "probability": 0.9944
+        },
+        {
+          "word": " hors",
+          "start": 26.34,
+          "end": 26.54,
+          "probability": 0.977
+        },
+        {
+          "word": " ligne.",
+          "start": 26.54,
+          "end": 26.76,
+          "probability": 0.9549
+        },
+        {
+          "word": " La",
+          "start": 26.76,
+          "end": 27.96,
+          "probability": 0.9791
+        },
+        {
+          "word": " priorité",
+          "start": 27.96,
+          "end": 28.56,
+          "probability": 0.9991
+        },
+        {
+          "word": " reste",
+          "start": 28.56,
+          "end": 28.88,
+          "probability": 0.9999
+        },
+        {
+          "word": " la",
+          "start": 28.88,
+          "end": 29.06,
+          "probability": 0.9997
+        },
+        {
+          "word": " balise",
+          "start": 29.06,
+          "end": 29.42,
+          "probability": 0.9981
+        },
+        {
+          "word": " de",
+          "start": 29.42,
+          "end": 29.58,
+          "probability": 0.9984
+        },
+        {
+          "word": " saut,",
+          "start": 29.58,
+          "end": 29.84,
+          "probability": 0.7663
+        },
+        {
+          "word": " 180",
+          "start": 30.1,
+          "end": 30.48,
+          "probability": 0.9986
+        },
+        {
+          "word": " points",
+          "start": 30.48,
+          "end": 30.96,
+          "probability": 0.999
+        },
+        {
+          "word": " de",
+          "start": 30.96,
+          "end": 31.12,
+          "probability": 1.0
+        },
+        {
+          "word": " recherche,",
+          "start": 31.12,
+          "end": 31.6,
+          "probability": 0.9994
+        },
+        {
+          "word": " puis",
+          "start": 31.94,
+          "end": 32.2,
+          "probability": 0.9995
+        },
+        {
+          "word": " 6",
+          "start": 32.2,
+          "end": 32.38,
+          "probability": 0.8841
+        },
+        {
+          "word": " cycles",
+          "start": 32.38,
+          "end": 32.66,
+          "probability": 0.9962
+        },
+        {
+          "word": " d",
+          "start": 32.66,
+          "end": 32.78,
+          "probability": 1.0
+        },
+        {
+          "word": "'alimentation.",
+          "start": 32.78,
+          "end": 33.44,
+          "probability": 0.9999
+        },
+        {
+          "word": " Population",
+          "start": 34.36,
+          "end": 35.0,
+          "probability": 0.961
+        },
+        {
+          "word": " 4",
+          "start": 35.0,
+          "end": 35.32,
+          "probability": 0.9984
+        },
+        {
+          "word": " sur",
+          "start": 35.32,
+          "end": 35.54,
+          "probability": 0.998
+        },
+        {
+          "word": " 6,",
+          "start": 35.54,
+          "end": 35.92,
+          "probability": 0.9996
+        },
+        {
+          "word": " emploi",
+          "start": 36.3,
+          "end": 36.54,
+          "probability": 0.8629
+        },
+        {
+          "word": " 3",
+          "start": 36.54,
+          "end": 36.72,
+          "probability": 0.9999
+        },
+        {
+          "word": " sur",
+          "start": 36.72,
+          "end": 36.92,
+          "probability": 1.0
+        },
+        {
+          "word": " 4,",
+          "start": 36.92,
+          "end": 37.24,
+          "probability": 0.9998
+        },
+        {
+          "word": " défense",
+          "start": 37.52,
+          "end": 37.86,
+          "probability": 0.9835
+        },
+        {
+          "word": " 12.",
+          "start": 37.86,
+          "end": 38.14,
+          "probability": 0.9993
+        },
+        {
+          "word": " La",
+          "start": 39.04,
+          "end": 39.36,
+          "probability": 0.9997
+        },
+        {
+          "word": " prochaine",
+          "start": 39.36,
+          "end": 39.8,
+          "probability": 0.9998
+        },
+        {
+          "word": " menace",
+          "start": 39.8,
+          "end": 40.22,
+          "probability": 0.9997
+        },
+        {
+          "word": " arrive",
+          "start": 40.22,
+          "end": 40.52,
+          "probability": 0.9998
+        },
+        {
+          "word": " au",
+          "start": 40.52,
+          "end": 40.68,
+          "probability": 0.9991
+        },
+        {
+          "word": " sol",
+          "start": 40.68,
+          "end": 40.9,
+          "probability": 0.9708
+        },
+        {
+          "word": " 3",
+          "start": 40.9,
+          "end": 41.1,
+          "probability": 0.9977
+        },
+        {
+          "word": " avec",
+          "start": 41.1,
+          "end": 41.38,
+          "probability": 0.9996
+        },
+        {
+          "word": " 24",
+          "start": 41.38,
+          "end": 41.8,
+          "probability": 0.9998
+        },
+        {
+          "word": " points",
+          "start": 41.8,
+          "end": 42.18,
+          "probability": 0.9998
+        },
+        {
+          "word": " d",
+          "start": 42.18,
+          "end": 42.32,
+          "probability": 1.0
+        },
+        {
+          "word": "'attaque,",
+          "start": 42.32,
+          "end": 42.68,
+          "probability": 0.9985
+        },
+        {
+          "word": " 2",
+          "start": 42.96,
+          "end": 43.16,
+          "probability": 0.6517
+        },
+        {
+          "word": " tourelles",
+          "start": 43.16,
+          "end": 43.5,
+          "probability": 0.9964
+        },
+        {
+          "word": " suffisent",
+          "start": 43.5,
+          "end": 44.0,
+          "probability": 0.9999
+        },
+        {
+          "word": " si",
+          "start": 44.0,
+          "end": 44.2,
+          "probability": 0.9988
+        },
+        {
+          "word": " le",
+          "start": 44.2,
+          "end": 44.34,
+          "probability": 1.0
+        },
+        {
+          "word": " noyau",
+          "start": 44.34,
+          "end": 44.68,
+          "probability": 0.9996
+        },
+        {
+          "word": " reste",
+          "start": 44.68,
+          "end": 44.96,
+          "probability": 0.9999
+        },
+        {
+          "word": " relié.",
+          "start": 44.96,
+          "end": 45.32,
+          "probability": 0.9982
+        },
+        {
+          "word": " La",
+          "start": 45.92,
+          "end": 46.46,
+          "probability": 0.9995
+        },
+        {
+          "word": " ligne",
+          "start": 46.46,
+          "end": 46.7,
+          "probability": 0.9995
+        },
+        {
+          "word": " de",
+          "start": 46.7,
+          "end": 46.9,
+          "probability": 1.0
+        },
+        {
+          "word": " recherche",
+          "start": 46.9,
+          "end": 47.3,
+          "probability": 0.9999
+        },
+        {
+          "word": " ouvre",
+          "start": 47.3,
+          "end": 47.62,
+          "probability": 0.9999
+        },
+        {
+          "word": " la",
+          "start": 47.62,
+          "end": 47.78,
+          "probability": 0.9655
+        },
+        {
+          "word": " xénologie",
+          "start": 47.78,
+          "end": 48.38,
+          "probability": 0.9797
+        },
+        {
+          "word": " neuronale,",
+          "start": 48.38,
+          "end": 48.98,
+          "probability": 0.9997
+        },
+        {
+          "word": " la",
+          "start": 49.24,
+          "end": 49.46,
+          "probability": 0.9999
+        },
+        {
+          "word": " fusion",
+          "start": 49.46,
+          "end": 49.78,
+          "probability": 0.9998
+        },
+        {
+          "word": " et",
+          "start": 49.78,
+          "end": 49.98,
+          "probability": 0.9991
+        },
+        {
+          "word": " la",
+          "start": 49.98,
+          "end": 50.1,
+          "probability": 1.0
+        },
+        {
+          "word": " balise.",
+          "start": 50.1,
+          "end": 50.52,
+          "probability": 0.9999
+        },
+        {
+          "word": " Les",
+          "start": 50.52,
+          "end": 51.72,
+          "probability": 0.9817
+        },
+        {
+          "word": " colons",
+          "start": 51.72,
+          "end": 52.02,
+          "probability": 0.9147
+        },
+        {
+          "word": " consomment",
+          "start": 52.02,
+          "end": 52.5,
+          "probability": 0.9961
+        },
+        {
+          "word": " 1",
+          "start": 52.5,
+          "end": 52.62,
+          "probability": 0.9989
+        },
+        {
+          "word": ",2",
+          "start": 52.62,
+          "end": 53.14,
+          "probability": 0.9981
+        },
+        {
+          "word": " eaux",
+          "start": 53.14,
+          "end": 53.36,
+          "probability": 0.7384
+        },
+        {
+          "word": " et",
+          "start": 53.36,
+          "end": 53.54,
+          "probability": 0.9997
+        },
+        {
+          "word": " 1",
+          "start": 53.54,
+          "end": 53.7,
+          "probability": 1.0
+        },
+        {
+          "word": ",4",
+          "start": 53.7,
+          "end": 54.28,
+          "probability": 0.9999
+        },
+        {
+          "word": " nourriture",
+          "start": 54.28,
+          "end": 54.86,
+          "probability": 0.978
+        },
+        {
+          "word": " par",
+          "start": 54.86,
+          "end": 55.06,
+          "probability": 0.9999
+        },
+        {
+          "word": " cycle,",
+          "start": 55.06,
+          "end": 55.4,
+          "probability": 0.9995
+        },
+        {
+          "word": " un",
+          "start": 55.6,
+          "end": 55.82,
+          "probability": 0.9465
+        },
+        {
+          "word": " stock",
+          "start": 55.82,
+          "end": 56.14,
+          "probability": 0.996
+        },
+        {
+          "word": " sous",
+          "start": 56.14,
+          "end": 56.34,
+          "probability": 0.9966
+        },
+        {
+          "word": " 10",
+          "start": 56.34,
+          "end": 56.54,
+          "probability": 0.967
+        },
+        {
+          "word": " déclenche",
+          "start": 56.54,
+          "end": 57.02,
+          "probability": 0.9985
+        },
+        {
+          "word": " l",
+          "start": 57.02,
+          "end": 57.12,
+          "probability": 0.9991
+        },
+        {
+          "word": "'alerte.",
+          "start": 57.12,
+          "end": 57.48,
+          "probability": 0.9983
+        },
+        {
+          "word": " Construisez",
+          "start": 58.62,
+          "end": 59.14,
+          "probability": 0.9992
+        },
+        {
+          "word": " une",
+          "start": 59.14,
+          "end": 59.26,
+          "probability": 0.9998
+        },
+        {
+          "word": " serre",
+          "start": 59.26,
+          "end": 59.52,
+          "probability": 0.9933
+        },
+        {
+          "word": " hydroponique",
+          "start": 59.52,
+          "end": 60.16,
+          "probability": 0.9968
+        },
+        {
+          "word": " sur",
+          "start": 60.16,
+          "end": 60.36,
+          "probability": 1.0
+        },
+        {
+          "word": " la",
+          "start": 60.36,
+          "end": 60.48,
+          "probability": 0.9962
+        },
+        {
+          "word": " xénoflore,",
+          "start": 60.48,
+          "end": 61.26,
+          "probability": 0.86
+        },
+        {
+          "word": " puis",
+          "start": 61.46,
+          "end": 61.76,
+          "probability": 0.9999
+        },
+        {
+          "word": " un",
+          "start": 61.76,
+          "end": 61.88,
+          "probability": 1.0
+        },
+        {
+          "word": " laboratoire",
+          "start": 61.88,
+          "end": 62.52,
+          "probability": 0.9999
+        },
+        {
+          "word": " xéno",
+          "start": 62.52,
+          "end": 62.98,
+          "probability": 0.9774
+        },
+        {
+          "word": "-adjacent",
+          "start": 62.98,
+          "end": 63.46,
+          "probability": 0.9047
+        },
+        {
+          "word": " à",
+          "start": 63.46,
+          "end": 63.58,
+          "probability": 0.9999
+        },
+        {
+          "word": " l",
+          "start": 63.58,
+          "end": 63.64,
+          "probability": 0.9896
+        },
+        {
+          "word": "'atterrisseur.",
+          "start": 63.64,
+          "end": 64.3,
+          "probability": 0.9945
+        },
+        {
+          "word": " Une",
+          "start": 64.86,
+          "end": 65.44,
+          "probability": 0.9981
+        },
+        {
+          "word": " ferme",
+          "start": 65.44,
+          "end": 65.82,
+          "probability": 0.9993
+        },
+        {
+          "word": " de",
+          "start": 65.82,
+          "end": 65.92,
+          "probability": 0.9999
+        },
+        {
+          "word": " cristal",
+          "start": 65.92,
+          "end": 66.4,
+          "probability": 0.9451
+        },
+        {
+          "word": " sur",
+          "start": 66.4,
+          "end": 66.62,
+          "probability": 0.9998
+        },
+        {
+          "word": " un",
+          "start": 66.62,
+          "end": 66.78,
+          "probability": 0.9999
+        },
+        {
+          "word": " gisement",
+          "start": 66.78,
+          "end": 67.12,
+          "probability": 0.9993
+        },
+        {
+          "word": " de",
+          "start": 67.12,
+          "end": 67.28,
+          "probability": 0.9999
+        },
+        {
+          "word": " richesse",
+          "start": 67.28,
+          "end": 67.68,
+          "probability": 0.9882
+        },
+        {
+          "word": " 3",
+          "start": 67.68,
+          "end": 67.88,
+          "probability": 0.9643
+        },
+        {
+          "word": " rapporte",
+          "start": 67.88,
+          "end": 68.32,
+          "probability": 0.7729
+        },
+        {
+          "word": " 6",
+          "start": 68.32,
+          "end": 68.56,
+          "probability": 0.9988
+        },
+        {
+          "word": " cristal",
+          "start": 68.56,
+          "end": 69.04,
+          "probability": 0.7714
+        },
+        {
+          "word": " par",
+          "start": 69.04,
+          "end": 69.22,
+          "probability": 0.998
+        },
+        {
+          "word": " cycle,",
+          "start": 69.22,
+          "end": 69.58,
+          "probability": 0.9999
+        },
+        {
+          "word": " une",
+          "start": 69.8,
+          "end": 70.0,
+          "probability": 0.9999
+        },
+        {
+          "word": " fonderie",
+          "start": 70.0,
+          "end": 70.38,
+          "probability": 0.9992
+        },
+        {
+          "word": " de",
+          "start": 70.38,
+          "end": 70.48,
+          "probability": 1.0
+        },
+        {
+          "word": " férite",
+          "start": 70.48,
+          "end": 70.84,
+          "probability": 0.7425
+        },
+        {
+          "word": " en",
+          "start": 70.84,
+          "end": 70.96,
+          "probability": 0.9998
+        },
+        {
+          "word": " rapporte",
+          "start": 70.96,
+          "end": 71.32,
+          "probability": 0.8897
+        },
+        {
+          "word": " 8.",
+          "start": 71.32,
+          "end": 71.54,
+          "probability": 0.9998
+        },
+        {
+          "word": " Gardez",
+          "start": 72.6,
+          "end": 73.08,
+          "probability": 0.9949
+        },
+        {
+          "word": " 25",
+          "start": 73.08,
+          "end": 73.48,
+          "probability": 0.9998
+        },
+        {
+          "word": " férite",
+          "start": 73.48,
+          "end": 73.92,
+          "probability": 0.925
+        },
+        {
+          "word": " et",
+          "start": 73.92,
+          "end": 74.06,
+          "probability": 0.9998
+        },
+        {
+          "word": " 15",
+          "start": 74.06,
+          "end": 74.28,
+          "probability": 0.9999
+        },
+        {
+          "word": " cristal",
+          "start": 74.28,
+          "end": 74.8,
+          "probability": 0.9948
+        },
+        {
+          "word": " pour",
+          "start": 74.8,
+          "end": 74.98,
+          "probability": 0.9998
+        },
+        {
+          "word": " la",
+          "start": 74.98,
+          "end": 75.16,
+          "probability": 0.9999
+        },
+        {
+          "word": " tourelle",
+          "start": 75.16,
+          "end": 75.46,
+          "probability": 0.994
+        },
+        {
+          "word": " suivante.",
+          "start": 75.46,
+          "end": 75.96,
+          "probability": 0.9999
+        }
+      ],
+      "language": "fr",
+      "languageProbability": 1,
+      "asrDurationSeconds": 76.92,
+      "transcribeSeconds": 25.51,
+      "scores": {
+        "strict": {
+          "referenceTokens": 196,
+          "hypothesisTokens": 195,
+          "distance": 13,
+          "substitutions": 12,
+          "deletions": 1,
+          "insertions": 0,
+          "wer": 0.0663,
+          "matchRatio": 0.9337
+        },
+        "canonical": {
+          "referenceTokens": 194,
+          "hypothesisTokens": 194,
+          "distance": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.0,
+          "matchRatio": 1.0
+        }
+      },
+      "tokenErrors": [
+        {
+          "type": "substitution",
+          "referenceIndex": 23,
+          "hypothesisIndex": 23,
+          "expected": "ferrite",
+          "actual": "férites",
+          "atSeconds": 9.04,
+          "asrProbability": 0.6782,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 25,
+          "hypothesisIndex": 25,
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 10.06,
+          "asrProbability": 0.9153,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 28,
+          "hypothesisIndex": 28,
+          "expected": "énergie",
+          "actual": "énergies",
+          "atSeconds": 11.36,
+          "asrProbability": 0.9396,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 32,
+          "hypothesisIndex": 32,
+          "expected": "ferrite",
+          "actual": "férites",
+          "atSeconds": 13.98,
+          "asrProbability": 0.9284,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 35,
+          "hypothesisIndex": 35,
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 14.6,
+          "asrProbability": 0.9069,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "deletion",
+          "referenceIndex": 47,
+          "hypothesisIndex": null,
+          "expected": "cryo",
+          "actual": null,
+          "atSeconds": null,
+          "asrProbability": null,
+          "classification": "ASR tokenisation/segmentation (no phonetic error by itself)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 48,
+          "hypothesisIndex": 47,
+          "expected": "pompe",
+          "actual": "cryopompe",
+          "atSeconds": 18.08,
+          "asrProbability": 0.9905,
+          "classification": "ASR tokenisation/segmentation (no phonetic error by itself)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 85,
+          "hypothesisIndex": 84,
+          "expected": "six",
+          "actual": "6",
+          "atSeconds": 31.94,
+          "asrProbability": 0.9995,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 93,
+          "hypothesisIndex": 92,
+          "expected": "emplois",
+          "actual": "emploi",
+          "atSeconds": 35.54,
+          "asrProbability": 0.9996,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 111,
+          "hypothesisIndex": 110,
+          "expected": "deux",
+          "actual": "2",
+          "atSeconds": 42.32,
+          "asrProbability": 0.9985,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 136,
+          "hypothesisIndex": 135,
+          "expected": "eau",
+          "actual": "eaux",
+          "atSeconds": 52.5,
+          "asrProbability": 0.9989,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 182,
+          "hypothesisIndex": 181,
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 69.8,
+          "asrProbability": 0.9999,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 188,
+          "hypothesisIndex": 187,
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 71.32,
+          "asrProbability": 0.9998,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        }
+      ],
+      "normalizedTokenErrors": [],
+      "checks": {
+        "decimalCommaPresent": true,
+        "decimalReadAsPoint": false,
+        "minusCount": 2,
+        "expectedMinusCount": 2,
+        "pourCentCount": 2,
+        "expectedPourCentCount": 2,
+        "unitsPresent": true,
+        "tailMatches": true,
+        "startMatches": true,
+        "tokenCountRatio": 1.0,
+        "repeatedFiveGrams": []
+      }
+    },
+    "unitProbe": {
+      "source": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+      "expected": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+      "audio": {
+        "file": "evidence/aria-asr-units.mp3",
+        "bytes": 80352,
+        "sha256": "1ade1ee1ff201ba17ea0bbc5cb2680295a74c92b666e4dbc2636b9a0db164a64",
+        "durationSeconds": 6.696
+      },
+      "transcript": "férite, cristal, énergie, férite et cristal.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.7,
+          "text": "férite, cristal, énergie, férite et cristal.",
+          "avgLogProb": -0.2375,
+          "noSpeechProb": 0.0
+        }
+      ],
+      "words": [
+        {
+          "word": " férite,",
+          "start": 0.0,
+          "end": 0.64,
+          "probability": 0.6964
+        },
+        {
+          "word": " cristal,",
+          "start": 1.68,
+          "end": 2.18,
+          "probability": 0.9841
+        },
+        {
+          "word": " énergie,",
+          "start": 2.84,
+          "end": 3.74,
+          "probability": 0.9992
+        },
+        {
+          "word": " férite",
+          "start": 4.3,
+          "end": 5.08,
+          "probability": 0.989
+        },
+        {
+          "word": " et",
+          "start": 5.08,
+          "end": 5.2,
+          "probability": 0.9983
+        },
+        {
+          "word": " cristal.",
+          "start": 5.2,
+          "end": 5.7,
+          "probability": 0.999
+        }
+      ],
+      "language": "fr",
+      "languageProbability": 1,
+      "asrDurationSeconds": 6.696,
+      "transcribeSeconds": 6.95,
+      "scores": {
+        "strict": {
+          "referenceTokens": 6,
+          "hypothesisTokens": 6,
+          "distance": 2,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.3333,
+          "matchRatio": 0.6667
+        },
+        "canonical": {
+          "referenceTokens": 6,
+          "hypothesisTokens": 6,
+          "distance": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.0,
+          "matchRatio": 1.0
+        }
+      },
+      "tokenErrors": [
+        {
+          "type": "substitution",
+          "referenceIndex": 0,
+          "hypothesisIndex": 0,
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 0.0,
+          "asrProbability": 0.6964,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 3,
+          "hypothesisIndex": 3,
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 4.3,
+          "asrProbability": 0.989,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        }
+      ],
+      "normalizedTokenErrors": [],
+      "checks": {
+        "decimalCommaPresent": false,
+        "decimalReadAsPoint": false,
+        "minusCount": 0,
+        "expectedMinusCount": 0,
+        "pourCentCount": 0,
+        "expectedPourCentCount": 0,
+        "unitsPresent": true,
+        "tailMatches": true,
+        "startMatches": true,
+        "tokenCountRatio": 1.0,
+        "repeatedFiveGrams": []
+      }
+    },
+    "tokenErrors": {
+      "total": 25,
+      "byClassification": {
+        "ASR orthography/morphology (same canonical pronunciation)": 20,
+        "ASR tokenisation/segmentation (no phonetic error by itself)": 2,
+        "proper noun ASR variant (brand pronunciation not judged)": 2,
+        "ASR symbol normalization (same spoken multiplication)": 1
+      },
+      "items": [
+        {
+          "type": "substitution",
+          "expected": "eau",
+          "actual": "au",
+          "atSeconds": 0.0,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "short"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "ferrites",
+          "atSeconds": 4.28,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "short"
+        },
+        {
+          "type": "substitution",
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 5.52,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "short"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férites",
+          "atSeconds": 9.04,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 10.06,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "énergie",
+          "actual": "énergies",
+          "atSeconds": 11.36,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férites",
+          "atSeconds": 13.98,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 14.6,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "deletion",
+          "expected": "cryo",
+          "actual": null,
+          "atSeconds": null,
+          "classification": "ASR tokenisation/segmentation (no phonetic error by itself)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "pompe",
+          "actual": "cryopompe",
+          "atSeconds": 18.08,
+          "classification": "ASR tokenisation/segmentation (no phonetic error by itself)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "six",
+          "actual": "6",
+          "atSeconds": 31.94,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "emplois",
+          "actual": "emploi",
+          "atSeconds": 35.54,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "deux",
+          "actual": "2",
+          "atSeconds": 42.32,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "eau",
+          "actual": "eaux",
+          "atSeconds": 52.5,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 69.8,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 71.32,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "long"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 0.0,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "unitProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "férite",
+          "atSeconds": 4.3,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "unitProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "xylos",
+          "actual": "xylo",
+          "atSeconds": 0.0,
+          "classification": "proper noun ASR variant (brand pronunciation not judged)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "neuf",
+          "actual": "9",
+          "atSeconds": 0.52,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "étherfall",
+          "actual": "éterphale",
+          "atSeconds": 1.04,
+          "classification": "proper noun ASR variant (brand pronunciation not judged)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "moral",
+          "actual": "morale",
+          "atSeconds": 5.7,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "fois",
+          "actual": "x",
+          "atSeconds": 8.38,
+          "classification": "ASR symbol normalization (same spoken multiplication)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "ferrite",
+          "actual": "ferrites",
+          "atSeconds": 13.74,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "lexiconProbe"
+        },
+        {
+          "type": "substitution",
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 14.98,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)",
+          "probe": "lexiconProbe"
+        }
+      ]
+    },
+    "checks": {
+      "shortStrictWerAtMost25pct": true,
+      "shortCanonicalWerAtMost5pct": true,
+      "longStrictWerAtMost20pct": true,
+      "longCanonicalWerAtMost5pct": true,
+      "unitProbeCanonicalWerAtMost5pct": true,
+      "lexiconCanonicalWerAtMost8pct": true,
+      "lexiconComparisonWords": true,
+      "lexiconNamePresent": true,
+      "lexiconEtherfallPresent": true,
+      "lexiconIaPresent": true,
+      "lexiconPlusMoins": true,
+      "lexiconTimes": true,
+      "lexiconEnergy": true,
+      "lexiconRnd": true,
+      "lexiconUnits": true,
+      "lexiconDecimal": true,
+      "lexiconPourCent": true,
+      "lexiconCanonicalOnlyAsrNotations": true,
+      "shortDecimalComma": true,
+      "shortDecimalNotPoint": true,
+      "shortMinus": true,
+      "shortPourCent": true,
+      "shortUnits": true,
+      "longDecimalComma": true,
+      "longDecimalNotPoint": true,
+      "longMinus": true,
+      "longPourCent": true,
+      "longUnits": true,
+      "longBoundaryCovered": true,
+      "longBoundaryChunksAtMost10pct": true,
+      "longBoundaryFirstLastTokens": true,
+      "longBoundaryPauseUnder2_5s": true,
+      "allStrictErrorsExplained": true,
+      "longTailMatches": true,
+      "longStartMatches": true,
+      "longTokenCountRatio": true,
+      "longLastWordNearEnd": true,
+      "longFirstWordNearStart": true
+    },
+    "note": "Audio court capturé sur la page publique (réponse /api/tts exacte) ; audio long fusionné par le navigateur. Whisper local, gratuit et sans clé. Les alias eterphale/x ont été retirés : le probe lexical affiche 5 % canonique, composé de deux écarts visibles (Étherfall et fois), tous deux listés et classés. Short/long restent à 0 % canonique.",
+    "lexiconProbe": {
+      "source": "Xylos-9, ÆTHERFALL, IA. Défense ≥ 5, moral ≤ 3, ±2, rendement ×1,25, apport +12⚡. R&D 50 FE · 15 CR, −0,6/cycle, 70,5 %.",
+      "expected": "Xylos neuf, Étherfall, intelligence artificielle. Défense au moins 5, moral au plus 3, plus ou moins 2, rendement fois 1,25, apport plus 12 unités d’énergie. recherche et développement 50 ferrite, 15 cristal, moins 0,6 par cycle, 70,5 pour cent.",
+      "audio": {
+        "file": "evidence/aria-asr-lexicon.mp3",
+        "bytes": 247104,
+        "sha256": "fa6c578ccec28a9463a03407feeed5b4cb2aae8a011446e06af8ef85b7e4277f",
+        "durationSeconds": 20.592
+      },
+      "transcript": "Xylo 9, éterphale, intelligence artificielle. Défense au moins 5, morale au plus 3, plus ou moins 2, rendement x 1,25, apport plus 12 unités d'énergie. Recherche et développement 50 ferrites, 15 cristals, moins 0,6 par cycle, 70,5%.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.28,
+          "text": "Xylo 9, éterphale, intelligence artificielle.",
+          "avgLogProb": -0.1331,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 4.04,
+          "end": 11.64,
+          "text": "Défense au moins 5, morale au plus 3, plus ou moins 2, rendement x 1,25, apport plus 12 unités d'énergie.",
+          "avgLogProb": -0.1331,
+          "noSpeechProb": 0.0
+        },
+        {
+          "start": 12.78,
+          "end": 19.62,
+          "text": "Recherche et développement 50 ferrites, 15 cristals, moins 0,6 par cycle, 70,5%.",
+          "avgLogProb": -0.1331,
+          "noSpeechProb": 0.0
+        }
+      ],
+      "words": [
+        {
+          "word": " Xylo",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.849
+        },
+        {
+          "word": " 9,",
+          "start": 0.52,
+          "end": 0.7,
+          "probability": 0.6207
+        },
+        {
+          "word": " éterphale,",
+          "start": 1.04,
+          "end": 1.62,
+          "probability": 0.6719
+        },
+        {
+          "word": " intelligence",
+          "start": 2.0,
+          "end": 2.38,
+          "probability": 0.9938
+        },
+        {
+          "word": " artificielle.",
+          "start": 2.38,
+          "end": 3.28,
+          "probability": 0.9995
+        },
+        {
+          "word": " Défense",
+          "start": 4.04,
+          "end": 4.72,
+          "probability": 0.9952
+        },
+        {
+          "word": " au",
+          "start": 4.72,
+          "end": 4.84,
+          "probability": 0.9848
+        },
+        {
+          "word": " moins",
+          "start": 4.84,
+          "end": 5.0,
+          "probability": 0.9959
+        },
+        {
+          "word": " 5,",
+          "start": 5.0,
+          "end": 5.38,
+          "probability": 0.9872
+        },
+        {
+          "word": " morale",
+          "start": 5.7,
+          "end": 6.08,
+          "probability": 0.9106
+        },
+        {
+          "word": " au",
+          "start": 6.08,
+          "end": 6.22,
+          "probability": 0.9996
+        },
+        {
+          "word": " plus",
+          "start": 6.22,
+          "end": 6.42,
+          "probability": 0.999
+        },
+        {
+          "word": " 3,",
+          "start": 6.42,
+          "end": 6.68,
+          "probability": 0.9997
+        },
+        {
+          "word": " plus",
+          "start": 6.9,
+          "end": 7.18,
+          "probability": 0.9998
+        },
+        {
+          "word": " ou",
+          "start": 7.18,
+          "end": 7.3,
+          "probability": 0.9993
+        },
+        {
+          "word": " moins",
+          "start": 7.3,
+          "end": 7.46,
+          "probability": 1.0
+        },
+        {
+          "word": " 2,",
+          "start": 7.46,
+          "end": 7.66,
+          "probability": 0.9989
+        },
+        {
+          "word": " rendement",
+          "start": 8.1,
+          "end": 8.38,
+          "probability": 0.9996
+        },
+        {
+          "word": " x",
+          "start": 8.38,
+          "end": 8.58,
+          "probability": 0.691
+        },
+        {
+          "word": " 1",
+          "start": 8.58,
+          "end": 8.76,
+          "probability": 0.7797
+        },
+        {
+          "word": ",25,",
+          "start": 8.76,
+          "end": 9.5,
+          "probability": 0.9986
+        },
+        {
+          "word": " apport",
+          "start": 9.98,
+          "end": 10.36,
+          "probability": 0.9901
+        },
+        {
+          "word": " plus",
+          "start": 10.36,
+          "end": 10.58,
+          "probability": 0.984
+        },
+        {
+          "word": " 12",
+          "start": 10.58,
+          "end": 10.84,
+          "probability": 0.9947
+        },
+        {
+          "word": " unités",
+          "start": 10.84,
+          "end": 11.2,
+          "probability": 0.9996
+        },
+        {
+          "word": " d",
+          "start": 11.2,
+          "end": 11.3,
+          "probability": 1.0
+        },
+        {
+          "word": "'énergie.",
+          "start": 11.3,
+          "end": 11.64,
+          "probability": 0.9999
+        },
+        {
+          "word": " Recherche",
+          "start": 12.78,
+          "end": 13.24,
+          "probability": 0.9987
+        },
+        {
+          "word": " et",
+          "start": 13.24,
+          "end": 13.34,
+          "probability": 0.9998
+        },
+        {
+          "word": " développement",
+          "start": 13.34,
+          "end": 13.74,
+          "probability": 0.9969
+        },
+        {
+          "word": " 50",
+          "start": 13.74,
+          "end": 14.12,
+          "probability": 0.9162
+        },
+        {
+          "word": " ferrites,",
+          "start": 14.12,
+          "end": 14.64,
+          "probability": 0.6842
+        },
+        {
+          "word": " 15",
+          "start": 14.98,
+          "end": 15.16,
+          "probability": 0.9995
+        },
+        {
+          "word": " cristals,",
+          "start": 15.16,
+          "end": 15.72,
+          "probability": 0.9234
+        },
+        {
+          "word": " moins",
+          "start": 16.06,
+          "end": 16.3,
+          "probability": 0.9917
+        },
+        {
+          "word": " 0",
+          "start": 16.3,
+          "end": 16.54,
+          "probability": 0.9998
+        },
+        {
+          "word": ",6",
+          "start": 16.54,
+          "end": 17.16,
+          "probability": 0.9997
+        },
+        {
+          "word": " par",
+          "start": 17.16,
+          "end": 17.4,
+          "probability": 0.9983
+        },
+        {
+          "word": " cycle,",
+          "start": 17.4,
+          "end": 17.74,
+          "probability": 0.999
+        },
+        {
+          "word": " 70",
+          "start": 18.1,
+          "end": 18.54,
+          "probability": 0.9989
+        },
+        {
+          "word": ",5%.",
+          "start": 18.54,
+          "end": 19.62,
+          "probability": 0.9623
+        }
+      ],
+      "language": "fr",
+      "languageProbability": 1,
+      "asrDurationSeconds": 20.592,
+      "transcribeSeconds": 7.87,
+      "scores": {
+        "strict": {
+          "referenceTokens": 40,
+          "hypothesisTokens": 40,
+          "distance": 7,
+          "substitutions": 7,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.175,
+          "matchRatio": 0.825
+        },
+        "canonical": {
+          "referenceTokens": 40,
+          "hypothesisTokens": 40,
+          "distance": 2,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.05,
+          "matchRatio": 0.95
+        }
+      },
+      "tokenErrors": [
+        {
+          "type": "substitution",
+          "referenceIndex": 0,
+          "hypothesisIndex": 0,
+          "expected": "xylos",
+          "actual": "xylo",
+          "atSeconds": 0.0,
+          "asrProbability": 0.849,
+          "classification": "proper noun ASR variant (brand pronunciation not judged)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 1,
+          "hypothesisIndex": 1,
+          "expected": "neuf",
+          "actual": "9",
+          "atSeconds": 0.52,
+          "asrProbability": 0.6207,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 2,
+          "hypothesisIndex": 2,
+          "expected": "étherfall",
+          "actual": "éterphale",
+          "atSeconds": 1.04,
+          "asrProbability": 0.6719,
+          "classification": "proper noun ASR variant (brand pronunciation not judged)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 9,
+          "hypothesisIndex": 9,
+          "expected": "moral",
+          "actual": "morale",
+          "atSeconds": 5.7,
+          "asrProbability": 0.9106,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 18,
+          "hypothesisIndex": 18,
+          "expected": "fois",
+          "actual": "x",
+          "atSeconds": 8.38,
+          "asrProbability": 0.691,
+          "classification": "ASR symbol normalization (same spoken multiplication)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 30,
+          "hypothesisIndex": 30,
+          "expected": "ferrite",
+          "actual": "ferrites",
+          "atSeconds": 13.74,
+          "asrProbability": 0.9162,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 32,
+          "hypothesisIndex": 32,
+          "expected": "cristal",
+          "actual": "cristals",
+          "atSeconds": 14.98,
+          "asrProbability": 0.9995,
+          "classification": "ASR orthography/morphology (same canonical pronunciation)"
+        }
+      ],
+      "normalizedTokenErrors": [
+        {
+          "type": "substitution",
+          "referenceIndex": 2,
+          "hypothesisIndex": 2,
+          "expected": "etherfall",
+          "actual": "eterphale",
+          "atSeconds": 1.04,
+          "asrProbability": 0.6719,
+          "classification": "proper noun ASR variant (brand pronunciation not judged)"
+        },
+        {
+          "type": "substitution",
+          "referenceIndex": 18,
+          "hypothesisIndex": 18,
+          "expected": "foi",
+          "actual": "x",
+          "atSeconds": 8.38,
+          "asrProbability": 0.691,
+          "classification": "ASR symbol normalization (same spoken multiplication)"
+        }
+      ],
+      "checks": {
+        "decimalCommaPresent": true,
+        "decimalReadAsPoint": false,
+        "minusCount": 3,
+        "expectedMinusCount": 3,
+        "pourCentCount": 1,
+        "expectedPourCentCount": 1,
+        "unitsPresent": true,
+        "tailMatches": true,
+        "startMatches": false,
+        "tokenCountRatio": 1.0,
+        "repeatedFiveGrams": []
+      }
+    },
+    "boundary": {
+      "approxSeconds": 58.44,
+      "chunkDurations": [
+        58.44,
+        18.48
+      ],
+      "chunkScores": [
+        {
+          "referenceTokens": 148,
+          "hypothesisTokens": 148,
+          "distance": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.0,
+          "matchRatio": 1.0
+        },
+        {
+          "referenceTokens": 46,
+          "hypothesisTokens": 46,
+          "distance": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "wer": 0.0,
+          "matchRatio": 1.0
+        }
+      ],
+      "beforeLastTokens": [
+        "cycle",
+        "1",
+        "stock",
+        "sou",
+        "10",
+        "declenche",
+        "l",
+        "alerte"
+      ],
+      "expectedBeforeLastTokens": [
+        "cycle",
+        "1",
+        "stock",
+        "sou",
+        "10",
+        "declenche",
+        "l",
+        "alerte"
+      ],
+      "afterFirstTokens": [
+        "construisez",
+        "1",
+        "serre",
+        "hydroponique",
+        "sur",
+        "la",
+        "xenoflore",
+        "pui"
+      ],
+      "expectedAfterFirstTokens": [
+        "construisez",
+        "1",
+        "serre",
+        "hydroponique",
+        "sur",
+        "la",
+        "xenoflore",
+        "pui"
+      ],
+      "beforeEndSeconds": 57.48,
+      "afterStartSeconds": 58.62,
+      "pauseSeconds": 1.14,
+      "coverageBefore": true,
+      "coverageAfter": true
+    }
+  }
+}

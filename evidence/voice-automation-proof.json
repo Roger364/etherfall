@@ -1,0 +1,237 @@
+{
+  "phase": "automated voice proof",
+  "capturedAt": "2026-11-29T02:07:26.686Z",
+  "origin": "https://etherfall.bissestudio.ch",
+  "build": {
+    "path": "assets/index-CmV90r1Z.js",
+    "url": "https://etherfall.bissestudio.ch/assets/index-CmV90r1Z.js",
+    "bytes": 591678,
+    "sha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf"
+  },
+  "defaultVoice": {
+    "voice": "fr-FR-DeniseNeural",
+    "locale": "fr-FR",
+    "text": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation.",
+    "label": "default-rich",
+    "requestedVoice": "fr-FR-DeniseNeural",
+    "provider": "microsoft-edge-neural",
+    "servedVoice": "fr-FR-DeniseNeural",
+    "lang": "fr-FR",
+    "chars": 489,
+    "charsHeader": 489,
+    "bytes": 412704,
+    "latencyMs": 1380,
+    "contentType": "audio/mpeg",
+    "durationSeconds": 34.392,
+    "sha256": "0c594a2c7aecb6bc41aafd9c85e828f2ac0e7e1ccf989956164e2f06198807f6",
+    "file": "evidence/aria-edge-automated-rich.mp3",
+    "exactVoice": true
+  },
+  "ab": {
+    "sampleText": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. 50 ferrite, 15 cristal, moins 3 énergie. La cryo-pompe tient l'eau à moins 0,6 par cycle.",
+    "rankingByLatency": [
+      {
+        "voice": "fr-FR-RemyMultilingualNeural",
+        "latencyMs": 963,
+        "durationSeconds": 14.184
+      },
+      {
+        "voice": "fr-FR-VivienneMultilingualNeural",
+        "latencyMs": 993,
+        "durationSeconds": 13.2
+      },
+      {
+        "voice": "fr-FR-DeniseNeural",
+        "latencyMs": 1033,
+        "durationSeconds": 15.336
+      },
+      {
+        "voice": "fr-FR-HenriNeural",
+        "latencyMs": 1104,
+        "durationSeconds": 14.52
+      },
+      {
+        "voice": "fr-FR-EloiseNeural",
+        "latencyMs": 1154,
+        "durationSeconds": 16.368
+      },
+      {
+        "voice": "fr-BE-CharlineNeural",
+        "latencyMs": 1201,
+        "durationSeconds": 15.24
+      }
+    ],
+    "medianLatencyMs": 1069,
+    "voices": [
+      {
+        "label": "fr-FR-DeniseNeural",
+        "requestedVoice": "fr-FR-DeniseNeural",
+        "voice": "fr-FR-DeniseNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-DeniseNeural",
+        "lang": "fr-FR",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 184032,
+        "latencyMs": 1033,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 15.336,
+        "sha256": "10e39b7d96bf7a2aaf2e30bf05abda1058345a92c6b6223edeb1b39d5d44c849",
+        "file": "evidence\\voice-ab\\01-denise.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "fr-FR-VivienneMultilingualNeural",
+        "requestedVoice": "fr-FR-VivienneMultilingualNeural",
+        "voice": "fr-FR-VivienneMultilingualNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-VivienneMultilingualNeural",
+        "lang": "fr-FR",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 158400,
+        "latencyMs": 993,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 13.2,
+        "sha256": "fe321711f0a69fc21173d73407ffd1a2ad60a19f2567f33896ee3095209d10fa",
+        "file": "evidence\\voice-ab\\02-vivienne.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "fr-FR-EloiseNeural",
+        "requestedVoice": "fr-FR-EloiseNeural",
+        "voice": "fr-FR-EloiseNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-EloiseNeural",
+        "lang": "fr-FR",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 196416,
+        "latencyMs": 1154,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 16.368,
+        "sha256": "caa9d382df6438a6666af74cc2ca0bc7bd09e491bc2e480ddda8dd608a5a636c",
+        "file": "evidence\\voice-ab\\03-eloise.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "fr-FR-HenriNeural",
+        "requestedVoice": "fr-FR-HenriNeural",
+        "voice": "fr-FR-HenriNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-HenriNeural",
+        "lang": "fr-FR",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 174240,
+        "latencyMs": 1104,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 14.52,
+        "sha256": "32b9e5e24523f02e96e2e917be45d103ce6c44f18c2a8881ce048ac78c3e568a",
+        "file": "evidence\\voice-ab\\04-henri.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "fr-FR-RemyMultilingualNeural",
+        "requestedVoice": "fr-FR-RemyMultilingualNeural",
+        "voice": "fr-FR-RemyMultilingualNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-RemyMultilingualNeural",
+        "lang": "fr-FR",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 170208,
+        "latencyMs": 963,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 14.184,
+        "sha256": "0422e95454a245e89046e95d90db2e5d781c2160b942a8609abd82564671adf0",
+        "file": "evidence\\voice-ab\\05-remy.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "fr-BE-CharlineNeural",
+        "requestedVoice": "fr-BE-CharlineNeural",
+        "voice": "fr-BE-CharlineNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-BE-CharlineNeural",
+        "lang": "fr-BE",
+        "chars": 194,
+        "charsHeader": 194,
+        "bytes": 182880,
+        "latencyMs": 1201,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 15.24,
+        "sha256": "e978ae1b83d9a38faddda77774ddf95786969dbd01884c3a8ce7e6c04df2073b",
+        "file": "evidence\\voice-ab\\06-charline.mp3",
+        "exactVoice": true
+      }
+    ]
+  },
+  "longReply": {
+    "textChars": 1106,
+    "chunkCount": 2,
+    "chunkChars": [
+      822,
+      283
+    ],
+    "chunks": [
+      {
+        "label": "long-1",
+        "requestedVoice": "fr-FR-DeniseNeural",
+        "voice": "fr-FR-DeniseNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-DeniseNeural",
+        "lang": "fr-FR",
+        "chars": 822,
+        "charsHeader": 822,
+        "bytes": 701280,
+        "latencyMs": 1900,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 58.44,
+        "sha256": "48a0ed8dbafaf7d01e999e38c4077c3ef5b3553e32b82c17c23b9e4b7bf79a41",
+        "file": "C:\\Users\\Ro\\AppData\\Local\\Temp\\aetherfall-voice-GX4n8P\\chunk-1.mp3",
+        "exactVoice": true
+      },
+      {
+        "label": "long-2",
+        "requestedVoice": "fr-FR-DeniseNeural",
+        "voice": "fr-FR-DeniseNeural",
+        "provider": "microsoft-edge-neural",
+        "servedVoice": "fr-FR-DeniseNeural",
+        "lang": "fr-FR",
+        "chars": 283,
+        "charsHeader": 283,
+        "bytes": 221760,
+        "latencyMs": 1082,
+        "contentType": "audio/mpeg",
+        "durationSeconds": 18.48,
+        "sha256": "efe2cc490b8ef5084bf675de4cc7c359a6a29c83c58fc23f78b23f93922a9d9f",
+        "file": "C:\\Users\\Ro\\AppData\\Local\\Temp\\aetherfall-voice-GX4n8P\\chunk-2.mp3",
+        "exactVoice": true
+      }
+    ],
+    "merged": {
+      "file": "evidence/aria-edge-long-merged.mp3",
+      "bytes": 923040,
+      "durationSeconds": 76.92,
+      "sha256": "e2be0251fd897435e9362fe263dd4722eba71b8fb3c860aba1fb2ce05269f211"
+    }
+  },
+  "checks": {
+    "deployedBuildReachable": true,
+    "providerEdgeNeural": true,
+    "defaultVoiceExact": true,
+    "frenchLocale": true,
+    "noTextTruncation": true,
+    "audioNonEmpty": true,
+    "longReplyMerged": true,
+    "abVoicesTested": 6,
+    "abAllExactFrenchVoices": true
+  },
+  "limits": [
+    "No human listening or speech-to-text judgment: the proof measures provider, voice, locale, text coverage, bytes and duration, not pronunciation quality.",
+    "The long-reply merge is validated by MP3 frame concatenation and ffprobe duration; the in-browser playback path is covered by unit tests, not re-clicked in this script.",
+    "The long reply is proof text, not a live LLM answer: Pollinations remains rate-limited on the shared Worker egress IP.",
+    "MP3 samples are fresh syntheses from the deployed API; Edge varies slightly between renders, so byte counts and durations are indicative."
+  ]
+}

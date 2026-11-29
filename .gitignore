@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.check-rust/
+
+# Wrangler
+.wrangler/
+deploy.json
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Evidence audio (heavy, not needed in source)
+evidence/**/*.mp3
+evidence/**/*.wav
+evidence/voice-ab/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Temp
+*.tmp
+"

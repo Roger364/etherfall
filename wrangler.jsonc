@@ -1,0 +1,16 @@
+{
+  "name": "etherfall",
+  "compatibility_date": "2025-09-01",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "etherfall.bissestudio.ch",
+      "custom_domain": true
+    }
+  ]
+}

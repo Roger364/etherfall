@@ -1,0 +1,1212 @@
+{
+  "phase": "browser voice proof",
+  "capturedAt": "2026-11-29T02:23:30.777Z",
+  "origin": "https://etherfall.bissestudio.ch",
+  "browser": {
+    "name": "chromium",
+    "version": "159.0.8154.6",
+    "headless": true
+  },
+  "build": {
+    "path": "/assets/index-dsQD8Hpc.js",
+    "url": "https://etherfall.bissestudio.ch/assets/index-dsQD8Hpc.js",
+    "bytes": 592902,
+    "sha256": "9480a79f4146cf263198b5e115bd224a60476c1e35c8ef487a609552b73f30e6"
+  },
+  "mute": {
+    "firstPlayback": {
+      "paused": false,
+      "currentTime": 0.281304,
+      "duration": 6.72,
+      "playback": "playing",
+      "provider": "microsoft-edge-neural",
+      "voice": "fr-FR-DeniseNeural",
+      "cache": "worker",
+      "src": true
+    },
+    "firstStartLatencyMs": 1248,
+    "stopLatencyMs": 220,
+    "stoppedAudio": {
+      "paused": true,
+      "currentTime": 0,
+      "duration": null,
+      "playback": "",
+      "provider": "",
+      "voice": "",
+      "cache": "",
+      "src": false
+    },
+    "resumedPlayback": {
+      "paused": false,
+      "currentTime": 0.287001,
+      "duration": 5.736,
+      "playback": "playing",
+      "provider": "microsoft-edge-neural",
+      "voice": "fr-FR-DeniseNeural",
+      "cache": "worker",
+      "src": true
+    },
+    "speechSynthesisCalls": 0
+  },
+  "cache": {
+    "replayStartLatencyMs": 358,
+    "replayCache": "memory",
+    "replayNewTtsRequests": 0,
+    "firstStartLatencyMs": 1248
+  },
+  "longReply": {
+    "textChars": 1106,
+    "chunkChars": [
+      822,
+      283
+    ],
+    "requests": [
+      {
+        "chars": 822,
+        "charsHeader": 822,
+        "bytes": 701280,
+        "contentType": "audio/mpeg"
+      },
+      {
+        "chars": 283,
+        "charsHeader": 283,
+        "bytes": 221760,
+        "contentType": "audio/mpeg"
+      }
+    ],
+    "chunkDurations": [
+      58.44,
+      18.48
+    ],
+    "sumChunkDurations": 76.92,
+    "merged": {
+      "file": "evidence/aria-browser-long-merged.mp3",
+      "bytes": 923040,
+      "durationSeconds": 76.92,
+      "sha256": "57a31c59de6dd239832dd6637ead83220bf76328543d558cbf0b29106282a534"
+    },
+    "browser": {
+      "durationSeconds": 76.92,
+      "maxTimeSeconds": 76.92,
+      "ended": true,
+      "provider": "microsoft-edge-neural",
+      "voice": "fr-FR-DeniseNeural",
+      "speechSynthesisCalls": 0,
+      "events": [
+        {
+          "name": "emptied",
+          "at": 21270,
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "playback": "",
+          "provider": "",
+          "voice": "",
+          "src": false
+        },
+        {
+          "name": "emptied",
+          "at": 22605,
+          "currentTime": 0,
+          "duration": null,
+          "paused": false,
+          "playback": "loading",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": true
+        },
+        {
+          "name": "loadedmetadata",
+          "at": 22611,
+          "currentTime": 0,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "loading",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": true
+        },
+        {
+          "name": "playing",
+          "at": 22622,
+          "currentTime": 0,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "loading",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": true
+        },
+        {
+          "name": "pause",
+          "at": 99589,
+          "currentTime": 76.92,
+          "duration": 76.92,
+          "paused": true,
+          "playback": "playing",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": true
+        },
+        {
+          "name": "ended",
+          "at": 99589,
+          "currentTime": 76.92,
+          "duration": 76.92,
+          "paused": true,
+          "playback": "playing",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": true
+        },
+        {
+          "name": "emptied",
+          "at": 99590,
+          "currentTime": 0,
+          "duration": null,
+          "paused": true,
+          "playback": "ended",
+          "provider": "microsoft-edge-neural",
+          "voice": "fr-FR-DeniseNeural",
+          "src": false
+        }
+      ],
+      "samples": [
+        {
+          "at": 22873,
+          "currentTime": 0.228355,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 23402,
+          "currentTime": 0.749633,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 23936,
+          "currentTime": 1.277079,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 24463,
+          "currentTime": 1.816512,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 25001,
+          "currentTime": 2.348463,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 25531,
+          "currentTime": 2.872076,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 26062,
+          "currentTime": 3.41586,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 26597,
+          "currentTime": 3.944092,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 27129,
+          "currentTime": 4.468448,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 27656,
+          "currentTime": 5.009565,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 28181,
+          "currentTime": 5.527002,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 28716,
+          "currentTime": 6.055576,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 29247,
+          "currentTime": 6.600083,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 29781,
+          "currentTime": 7.126841,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 30316,
+          "currentTime": 7.654866,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 30848,
+          "currentTime": 8.200333,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 31371,
+          "currentTime": 8.717079,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 31908,
+          "currentTime": 9.265528,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 32439,
+          "currentTime": 9.791714,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 32966,
+          "currentTime": 10.311069,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 33498,
+          "currentTime": 10.855767,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 34031,
+          "currentTime": 11.383692,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 34562,
+          "currentTime": 11.906702,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 35092,
+          "currentTime": 12.44961,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 35625,
+          "currentTime": 12.976677,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 36152,
+          "currentTime": 13.496425,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 36687,
+          "currentTime": 14.045103,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 37221,
+          "currentTime": 14.572168,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 37755,
+          "currentTime": 15.099944,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 38287,
+          "currentTime": 15.645385,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 38806,
+          "currentTime": 16.155712,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 39337,
+          "currentTime": 16.680792,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 39869,
+          "currentTime": 17.225591,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 40399,
+          "currentTime": 17.749506,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 40930,
+          "currentTime": 18.273693,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 41467,
+          "currentTime": 18.823507,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 41993,
+          "currentTime": 19.343702,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 42524,
+          "currentTime": 19.866353,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 43055,
+          "currentTime": 20.412162,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 43586,
+          "currentTime": 20.93493,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 44122,
+          "currentTime": 21.463887,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 44651,
+          "currentTime": 22.008118,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 45180,
+          "currentTime": 22.528826,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 45713,
+          "currentTime": 23.055239,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 46245,
+          "currentTime": 23.60007,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 46777,
+          "currentTime": 24.125548,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 47305,
+          "currentTime": 24.646445,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 47837,
+          "currentTime": 25.192997,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 48368,
+          "currentTime": 25.715252,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 48899,
+          "currentTime": 26.239757,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 49431,
+          "currentTime": 26.78689,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 49962,
+          "currentTime": 27.310012,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 50493,
+          "currentTime": 27.834141,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 51024,
+          "currentTime": 28.378671,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 51556,
+          "currentTime": 28.903446,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 52087,
+          "currentTime": 29.426713,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 52619,
+          "currentTime": 29.972889,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 53149,
+          "currentTime": 30.495125,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 53681,
+          "currentTime": 31.020502,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 54212,
+          "currentTime": 31.566463,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 54744,
+          "currentTime": 32.089924,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 55274,
+          "currentTime": 32.613632,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 55806,
+          "currentTime": 33.158942,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 56337,
+          "currentTime": 33.683273,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 56868,
+          "currentTime": 34.226021,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 57400,
+          "currentTime": 34.752982,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 57931,
+          "currentTime": 35.277121,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 58462,
+          "currentTime": 35.820932,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 58993,
+          "currentTime": 36.34639,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 59524,
+          "currentTime": 36.869235,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 60057,
+          "currentTime": 37.415734,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 60587,
+          "currentTime": 37.938535,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 61118,
+          "currentTime": 38.46353,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 61650,
+          "currentTime": 39.008561,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 62180,
+          "currentTime": 39.532085,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 62712,
+          "currentTime": 40.057304,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 63243,
+          "currentTime": 40.601025,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 63775,
+          "currentTime": 41.126568,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 64306,
+          "currentTime": 41.649489,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 64837,
+          "currentTime": 42.195144,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 65376,
+          "currentTime": 42.727786,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 65899,
+          "currentTime": 43.242532,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 66431,
+          "currentTime": 43.789768,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 66964,
+          "currentTime": 44.314808,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 67493,
+          "currentTime": 44.8368,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 68024,
+          "currentTime": 45.381663,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 68557,
+          "currentTime": 45.907157,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 69087,
+          "currentTime": 46.429409,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 69618,
+          "currentTime": 46.975767,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 70150,
+          "currentTime": 47.50049,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 70681,
+          "currentTime": 48.023263,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 71212,
+          "currentTime": 48.569157,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 71743,
+          "currentTime": 49.092267,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 72274,
+          "currentTime": 49.61724,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 72806,
+          "currentTime": 50.161963,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 73337,
+          "currentTime": 50.686443,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 73868,
+          "currentTime": 51.209505,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 74399,
+          "currentTime": 51.754819,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 74931,
+          "currentTime": 52.279993,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 75461,
+          "currentTime": 52.802943,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 75992,
+          "currentTime": 53.348548,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 76528,
+          "currentTime": 53.875777,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 77055,
+          "currentTime": 54.396542,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 77587,
+          "currentTime": 54.941887,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 78118,
+          "currentTime": 55.466317,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 78649,
+          "currentTime": 55.988884,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 79180,
+          "currentTime": 56.534737,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 79712,
+          "currentTime": 57.06029,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 80256,
+          "currentTime": 57.597387,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 80775,
+          "currentTime": 58.129311,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 81306,
+          "currentTime": 58.653179,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 81837,
+          "currentTime": 59.1774,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 82368,
+          "currentTime": 59.721473,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 82899,
+          "currentTime": 60.245886,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 83431,
+          "currentTime": 60.77113,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 83962,
+          "currentTime": 61.315273,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 84493,
+          "currentTime": 61.83972,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 85025,
+          "currentTime": 62.38374,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 85555,
+          "currentTime": 62.908462,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 86087,
+          "currentTime": 63.43265,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 86619,
+          "currentTime": 63.977389,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 87150,
+          "currentTime": 64.503388,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 87680,
+          "currentTime": 65.025515,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 88211,
+          "currentTime": 65.570193,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 88743,
+          "currentTime": 66.095015,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 89275,
+          "currentTime": 66.620567,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 89806,
+          "currentTime": 67.164755,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 90337,
+          "currentTime": 67.689592,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 90868,
+          "currentTime": 68.212569,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 91400,
+          "currentTime": 68.759212,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 91930,
+          "currentTime": 69.282365,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 92461,
+          "currentTime": 69.805523,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 92993,
+          "currentTime": 70.352009,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 93524,
+          "currentTime": 70.874841,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 94056,
+          "currentTime": 71.40022,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 94587,
+          "currentTime": 71.944838,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 95118,
+          "currentTime": 72.469216,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 95649,
+          "currentTime": 72.99376,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 96181,
+          "currentTime": 73.538294,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 96712,
+          "currentTime": 74.063099,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 97243,
+          "currentTime": 74.586219,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 97774,
+          "currentTime": 75.131365,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 98305,
+          "currentTime": 75.654705,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 98838,
+          "currentTime": 76.181038,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        },
+        {
+          "at": 99368,
+          "currentTime": 76.724484,
+          "duration": 76.92,
+          "paused": false,
+          "playback": "playing"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "audioPlayed": true,
+    "muteStoppedUnderOneSecond": true,
+    "voiceSurvivedMute": true,
+    "cacheReplay": true,
+    "longReplyEnded": true,
+    "noTruncation": true,
+    "browserDurationMatchesChunks": true,
+    "noBrowserFallback": true,
+    "consoleErrors": 0,
+    "ttsFailures": 0
+  },
+  "limits": [
+    "No human listening or speech-to-text judgment: this proof observes playback, stop latency, network chunks, X-TTS-Chars, ffprobe durations and the media clock, not pronunciation quality.",
+    "The long reply is injected through the app’s own aetherfall:aria-bark event, which feeds the same speechText/chunk/merge/play path as a real ARIA answer.",
+    "Chromium is Playwright’s headless build on this machine; the page is the public published origin.",
+    "The game is paused during the proof so no authored bark can interrupt the long line.",
+    "The cache replay is observed on the same page and voice: the second identical line reports dataset.cache=memory, makes no new /api/tts request and starts faster than the first synthesis."
+  ]
+}

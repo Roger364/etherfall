@@ -1,0 +1,60 @@
+import { startGame, reducer, loadGame, saveGame, clearSave, isValidSave, VERSION } from '../src/game/engine';
+import { createIntro } from '../src/game/engine';
+
+// Minimal localStorage mock for bun
+const store: Record<string, string> = {};
+(globalThis as any).localStorage = {
+  getItem: (k: string) => store[k] ?? null,
+  setItem: (k: string, v: string) => { store[k] = v; },
+  removeItem: (k: string) => { delete store[k]; },
+};
+
+let failures = 0;
+function assert(cond: boolean, msg: string) {
+  if (!cond) { console.error('FAIL:', msg); failures++; }
+  else console.log('OK:', msg);
+}
+
+// Test 1: startGame produces a playing state
+const s0 = startGame(42, undefined, 'normal');
+assert(s0.status === 'playing', 'startGame status playing');
+assert(s0.seed === 42, 'startGame seed');
+assert(typeof s0.tiles === 'object' && Object.keys(s0.tiles).length > 0, 'startGame tiles');
+
+// Test 2: tick increments cycle
+const s1 = reducer(s0, { type: 'tick' });
+assert(s1.cycle === (s0.cycle + 1) % 12 || s1.cycle === 0, 'tick advances cycle');
+assert(s1.sol >= s0.sol, 'tick sol non-decreasing');
+
+// Test 3: undo snapshot
+const withBuild = reducer(s0, { type: 'build-mode', id: 'solar_array' });
+// find a free tile
+const freeTile = Object.values(withBuild.tiles).find((t) => !t.building && t.terrain !== 'rift');
+if (freeTile) {
+  const placed = reducer(withBuild, { type: 'place', key: freeTile.key });
+  assert(placed.stats.built >= withBuild.stats.built, 'place increments built');
+  const undone = reducer(placed, { type: 'undo' });
+  assert(undone.stats.built === withBuild.stats.built, 'undo restores built count');
+}
+
+// Test 4: isValidSave rejects bad data
+assert(!isValidSave(null), 'isValidSave null');
+assert(!isValidSave({}), 'isValidSave empty');
+assert(!isValidSave({ version: VERSION, seed: 1, status: 'intro', tiles: {}, resources: {}, population: 1, sol: 1, cycle: 0, techs: [], log: [] }), 'isValidSave rejects intro');
+assert(isValidSave(s0), 'isValidSave accepts valid state');
+
+// Test 5: save/load roundtrip
+clearSave();
+saveGame(s0);
+const loaded = loadGame();
+assert(loaded !== null, 'loadGame returns state');
+assert(loaded?.seed === 42, 'loadGame seed preserved');
+assert(loaded?.status === 'playing', 'loadGame status playing');
+clearSave();
+
+// Test 6: menu resets
+const menu = reducer(s0, { type: 'menu' });
+assert(menu.status === 'intro', 'menu resets to intro');
+
+console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
+process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,2324 @@
+{
+  "phase": "objective French ASR proof",
+  "capturedAt": "2026-11-29T00:52:39.925207+00:00",
+  "origin": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site",
+  "build": {
+    "path": "/assets/index-CmV90r1Z.js",
+    "url": "https://therfall-colonie-xylos-9-r0zy7b.freebuff.site/assets/index-CmV90r1Z.js",
+    "bytes": 591678,
+    "sha256": "61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf"
+  },
+  "asr": {
+    "engine": "faster-whisper",
+    "engineVersion": "1.2.1",
+    "model": "large-v3-turbo",
+    "modelUrl": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+    "install": "python -m pip install --user faster-whisper \"av==16.0.1\"",
+    "command": "python scripts/prove-asr.py",
+    "device": "cpu",
+    "computeType": "int8",
+    "language": "fr",
+    "beamSize": 5,
+    "wordTimestamps": true,
+    "vad": false,
+    "conditionOnPreviousText": false,
+    "modelLoadSeconds": 2.97,
+    "modelCache": "C:/tmp/aria-asr/models",
+    "noApiKey": true
+  },
+  "audio": {
+    "short": {
+      "file": "evidence/aria-asr-short.mp3",
+      "bytes": 96768,
+      "sha256": "addee9f9a6b58c883675410c17b818c41d564809de64c406f2c198b03174250a",
+      "durationSeconds": 8.064
+    },
+    "long": {
+      "file": "evidence/aria-browser-long-merged.mp3",
+      "bytes": 923040,
+      "sha256": "296de295e6293fe82f8981d612efc9e3e8bd0f59a72533d7b7e5aac10beea0cd",
+      "durationSeconds": 76.92
+    },
+    "unitProbe": {
+      "file": "evidence/aria-asr-units.mp3",
+      "bytes": 80352,
+      "sha256": "1ade1ee1ff201ba17ea0bbc5cb2680295a74c92b666e4dbc2636b9a0db164a64",
+      "durationSeconds": 6.696
+    },
+    "lexiconProbe": {
+      "file": "evidence/aria-asr-lexicon.mp3",
+      "bytes": 247104,
+      "sha256": "fa6c578ccec28a9463a03407feeed5b4cb2aae8a011446e06af8ef85b7e4277f",
+      "durationSeconds": 20.592
+    }
+  },
+  "short": {
+    "source": "Eau −0.6/cycle, moral 70.5 %, réserve 50 FE · 15 CR.",
+    "expected": "Eau moins 0,6 par cycle, moral 70,5 pour cent, réserve 50 ferrite, 15 cristal.",
+    "audio": {
+      "file": "evidence/aria-asr-short.mp3",
+      "bytes": 96768,
+      "sha256": "addee9f9a6b58c883675410c17b818c41d564809de64c406f2c198b03174250a",
+      "durationSeconds": 8.064
+    },
+    "transcript": "Au moins 0,6 par cycle, moral 70,5%, réserve 50 ferrites, 15 cristals.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.06,
+        "text": "Au moins 0,6 par cycle, moral 70,5%, réserve 50 ferrites, 15 cristals.",
+        "avgLogProb": -0.1415,
+        "noSpeechProb": 0.0
+      }
+    ],
+    "words": [
+      {
+        "word": " Au",
+        "start": 0.0,
+        "end": 0.26,
+        "probability": 0.7605
+      },
+      {
+        "word": " moins",
+        "start": 0.26,
+        "end": 0.46,
+        "probability": 0.9975
+      },
+      {
+        "word": " 0",
+        "start": 0.46,
+        "end": 0.66,
+        "probability": 0.9943
+      },
+      {
+        "word": ",6",
+        "start": 0.66,
+        "end": 1.32,
+        "probability": 0.9818
+      },
+      {
+        "word": " par",
+        "start": 1.32,
+        "end": 1.56,
+        "probability": 0.9476
+      },
+      {
+        "word": " cycle,",
+        "start": 1.56,
+        "end": 1.9,
+        "probability": 0.9986
+      },
+      {
+        "word": " moral",
+        "start": 2.3,
+        "end": 2.56,
+        "probability": 0.5598
+      },
+      {
+        "word": " 70",
+        "start": 2.56,
+        "end": 3.12,
+        "probability": 0.9986
+      },
+      {
+        "word": ",5%,",
+        "start": 3.12,
+        "end": 4.28,
+        "probability": 0.8989
+      },
+      {
+        "word": " réserve",
+        "start": 4.28,
+        "end": 5.16,
+        "probability": 0.9966
+      },
+      {
+        "word": " 50",
+        "start": 5.16,
+        "end": 5.52,
+        "probability": 0.9974
+      },
+      {
+        "word": " ferrites,",
+        "start": 5.52,
+        "end": 6.06,
+        "probability": 0.6536
+      },
+      {
+        "word": " 15",
+        "start": 6.28,
+        "end": 6.54,
+        "probability": 0.9998
+      },
+      {
+        "word": " cristals.",
+        "start": 6.54,
+        "end": 7.06,
+        "probability": 0.9213
+      }
+    ],
+    "language": "fr",
+    "languageProbability": 1,
+    "asrDurationSeconds": 8.064,
+    "transcribeSeconds": 7.08,
+    "scores": {
+      "strict": {
+        "referenceTokens": 14,
+        "hypothesisTokens": 14,
+        "distance": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.2143,
+        "matchRatio": 0.7857
+      },
+      "canonical": {
+        "referenceTokens": 14,
+        "hypothesisTokens": 14,
+        "distance": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.0,
+        "matchRatio": 1.0
+      }
+    },
+    "tokenErrors": [
+      {
+        "type": "substitution",
+        "referenceIndex": 0,
+        "hypothesisIndex": 0,
+        "expected": "eau",
+        "actual": "au",
+        "atSeconds": 0.0,
+        "asrProbability": 0.7605,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 11,
+        "hypothesisIndex": 11,
+        "expected": "ferrite",
+        "actual": "ferrites",
+        "atSeconds": 4.28,
+        "asrProbability": 0.9966,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 13,
+        "hypothesisIndex": 13,
+        "expected": "cristal",
+        "actual": "cristals",
+        "atSeconds": 5.52,
+        "asrProbability": 0.6536,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      }
+    ],
+    "normalizedTokenErrors": [],
+    "checks": {
+      "decimalCommaPresent": true,
+      "decimalReadAsPoint": false,
+      "minusCount": 1,
+      "expectedMinusCount": 1,
+      "pourCentCount": 1,
+      "expectedPourCentCount": 1,
+      "unitsPresent": true,
+      "tailMatches": true,
+      "startMatches": true,
+      "tokenCountRatio": 1.0,
+      "repeatedFiveGrams": []
+    }
+  },
+  "long": {
+    "source": "Sol 1, cycle 1/12 : 4/4 colons, moral 70 %, R&D +30 %. Réserve 50 FE · 15 CR, −3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge ; la biomasse alimente les serres et la cryo-pompe maintient l'eau à −0,6/cycle. Le réseau produit 42 unités d'énergie pour une demande de 38 ; aucun module hors ligne. La priorité reste la balise de saut : 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque : deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle ; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 CR par cycle ; une fonderie de ferrite en rapporte 8. Gardez 25 FE et 15 CR pour la tourelle suivante.",
+    "expected": "Sol 1, cycle 1 sur 12: 4 sur 4 colons, moral 70 pour cent, recherche et développement plus 30 pour cent. Réserve 50 ferrite, 15 cristal, moins 3 énergie. Les extracteurs de ferrite et de cristal tournent à pleine charge; la biomasse alimente les serres et la cryo-pompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38; aucun module hors ligne. La priorité reste la balise de saut: 180 points de recherche, puis six cycles d'alimentation. Population 4 sur 6, emplois 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque: deux tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eau et 1,4 nourriture par cycle; un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle; une fonderie de ferrite en rapporte 8. Gardez 25 ferrite et 15 cristal pour la tourelle suivante.",
+    "audio": {
+      "file": "evidence/aria-browser-long-merged.mp3",
+      "bytes": 923040,
+      "sha256": "296de295e6293fe82f8981d612efc9e3e8bd0f59a72533d7b7e5aac10beea0cd",
+      "durationSeconds": 76.92
+    },
+    "transcript": "Sol 1, cycle 1 sur 12, 4 sur 4 colons, moral 70%, recherche et développement plus 30%. Réserve 50 férites, 15 cristals, moins 3 énergies. Les extracteurs de férites et de cristals tournent à pleine charge, la biomasse alimente les serres et la cryopompe maintient l'eau à moins 0,6 par cycle. Le réseau produit 42 unités d'énergie pour une demande de 38, aucun module hors ligne. La priorité reste la balise de saut, 180 points de recherche, puis 6 cycles d'alimentation. Population 4 sur 6, emploi 3 sur 4, défense 12. La prochaine menace arrive au sol 3 avec 24 points d'attaque, 2 tourelles suffisent si le noyau reste relié. La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise. Les colons consomment 1,2 eaux et 1,4 nourriture par cycle, un stock sous 10 déclenche l'alerte. Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno-adjacent à l'atterrisseur. Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle, une fonderie de férite en rapporte 8. Gardez 25 férite et 15 cristal pour la tourelle suivante.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.54,
+        "text": "Sol 1, cycle 1 sur 12, 4 sur 4 colons, moral 70%, recherche et développement plus 30%.",
+        "avgLogProb": -0.1208,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 7.54,
+        "end": 11.88,
+        "text": "Réserve 50 férites, 15 cristals, moins 3 énergies.",
+        "avgLogProb": -0.1208,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 12.7,
+        "end": 20.9,
+        "text": "Les extracteurs de férites et de cristals tournent à pleine charge, la biomasse alimente les serres et la cryopompe maintient l'eau à moins 0,6 par cycle.",
+        "avgLogProb": -0.1208,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 21.56,
+        "end": 26.76,
+        "text": "Le réseau produit 42 unités d'énergie pour une demande de 38, aucun module hors ligne.",
+        "avgLogProb": -0.1208,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 26.76,
+        "end": 33.44,
+        "text": "La priorité reste la balise de saut, 180 points de recherche, puis 6 cycles d'alimentation.",
+        "avgLogProb": -0.1038,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 34.36,
+        "end": 38.14,
+        "text": "Population 4 sur 6, emploi 3 sur 4, défense 12.",
+        "avgLogProb": -0.1038,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 39.24,
+        "end": 45.32,
+        "text": "La prochaine menace arrive au sol 3 avec 24 points d'attaque, 2 tourelles suffisent si le noyau reste relié.",
+        "avgLogProb": -0.1038,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 45.92,
+        "end": 50.52,
+        "text": "La ligne de recherche ouvre la xénologie neuronale, la fusion et la balise.",
+        "avgLogProb": -0.1038,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 50.52,
+        "end": 57.48,
+        "text": "Les colons consomment 1,2 eaux et 1,4 nourriture par cycle, un stock sous 10 déclenche l'alerte.",
+        "avgLogProb": -0.0922,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 58.62,
+        "end": 64.3,
+        "text": "Construisez une serre hydroponique sur la xénoflore, puis un laboratoire xéno-adjacent à l'atterrisseur.",
+        "avgLogProb": -0.0922,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 64.86,
+        "end": 71.54,
+        "text": "Une ferme de cristal sur un gisement de richesse 3 rapporte 6 cristal par cycle, une fonderie de férite en rapporte 8.",
+        "avgLogProb": -0.0922,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 72.6,
+        "end": 75.96,
+        "text": "Gardez 25 férite et 15 cristal pour la tourelle suivante.",
+        "avgLogProb": -0.0922,
+        "noSpeechProb": 0.0
+      }
+    ],
+    "words": [
+      {
+        "word": " Sol",
+        "start": 0.0,
+        "end": 0.48,
+        "probability": 0.8708
+      },
+      {
+        "word": " 1,",
+        "start": 0.48,
+        "end": 0.64,
+        "probability": 0.9718
+      },
+      {
+        "word": " cycle",
+        "start": 0.96,
+        "end": 1.2,
+        "probability": 0.5387
+      },
+      {
+        "word": " 1",
+        "start": 1.2,
+        "end": 1.32,
+        "probability": 0.9975
+      },
+      {
+        "word": " sur",
+        "start": 1.32,
+        "end": 1.5,
+        "probability": 0.9983
+      },
+      {
+        "word": " 12,",
+        "start": 1.5,
+        "end": 1.8,
+        "probability": 0.9977
+      },
+      {
+        "word": " 4",
+        "start": 2.04,
+        "end": 2.36,
+        "probability": 0.9991
+      },
+      {
+        "word": " sur",
+        "start": 2.36,
+        "end": 2.62,
+        "probability": 1.0
+      },
+      {
+        "word": " 4",
+        "start": 2.62,
+        "end": 2.88,
+        "probability": 0.9997
+      },
+      {
+        "word": " colons,",
+        "start": 2.88,
+        "end": 3.28,
+        "probability": 0.879
+      },
+      {
+        "word": " moral",
+        "start": 3.64,
+        "end": 3.9,
+        "probability": 0.724
+      },
+      {
+        "word": " 70%,",
+        "start": 3.9,
+        "end": 5.0,
+        "probability": 0.9543
+      },
+      {
+        "word": " recherche",
+        "start": 5.0,
+        "end": 5.6,
+        "probability": 0.9847
+      },
+      {
+        "word": " et",
+        "start": 5.6,
+        "end": 5.76,
+        "probability": 0.9984
+      },
+      {
+        "word": " développement",
+        "start": 5.76,
+        "end": 6.16,
+        "probability": 0.9999
+      },
+      {
+        "word": " plus",
+        "start": 6.16,
+        "end": 6.46,
+        "probability": 0.987
+      },
+      {
+        "word": " 30%.",
+        "start": 6.46,
+        "end": 7.54,
+        "probability": 0.9975
+      },
+      {
+        "word": " Réserve",
+        "start": 7.54,
+        "end": 8.64,
+        "probability": 0.9938
+      },
+      {
+        "word": " 50",
+        "start": 8.64,
+        "end": 9.04,
+        "probability": 0.9836
+      },
+      {
+        "word": " férites,",
+        "start": 9.04,
+        "end": 9.52,
+        "probability": 0.6782
+      },
+      {
+        "word": " 15",
+        "start": 9.78,
+        "end": 10.06,
+        "probability": 0.9999
+      },
+      {
+        "word": " cristals,",
+        "start": 10.06,
+        "end": 10.62,
+        "probability": 0.9153
+      },
+      {
+        "word": " moins",
+        "start": 10.9,
+        "end": 11.14,
+        "probability": 0.9987
+      },
+      {
+        "word": " 3",
+        "start": 11.14,
+        "end": 11.36,
+        "probability": 0.994
+      },
+      {
+        "word": " énergies.",
+        "start": 11.36,
+        "end": 11.88,
+        "probability": 0.9396
+      },
+      {
+        "word": " Les",
+        "start": 12.7,
+        "end": 13.26,
+        "probability": 0.9994
+      },
+      {
+        "word": " extracteurs",
+        "start": 13.26,
+        "end": 13.82,
+        "probability": 0.9989
+      },
+      {
+        "word": " de",
+        "start": 13.82,
+        "end": 13.98,
+        "probability": 1.0
+      },
+      {
+        "word": " férites",
+        "start": 13.98,
+        "end": 14.34,
+        "probability": 0.9284
+      },
+      {
+        "word": " et",
+        "start": 14.34,
+        "end": 14.48,
+        "probability": 1.0
+      },
+      {
+        "word": " de",
+        "start": 14.48,
+        "end": 14.6,
+        "probability": 1.0
+      },
+      {
+        "word": " cristals",
+        "start": 14.6,
+        "end": 15.04,
+        "probability": 0.9069
+      },
+      {
+        "word": " tournent",
+        "start": 15.04,
+        "end": 15.36,
+        "probability": 0.9995
+      },
+      {
+        "word": " à",
+        "start": 15.36,
+        "end": 15.46,
+        "probability": 1.0
+      },
+      {
+        "word": " pleine",
+        "start": 15.46,
+        "end": 15.7,
+        "probability": 0.9947
+      },
+      {
+        "word": " charge,",
+        "start": 15.7,
+        "end": 16.04,
+        "probability": 0.9998
+      },
+      {
+        "word": " la",
+        "start": 16.3,
+        "end": 16.52,
+        "probability": 0.9996
+      },
+      {
+        "word": " biomasse",
+        "start": 16.52,
+        "end": 17.0,
+        "probability": 0.9988
+      },
+      {
+        "word": " alimente",
+        "start": 17.0,
+        "end": 17.4,
+        "probability": 0.9761
+      },
+      {
+        "word": " les",
+        "start": 17.4,
+        "end": 17.62,
+        "probability": 0.9872
+      },
+      {
+        "word": " serres",
+        "start": 17.62,
+        "end": 17.84,
+        "probability": 0.9486
+      },
+      {
+        "word": " et",
+        "start": 17.84,
+        "end": 17.92,
+        "probability": 0.9995
+      },
+      {
+        "word": " la",
+        "start": 17.92,
+        "end": 18.08,
+        "probability": 0.9999
+      },
+      {
+        "word": " cryopompe",
+        "start": 18.08,
+        "end": 18.62,
+        "probability": 0.9905
+      },
+      {
+        "word": " maintient",
+        "start": 18.62,
+        "end": 19.0,
+        "probability": 0.9989
+      },
+      {
+        "word": " l",
+        "start": 19.0,
+        "end": 19.12,
+        "probability": 0.9998
+      },
+      {
+        "word": "'eau",
+        "start": 19.12,
+        "end": 19.2,
+        "probability": 1.0
+      },
+      {
+        "word": " à",
+        "start": 19.2,
+        "end": 19.34,
+        "probability": 0.9999
+      },
+      {
+        "word": " moins",
+        "start": 19.34,
+        "end": 19.52,
+        "probability": 0.9895
+      },
+      {
+        "word": " 0",
+        "start": 19.52,
+        "end": 19.76,
+        "probability": 0.9997
+      },
+      {
+        "word": ",6",
+        "start": 19.76,
+        "end": 20.4,
+        "probability": 0.9988
+      },
+      {
+        "word": " par",
+        "start": 20.4,
+        "end": 20.62,
+        "probability": 0.9845
+      },
+      {
+        "word": " cycle.",
+        "start": 20.62,
+        "end": 20.9,
+        "probability": 0.9968
+      },
+      {
+        "word": " Le",
+        "start": 21.56,
+        "end": 22.12,
+        "probability": 0.9997
+      },
+      {
+        "word": " réseau",
+        "start": 22.12,
+        "end": 22.44,
+        "probability": 0.9995
+      },
+      {
+        "word": " produit",
+        "start": 22.44,
+        "end": 22.76,
+        "probability": 0.9999
+      },
+      {
+        "word": " 42",
+        "start": 22.76,
+        "end": 23.24,
+        "probability": 0.9997
+      },
+      {
+        "word": " unités",
+        "start": 23.24,
+        "end": 23.64,
+        "probability": 0.9997
+      },
+      {
+        "word": " d",
+        "start": 23.64,
+        "end": 23.78,
+        "probability": 1.0
+      },
+      {
+        "word": "'énergie",
+        "start": 23.78,
+        "end": 24.1,
+        "probability": 0.9999
+      },
+      {
+        "word": " pour",
+        "start": 24.1,
+        "end": 24.36,
+        "probability": 0.9995
+      },
+      {
+        "word": " une",
+        "start": 24.36,
+        "end": 24.52,
+        "probability": 1.0
+      },
+      {
+        "word": " demande",
+        "start": 24.52,
+        "end": 24.88,
+        "probability": 0.9999
+      },
+      {
+        "word": " de",
+        "start": 24.88,
+        "end": 25.1,
+        "probability": 1.0
+      },
+      {
+        "word": " 38,",
+        "start": 25.1,
+        "end": 25.5,
+        "probability": 0.9996
+      },
+      {
+        "word": " aucun",
+        "start": 25.76,
+        "end": 25.98,
+        "probability": 0.9999
+      },
+      {
+        "word": " module",
+        "start": 25.98,
+        "end": 26.34,
+        "probability": 0.9944
+      },
+      {
+        "word": " hors",
+        "start": 26.34,
+        "end": 26.54,
+        "probability": 0.977
+      },
+      {
+        "word": " ligne.",
+        "start": 26.54,
+        "end": 26.76,
+        "probability": 0.9549
+      },
+      {
+        "word": " La",
+        "start": 26.76,
+        "end": 27.96,
+        "probability": 0.9791
+      },
+      {
+        "word": " priorité",
+        "start": 27.96,
+        "end": 28.56,
+        "probability": 0.9991
+      },
+      {
+        "word": " reste",
+        "start": 28.56,
+        "end": 28.88,
+        "probability": 0.9999
+      },
+      {
+        "word": " la",
+        "start": 28.88,
+        "end": 29.06,
+        "probability": 0.9997
+      },
+      {
+        "word": " balise",
+        "start": 29.06,
+        "end": 29.42,
+        "probability": 0.9981
+      },
+      {
+        "word": " de",
+        "start": 29.42,
+        "end": 29.58,
+        "probability": 0.9984
+      },
+      {
+        "word": " saut,",
+        "start": 29.58,
+        "end": 29.84,
+        "probability": 0.7663
+      },
+      {
+        "word": " 180",
+        "start": 30.1,
+        "end": 30.48,
+        "probability": 0.9986
+      },
+      {
+        "word": " points",
+        "start": 30.48,
+        "end": 30.96,
+        "probability": 0.999
+      },
+      {
+        "word": " de",
+        "start": 30.96,
+        "end": 31.12,
+        "probability": 1.0
+      },
+      {
+        "word": " recherche,",
+        "start": 31.12,
+        "end": 31.6,
+        "probability": 0.9994
+      },
+      {
+        "word": " puis",
+        "start": 31.94,
+        "end": 32.2,
+        "probability": 0.9995
+      },
+      {
+        "word": " 6",
+        "start": 32.2,
+        "end": 32.38,
+        "probability": 0.8841
+      },
+      {
+        "word": " cycles",
+        "start": 32.38,
+        "end": 32.66,
+        "probability": 0.9962
+      },
+      {
+        "word": " d",
+        "start": 32.66,
+        "end": 32.78,
+        "probability": 1.0
+      },
+      {
+        "word": "'alimentation.",
+        "start": 32.78,
+        "end": 33.44,
+        "probability": 0.9999
+      },
+      {
+        "word": " Population",
+        "start": 34.36,
+        "end": 35.0,
+        "probability": 0.961
+      },
+      {
+        "word": " 4",
+        "start": 35.0,
+        "end": 35.32,
+        "probability": 0.9984
+      },
+      {
+        "word": " sur",
+        "start": 35.32,
+        "end": 35.54,
+        "probability": 0.998
+      },
+      {
+        "word": " 6,",
+        "start": 35.54,
+        "end": 35.92,
+        "probability": 0.9996
+      },
+      {
+        "word": " emploi",
+        "start": 36.3,
+        "end": 36.54,
+        "probability": 0.8629
+      },
+      {
+        "word": " 3",
+        "start": 36.54,
+        "end": 36.72,
+        "probability": 0.9999
+      },
+      {
+        "word": " sur",
+        "start": 36.72,
+        "end": 36.92,
+        "probability": 1.0
+      },
+      {
+        "word": " 4,",
+        "start": 36.92,
+        "end": 37.24,
+        "probability": 0.9998
+      },
+      {
+        "word": " défense",
+        "start": 37.52,
+        "end": 37.86,
+        "probability": 0.9835
+      },
+      {
+        "word": " 12.",
+        "start": 37.86,
+        "end": 38.14,
+        "probability": 0.9993
+      },
+      {
+        "word": " La",
+        "start": 39.04,
+        "end": 39.36,
+        "probability": 0.9997
+      },
+      {
+        "word": " prochaine",
+        "start": 39.36,
+        "end": 39.8,
+        "probability": 0.9998
+      },
+      {
+        "word": " menace",
+        "start": 39.8,
+        "end": 40.22,
+        "probability": 0.9997
+      },
+      {
+        "word": " arrive",
+        "start": 40.22,
+        "end": 40.52,
+        "probability": 0.9998
+      },
+      {
+        "word": " au",
+        "start": 40.52,
+        "end": 40.68,
+        "probability": 0.9991
+      },
+      {
+        "word": " sol",
+        "start": 40.68,
+        "end": 40.9,
+        "probability": 0.9708
+      },
+      {
+        "word": " 3",
+        "start": 40.9,
+        "end": 41.1,
+        "probability": 0.9977
+      },
+      {
+        "word": " avec",
+        "start": 41.1,
+        "end": 41.38,
+        "probability": 0.9996
+      },
+      {
+        "word": " 24",
+        "start": 41.38,
+        "end": 41.8,
+        "probability": 0.9998
+      },
+      {
+        "word": " points",
+        "start": 41.8,
+        "end": 42.18,
+        "probability": 0.9998
+      },
+      {
+        "word": " d",
+        "start": 42.18,
+        "end": 42.32,
+        "probability": 1.0
+      },
+      {
+        "word": "'attaque,",
+        "start": 42.32,
+        "end": 42.68,
+        "probability": 0.9985
+      },
+      {
+        "word": " 2",
+        "start": 42.96,
+        "end": 43.16,
+        "probability": 0.6517
+      },
+      {
+        "word": " tourelles",
+        "start": 43.16,
+        "end": 43.5,
+        "probability": 0.9964
+      },
+      {
+        "word": " suffisent",
+        "start": 43.5,
+        "end": 44.0,
+        "probability": 0.9999
+      },
+      {
+        "word": " si",
+        "start": 44.0,
+        "end": 44.2,
+        "probability": 0.9988
+      },
+      {
+        "word": " le",
+        "start": 44.2,
+        "end": 44.34,
+        "probability": 1.0
+      },
+      {
+        "word": " noyau",
+        "start": 44.34,
+        "end": 44.68,
+        "probability": 0.9996
+      },
+      {
+        "word": " reste",
+        "start": 44.68,
+        "end": 44.96,
+        "probability": 0.9999
+      },
+      {
+        "word": " relié.",
+        "start": 44.96,
+        "end": 45.32,
+        "probability": 0.9982
+      },
+      {
+        "word": " La",
+        "start": 45.92,
+        "end": 46.46,
+        "probability": 0.9995
+      },
+      {
+        "word": " ligne",
+        "start": 46.46,
+        "end": 46.7,
+        "probability": 0.9995
+      },
+      {
+        "word": " de",
+        "start": 46.7,
+        "end": 46.9,
+        "probability": 1.0
+      },
+      {
+        "word": " recherche",
+        "start": 46.9,
+        "end": 47.3,
+        "probability": 0.9999
+      },
+      {
+        "word": " ouvre",
+        "start": 47.3,
+        "end": 47.62,
+        "probability": 0.9999
+      },
+      {
+        "word": " la",
+        "start": 47.62,
+        "end": 47.78,
+        "probability": 0.9655
+      },
+      {
+        "word": " xénologie",
+        "start": 47.78,
+        "end": 48.38,
+        "probability": 0.9797
+      },
+      {
+        "word": " neuronale,",
+        "start": 48.38,
+        "end": 48.98,
+        "probability": 0.9997
+      },
+      {
+        "word": " la",
+        "start": 49.24,
+        "end": 49.46,
+        "probability": 0.9999
+      },
+      {
+        "word": " fusion",
+        "start": 49.46,
+        "end": 49.78,
+        "probability": 0.9998
+      },
+      {
+        "word": " et",
+        "start": 49.78,
+        "end": 49.98,
+        "probability": 0.9991
+      },
+      {
+        "word": " la",
+        "start": 49.98,
+        "end": 50.1,
+        "probability": 1.0
+      },
+      {
+        "word": " balise.",
+        "start": 50.1,
+        "end": 50.52,
+        "probability": 0.9999
+      },
+      {
+        "word": " Les",
+        "start": 50.52,
+        "end": 51.72,
+        "probability": 0.9817
+      },
+      {
+        "word": " colons",
+        "start": 51.72,
+        "end": 52.02,
+        "probability": 0.9147
+      },
+      {
+        "word": " consomment",
+        "start": 52.02,
+        "end": 52.5,
+        "probability": 0.9961
+      },
+      {
+        "word": " 1",
+        "start": 52.5,
+        "end": 52.62,
+        "probability": 0.9989
+      },
+      {
+        "word": ",2",
+        "start": 52.62,
+        "end": 53.14,
+        "probability": 0.9981
+      },
+      {
+        "word": " eaux",
+        "start": 53.14,
+        "end": 53.36,
+        "probability": 0.7384
+      },
+      {
+        "word": " et",
+        "start": 53.36,
+        "end": 53.54,
+        "probability": 0.9997
+      },
+      {
+        "word": " 1",
+        "start": 53.54,
+        "end": 53.7,
+        "probability": 1.0
+      },
+      {
+        "word": ",4",
+        "start": 53.7,
+        "end": 54.28,
+        "probability": 0.9999
+      },
+      {
+        "word": " nourriture",
+        "start": 54.28,
+        "end": 54.86,
+        "probability": 0.978
+      },
+      {
+        "word": " par",
+        "start": 54.86,
+        "end": 55.06,
+        "probability": 0.9999
+      },
+      {
+        "word": " cycle,",
+        "start": 55.06,
+        "end": 55.4,
+        "probability": 0.9995
+      },
+      {
+        "word": " un",
+        "start": 55.6,
+        "end": 55.82,
+        "probability": 0.9465
+      },
+      {
+        "word": " stock",
+        "start": 55.82,
+        "end": 56.14,
+        "probability": 0.996
+      },
+      {
+        "word": " sous",
+        "start": 56.14,
+        "end": 56.34,
+        "probability": 0.9966
+      },
+      {
+        "word": " 10",
+        "start": 56.34,
+        "end": 56.54,
+        "probability": 0.967
+      },
+      {
+        "word": " déclenche",
+        "start": 56.54,
+        "end": 57.02,
+        "probability": 0.9985
+      },
+      {
+        "word": " l",
+        "start": 57.02,
+        "end": 57.12,
+        "probability": 0.9991
+      },
+      {
+        "word": "'alerte.",
+        "start": 57.12,
+        "end": 57.48,
+        "probability": 0.9983
+      },
+      {
+        "word": " Construisez",
+        "start": 58.62,
+        "end": 59.14,
+        "probability": 0.9992
+      },
+      {
+        "word": " une",
+        "start": 59.14,
+        "end": 59.26,
+        "probability": 0.9998
+      },
+      {
+        "word": " serre",
+        "start": 59.26,
+        "end": 59.52,
+        "probability": 0.9933
+      },
+      {
+        "word": " hydroponique",
+        "start": 59.52,
+        "end": 60.16,
+        "probability": 0.9968
+      },
+      {
+        "word": " sur",
+        "start": 60.16,
+        "end": 60.36,
+        "probability": 1.0
+      },
+      {
+        "word": " la",
+        "start": 60.36,
+        "end": 60.48,
+        "probability": 0.9962
+      },
+      {
+        "word": " xénoflore,",
+        "start": 60.48,
+        "end": 61.26,
+        "probability": 0.86
+      },
+      {
+        "word": " puis",
+        "start": 61.46,
+        "end": 61.76,
+        "probability": 0.9999
+      },
+      {
+        "word": " un",
+        "start": 61.76,
+        "end": 61.88,
+        "probability": 1.0
+      },
+      {
+        "word": " laboratoire",
+        "start": 61.88,
+        "end": 62.52,
+        "probability": 0.9999
+      },
+      {
+        "word": " xéno",
+        "start": 62.52,
+        "end": 62.98,
+        "probability": 0.9774
+      },
+      {
+        "word": "-adjacent",
+        "start": 62.98,
+        "end": 63.46,
+        "probability": 0.9047
+      },
+      {
+        "word": " à",
+        "start": 63.46,
+        "end": 63.58,
+        "probability": 0.9999
+      },
+      {
+        "word": " l",
+        "start": 63.58,
+        "end": 63.64,
+        "probability": 0.9896
+      },
+      {
+        "word": "'atterrisseur.",
+        "start": 63.64,
+        "end": 64.3,
+        "probability": 0.9945
+      },
+      {
+        "word": " Une",
+        "start": 64.86,
+        "end": 65.44,
+        "probability": 0.9981
+      },
+      {
+        "word": " ferme",
+        "start": 65.44,
+        "end": 65.82,
+        "probability": 0.9993
+      },
+      {
+        "word": " de",
+        "start": 65.82,
+        "end": 65.92,
+        "probability": 0.9999
+      },
+      {
+        "word": " cristal",
+        "start": 65.92,
+        "end": 66.4,
+        "probability": 0.9451
+      },
+      {
+        "word": " sur",
+        "start": 66.4,
+        "end": 66.62,
+        "probability": 0.9998
+      },
+      {
+        "word": " un",
+        "start": 66.62,
+        "end": 66.78,
+        "probability": 0.9999
+      },
+      {
+        "word": " gisement",
+        "start": 66.78,
+        "end": 67.12,
+        "probability": 0.9993
+      },
+      {
+        "word": " de",
+        "start": 67.12,
+        "end": 67.28,
+        "probability": 0.9999
+      },
+      {
+        "word": " richesse",
+        "start": 67.28,
+        "end": 67.68,
+        "probability": 0.9882
+      },
+      {
+        "word": " 3",
+        "start": 67.68,
+        "end": 67.88,
+        "probability": 0.9643
+      },
+      {
+        "word": " rapporte",
+        "start": 67.88,
+        "end": 68.32,
+        "probability": 0.7729
+      },
+      {
+        "word": " 6",
+        "start": 68.32,
+        "end": 68.56,
+        "probability": 0.9988
+      },
+      {
+        "word": " cristal",
+        "start": 68.56,
+        "end": 69.04,
+        "probability": 0.7714
+      },
+      {
+        "word": " par",
+        "start": 69.04,
+        "end": 69.22,
+        "probability": 0.998
+      },
+      {
+        "word": " cycle,",
+        "start": 69.22,
+        "end": 69.58,
+        "probability": 0.9999
+      },
+      {
+        "word": " une",
+        "start": 69.8,
+        "end": 70.0,
+        "probability": 0.9999
+      },
+      {
+        "word": " fonderie",
+        "start": 70.0,
+        "end": 70.38,
+        "probability": 0.9992
+      },
+      {
+        "word": " de",
+        "start": 70.38,
+        "end": 70.48,
+        "probability": 1.0
+      },
+      {
+        "word": " férite",
+        "start": 70.48,
+        "end": 70.84,
+        "probability": 0.7425
+      },
+      {
+        "word": " en",
+        "start": 70.84,
+        "end": 70.96,
+        "probability": 0.9998
+      },
+      {
+        "word": " rapporte",
+        "start": 70.96,
+        "end": 71.32,
+        "probability": 0.8897
+      },
+      {
+        "word": " 8.",
+        "start": 71.32,
+        "end": 71.54,
+        "probability": 0.9998
+      },
+      {
+        "word": " Gardez",
+        "start": 72.6,
+        "end": 73.08,
+        "probability": 0.9949
+      },
+      {
+        "word": " 25",
+        "start": 73.08,
+        "end": 73.48,
+        "probability": 0.9998
+      },
+      {
+        "word": " férite",
+        "start": 73.48,
+        "end": 73.92,
+        "probability": 0.925
+      },
+      {
+        "word": " et",
+        "start": 73.92,
+        "end": 74.06,
+        "probability": 0.9998
+      },
+      {
+        "word": " 15",
+        "start": 74.06,
+        "end": 74.28,
+        "probability": 0.9999
+      },
+      {
+        "word": " cristal",
+        "start": 74.28,
+        "end": 74.8,
+        "probability": 0.9948
+      },
+      {
+        "word": " pour",
+        "start": 74.8,
+        "end": 74.98,
+        "probability": 0.9998
+      },
+      {
+        "word": " la",
+        "start": 74.98,
+        "end": 75.16,
+        "probability": 0.9999
+      },
+      {
+        "word": " tourelle",
+        "start": 75.16,
+        "end": 75.46,
+        "probability": 0.994
+      },
+      {
+        "word": " suivante.",
+        "start": 75.46,
+        "end": 75.96,
+        "probability": 0.9999
+      }
+    ],
+    "language": "fr",
+    "languageProbability": 1,
+    "asrDurationSeconds": 76.92,
+    "transcribeSeconds": 25.51,
+    "scores": {
+      "strict": {
+        "referenceTokens": 196,
+        "hypothesisTokens": 195,
+        "distance": 13,
+        "substitutions": 12,
+        "deletions": 1,
+        "insertions": 0,
+        "wer": 0.0663,
+        "matchRatio": 0.9337
+      },
+      "canonical": {
+        "referenceTokens": 194,
+        "hypothesisTokens": 194,
+        "distance": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.0,
+        "matchRatio": 1.0
+      }
+    },
+    "tokenErrors": [
+      {
+        "type": "substitution",
+        "referenceIndex": 23,
+        "hypothesisIndex": 23,
+        "expected": "ferrite",
+        "actual": "férites",
+        "atSeconds": 9.04,
+        "asrProbability": 0.6782,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 25,
+        "hypothesisIndex": 25,
+        "expected": "cristal",
+        "actual": "cristals",
+        "atSeconds": 10.06,
+        "asrProbability": 0.9153,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 28,
+        "hypothesisIndex": 28,
+        "expected": "énergie",
+        "actual": "énergies",
+        "atSeconds": 11.36,
+        "asrProbability": 0.9396,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 32,
+        "hypothesisIndex": 32,
+        "expected": "ferrite",
+        "actual": "férites",
+        "atSeconds": 13.98,
+        "asrProbability": 0.9284,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 35,
+        "hypothesisIndex": 35,
+        "expected": "cristal",
+        "actual": "cristals",
+        "atSeconds": 14.6,
+        "asrProbability": 0.9069,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "deletion",
+        "referenceIndex": 47,
+        "hypothesisIndex": null,
+        "expected": "cryo",
+        "actual": null,
+        "atSeconds": null,
+        "asrProbability": null,
+        "classification": "ASR tokenisation/segmentation (no phonetic error by itself)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 48,
+        "hypothesisIndex": 47,
+        "expected": "pompe",
+        "actual": "cryopompe",
+        "atSeconds": 18.08,
+        "asrProbability": 0.9905,
+        "classification": "ASR tokenisation/segmentation (no phonetic error by itself)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 85,
+        "hypothesisIndex": 84,
+        "expected": "six",
+        "actual": "6",
+        "atSeconds": 31.94,
+        "asrProbability": 0.9995,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 93,
+        "hypothesisIndex": 92,
+        "expected": "emplois",
+        "actual": "emploi",
+        "atSeconds": 35.54,
+        "asrProbability": 0.9996,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 111,
+        "hypothesisIndex": 110,
+        "expected": "deux",
+        "actual": "2",
+        "atSeconds": 42.32,
+        "asrProbability": 0.9985,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 136,
+        "hypothesisIndex": 135,
+        "expected": "eau",
+        "actual": "eaux",
+        "atSeconds": 52.5,
+        "asrProbability": 0.9989,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 182,
+        "hypothesisIndex": 181,
+        "expected": "ferrite",
+        "actual": "férite",
+        "atSeconds": 69.8,
+        "asrProbability": 0.9999,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 188,
+        "hypothesisIndex": 187,
+        "expected": "ferrite",
+        "actual": "férite",
+        "atSeconds": 71.32,
+        "asrProbability": 0.9998,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      }
+    ],
+    "normalizedTokenErrors": [],
+    "checks": {
+      "decimalCommaPresent": true,
+      "decimalReadAsPoint": false,
+      "minusCount": 2,
+      "expectedMinusCount": 2,
+      "pourCentCount": 2,
+      "expectedPourCentCount": 2,
+      "unitsPresent": true,
+      "tailMatches": true,
+      "startMatches": true,
+      "tokenCountRatio": 1.0,
+      "repeatedFiveGrams": []
+    }
+  },
+  "unitProbe": {
+    "source": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+    "expected": "Ferrite. Cristal. Énergie. Ferrite et cristal.",
+    "audio": {
+      "file": "evidence/aria-asr-units.mp3",
+      "bytes": 80352,
+      "sha256": "1ade1ee1ff201ba17ea0bbc5cb2680295a74c92b666e4dbc2636b9a0db164a64",
+      "durationSeconds": 6.696
+    },
+    "transcript": "férite, cristal, énergie, férite et cristal.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.7,
+        "text": "férite, cristal, énergie, férite et cristal.",
+        "avgLogProb": -0.2375,
+        "noSpeechProb": 0.0
+      }
+    ],
+    "words": [
+      {
+        "word": " férite,",
+        "start": 0.0,
+        "end": 0.64,
+        "probability": 0.6964
+      },
+      {
+        "word": " cristal,",
+        "start": 1.68,
+        "end": 2.18,
+        "probability": 0.9841
+      },
+      {
+        "word": " énergie,",
+        "start": 2.84,
+        "end": 3.74,
+        "probability": 0.9992
+      },
+      {
+        "word": " férite",
+        "start": 4.3,
+        "end": 5.08,
+        "probability": 0.989
+      },
+      {
+        "word": " et",
+        "start": 5.08,
+        "end": 5.2,
+        "probability": 0.9983
+      },
+      {
+        "word": " cristal.",
+        "start": 5.2,
+        "end": 5.7,
+        "probability": 0.999
+      }
+    ],
+    "language": "fr",
+    "languageProbability": 1,
+    "asrDurationSeconds": 6.696,
+    "transcribeSeconds": 6.95,
+    "scores": {
+      "strict": {
+        "referenceTokens": 6,
+        "hypothesisTokens": 6,
+        "distance": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.3333,
+        "matchRatio": 0.6667
+      },
+      "canonical": {
+        "referenceTokens": 6,
+        "hypothesisTokens": 6,
+        "distance": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.0,
+        "matchRatio": 1.0
+      }
+    },
+    "tokenErrors": [
+      {
+        "type": "substitution",
+        "referenceIndex": 0,
+        "hypothesisIndex": 0,
+        "expected": "ferrite",
+        "actual": "férite",
+        "atSeconds": 0.0,
+        "asrProbability": 0.6964,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 3,
+        "hypothesisIndex": 3,
+        "expected": "ferrite",
+        "actual": "férite",
+        "atSeconds": 4.3,
+        "asrProbability": 0.989,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      }
+    ],
+    "normalizedTokenErrors": [],
+    "checks": {
+      "decimalCommaPresent": false,
+      "decimalReadAsPoint": false,
+      "minusCount": 0,
+      "expectedMinusCount": 0,
+      "pourCentCount": 0,
+      "expectedPourCentCount": 0,
+      "unitsPresent": true,
+      "tailMatches": true,
+      "startMatches": true,
+      "tokenCountRatio": 1.0,
+      "repeatedFiveGrams": []
+    }
+  },
+  "lexiconProbe": {
+    "source": "Xylos-9, ÆTHERFALL, IA. Défense ≥ 5, moral ≤ 3, ±2, rendement ×1,25, apport +12⚡. R&D 50 FE · 15 CR, −0,6/cycle, 70,5 %.",
+    "expected": "Xylos neuf, Étherfall, intelligence artificielle. Défense au moins 5, moral au plus 3, plus ou moins 2, rendement fois 1,25, apport plus 12 unités d’énergie. recherche et développement 50 ferrite, 15 cristal, moins 0,6 par cycle, 70,5 pour cent.",
+    "audio": {
+      "file": "evidence/aria-asr-lexicon.mp3",
+      "bytes": 247104,
+      "sha256": "fa6c578ccec28a9463a03407feeed5b4cb2aae8a011446e06af8ef85b7e4277f",
+      "durationSeconds": 20.592
+    },
+    "transcript": "Xylo 9, éterphale, intelligence artificielle. Défense au moins 5, morale au plus 3, plus ou moins 2, rendement x 1,25, apport plus 12 unités d'énergie. Recherche et développement 50 ferrites, 15 cristals, moins 0,6 par cycle, 70,5%.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.28,
+        "text": "Xylo 9, éterphale, intelligence artificielle.",
+        "avgLogProb": -0.1331,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 4.04,
+        "end": 11.64,
+        "text": "Défense au moins 5, morale au plus 3, plus ou moins 2, rendement x 1,25, apport plus 12 unités d'énergie.",
+        "avgLogProb": -0.1331,
+        "noSpeechProb": 0.0
+      },
+      {
+        "start": 12.78,
+        "end": 19.62,
+        "text": "Recherche et développement 50 ferrites, 15 cristals, moins 0,6 par cycle, 70,5%.",
+        "avgLogProb": -0.1331,
+        "noSpeechProb": 0.0
+      }
+    ],
+    "words": [
+      {
+        "word": " Xylo",
+        "start": 0.0,
+        "end": 0.52,
+        "probability": 0.849
+      },
+      {
+        "word": " 9,",
+        "start": 0.52,
+        "end": 0.7,
+        "probability": 0.6207
+      },
+      {
+        "word": " éterphale,",
+        "start": 1.04,
+        "end": 1.62,
+        "probability": 0.6719
+      },
+      {
+        "word": " intelligence",
+        "start": 2.0,
+        "end": 2.38,
+        "probability": 0.9938
+      },
+      {
+        "word": " artificielle.",
+        "start": 2.38,
+        "end": 3.28,
+        "probability": 0.9995
+      },
+      {
+        "word": " Défense",
+        "start": 4.04,
+        "end": 4.72,
+        "probability": 0.9952
+      },
+      {
+        "word": " au",
+        "start": 4.72,
+        "end": 4.84,
+        "probability": 0.9848
+      },
+      {
+        "word": " moins",
+        "start": 4.84,
+        "end": 5.0,
+        "probability": 0.9959
+      },
+      {
+        "word": " 5,",
+        "start": 5.0,
+        "end": 5.38,
+        "probability": 0.9872
+      },
+      {
+        "word": " morale",
+        "start": 5.7,
+        "end": 6.08,
+        "probability": 0.9106
+      },
+      {
+        "word": " au",
+        "start": 6.08,
+        "end": 6.22,
+        "probability": 0.9996
+      },
+      {
+        "word": " plus",
+        "start": 6.22,
+        "end": 6.42,
+        "probability": 0.999
+      },
+      {
+        "word": " 3,",
+        "start": 6.42,
+        "end": 6.68,
+        "probability": 0.9997
+      },
+      {
+        "word": " plus",
+        "start": 6.9,
+        "end": 7.18,
+        "probability": 0.9998
+      },
+      {
+        "word": " ou",
+        "start": 7.18,
+        "end": 7.3,
+        "probability": 0.9993
+      },
+      {
+        "word": " moins",
+        "start": 7.3,
+        "end": 7.46,
+        "probability": 1.0
+      },
+      {
+        "word": " 2,",
+        "start": 7.46,
+        "end": 7.66,
+        "probability": 0.9989
+      },
+      {
+        "word": " rendement",
+        "start": 8.1,
+        "end": 8.38,
+        "probability": 0.9996
+      },
+      {
+        "word": " x",
+        "start": 8.38,
+        "end": 8.58,
+        "probability": 0.691
+      },
+      {
+        "word": " 1",
+        "start": 8.58,
+        "end": 8.76,
+        "probability": 0.7797
+      },
+      {
+        "word": ",25,",
+        "start": 8.76,
+        "end": 9.5,
+        "probability": 0.9986
+      },
+      {
+        "word": " apport",
+        "start": 9.98,
+        "end": 10.36,
+        "probability": 0.9901
+      },
+      {
+        "word": " plus",
+        "start": 10.36,
+        "end": 10.58,
+        "probability": 0.984
+      },
+      {
+        "word": " 12",
+        "start": 10.58,
+        "end": 10.84,
+        "probability": 0.9947
+      },
+      {
+        "word": " unités",
+        "start": 10.84,
+        "end": 11.2,
+        "probability": 0.9996
+      },
+      {
+        "word": " d",
+        "start": 11.2,
+        "end": 11.3,
+        "probability": 1.0
+      },
+      {
+        "word": "'énergie.",
+        "start": 11.3,
+        "end": 11.64,
+        "probability": 0.9999
+      },
+      {
+        "word": " Recherche",
+        "start": 12.78,
+        "end": 13.24,
+        "probability": 0.9987
+      },
+      {
+        "word": " et",
+        "start": 13.24,
+        "end": 13.34,
+        "probability": 0.9998
+      },
+      {
+        "word": " développement",
+        "start": 13.34,
+        "end": 13.74,
+        "probability": 0.9969
+      },
+      {
+        "word": " 50",
+        "start": 13.74,
+        "end": 14.12,
+        "probability": 0.9162
+      },
+      {
+        "word": " ferrites,",
+        "start": 14.12,
+        "end": 14.64,
+        "probability": 0.6842
+      },
+      {
+        "word": " 15",
+        "start": 14.98,
+        "end": 15.16,
+        "probability": 0.9995
+      },
+      {
+        "word": " cristals,",
+        "start": 15.16,
+        "end": 15.72,
+        "probability": 0.9234
+      },
+      {
+        "word": " moins",
+        "start": 16.06,
+        "end": 16.3,
+        "probability": 0.9917
+      },
+      {
+        "word": " 0",
+        "start": 16.3,
+        "end": 16.54,
+        "probability": 0.9998
+      },
+      {
+        "word": ",6",
+        "start": 16.54,
+        "end": 17.16,
+        "probability": 0.9997
+      },
+      {
+        "word": " par",
+        "start": 17.16,
+        "end": 17.4,
+        "probability": 0.9983
+      },
+      {
+        "word": " cycle,",
+        "start": 17.4,
+        "end": 17.74,
+        "probability": 0.999
+      },
+      {
+        "word": " 70",
+        "start": 18.1,
+        "end": 18.54,
+        "probability": 0.9989
+      },
+      {
+        "word": ",5%.",
+        "start": 18.54,
+        "end": 19.62,
+        "probability": 0.9623
+      }
+    ],
+    "language": "fr",
+    "languageProbability": 1,
+    "asrDurationSeconds": 20.592,
+    "transcribeSeconds": 7.87,
+    "scores": {
+      "strict": {
+        "referenceTokens": 40,
+        "hypothesisTokens": 40,
+        "distance": 7,
+        "substitutions": 7,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.175,
+        "matchRatio": 0.825
+      },
+      "canonical": {
+        "referenceTokens": 40,
+        "hypothesisTokens": 40,
+        "distance": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.05,
+        "matchRatio": 0.95
+      }
+    },
+    "tokenErrors": [
+      {
+        "type": "substitution",
+        "referenceIndex": 0,
+        "hypothesisIndex": 0,
+        "expected": "xylos",
+        "actual": "xylo",
+        "atSeconds": 0.0,
+        "asrProbability": 0.849,
+        "classification": "proper noun ASR variant (brand pronunciation not judged)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 1,
+        "hypothesisIndex": 1,
+        "expected": "neuf",
+        "actual": "9",
+        "atSeconds": 0.52,
+        "asrProbability": 0.6207,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 2,
+        "hypothesisIndex": 2,
+        "expected": "étherfall",
+        "actual": "éterphale",
+        "atSeconds": 1.04,
+        "asrProbability": 0.6719,
+        "classification": "proper noun ASR variant (brand pronunciation not judged)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 9,
+        "hypothesisIndex": 9,
+        "expected": "moral",
+        "actual": "morale",
+        "atSeconds": 5.7,
+        "asrProbability": 0.9106,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 18,
+        "hypothesisIndex": 18,
+        "expected": "fois",
+        "actual": "x",
+        "atSeconds": 8.38,
+        "asrProbability": 0.691,
+        "classification": "ASR symbol normalization (same spoken multiplication)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 30,
+        "hypothesisIndex": 30,
+        "expected": "ferrite",
+        "actual": "ferrites",
+        "atSeconds": 13.74,
+        "asrProbability": 0.9162,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 32,
+        "hypothesisIndex": 32,
+        "expected": "cristal",
+        "actual": "cristals",
+        "atSeconds": 14.98,
+        "asrProbability": 0.9995,
+        "classification": "ASR orthography/morphology (same canonical pronunciation)"
+      }
+    ],
+    "normalizedTokenErrors": [
+      {
+        "type": "substitution",
+        "referenceIndex": 2,
+        "hypothesisIndex": 2,
+        "expected": "etherfall",
+        "actual": "eterphale",
+        "atSeconds": 1.04,
+        "asrProbability": 0.6719,
+        "classification": "proper noun ASR variant (brand pronunciation not judged)"
+      },
+      {
+        "type": "substitution",
+        "referenceIndex": 18,
+        "hypothesisIndex": 18,
+        "expected": "foi",
+        "actual": "x",
+        "atSeconds": 8.38,
+        "asrProbability": 0.691,
+        "classification": "ASR symbol normalization (same spoken multiplication)"
+      }
+    ],
+    "checks": {
+      "decimalCommaPresent": true,
+      "decimalReadAsPoint": false,
+      "minusCount": 3,
+      "expectedMinusCount": 3,
+      "pourCentCount": 1,
+      "expectedPourCentCount": 1,
+      "unitsPresent": true,
+      "tailMatches": true,
+      "startMatches": false,
+      "tokenCountRatio": 1.0,
+      "repeatedFiveGrams": []
+    }
+  },
+  "boundary": {
+    "approxSeconds": 58.44,
+    "chunkDurations": [
+      58.44,
+      18.48
+    ],
+    "chunkScores": [
+      {
+        "referenceTokens": 148,
+        "hypothesisTokens": 148,
+        "distance": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.0,
+        "matchRatio": 1.0
+      },
+      {
+        "referenceTokens": 46,
+        "hypothesisTokens": 46,
+        "distance": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "wer": 0.0,
+        "matchRatio": 1.0
+      }
+    ],
+    "beforeLastTokens": [
+      "cycle",
+      "1",
+      "stock",
+      "sou",
+      "10",
+      "declenche",
+      "l",
+      "alerte"
+    ],
+    "expectedBeforeLastTokens": [
+      "cycle",
+      "1",
+      "stock",
+      "sou",
+      "10",
+      "declenche",
+      "l",
+      "alerte"
+    ],
+    "afterFirstTokens": [
+      "construisez",
+      "1",
+      "serre",
+      "hydroponique",
+      "sur",
+      "la",
+      "xenoflore",
+      "pui"
+    ],
+    "expectedAfterFirstTokens": [
+      "construisez",
+      "1",
+      "serre",
+      "hydroponique",
+      "sur",
+      "la",
+      "xenoflore",
+      "pui"
+    ],
+    "beforeEndSeconds": 57.48,
+    "afterStartSeconds": 58.62,
+    "pauseSeconds": 1.14,
+    "coverageBefore": true,
+    "coverageAfter": true
+  },
+  "checks": {
+    "shortStrictWerAtMost25pct": true,
+    "shortCanonicalWerAtMost5pct": true,
+    "longStrictWerAtMost20pct": true,
+    "longCanonicalWerAtMost5pct": true,
+    "unitProbeCanonicalWerAtMost5pct": true,
+    "lexiconCanonicalWerAtMost8pct": true,
+    "lexiconComparisonWords": true,
+    "lexiconNamePresent": true,
+    "lexiconEtherfallPresent": true,
+    "lexiconIaPresent": true,
+    "lexiconPlusMoins": true,
+    "lexiconTimes": true,
+    "lexiconEnergy": true,
+    "lexiconRnd": true,
+    "lexiconUnits": true,
+    "lexiconDecimal": true,
+    "lexiconPourCent": true,
+    "lexiconCanonicalOnlyAsrNotations": true,
+    "shortDecimalComma": true,
+    "shortDecimalNotPoint": true,
+    "shortMinus": true,
+    "shortPourCent": true,
+    "shortUnits": true,
+    "longDecimalComma": true,
+    "longDecimalNotPoint": true,
+    "longMinus": true,
+    "longPourCent": true,
+    "longUnits": true,
+    "longBoundaryCovered": true,
+    "longBoundaryChunksAtMost10pct": true,
+    "longBoundaryFirstLastTokens": true,
+    "longBoundaryPauseUnder2_5s": true,
+    "allStrictErrorsExplained": true,
+    "longTailMatches": true,
+    "longStartMatches": true,
+    "longTokenCountRatio": true,
+    "longLastWordNearEnd": true,
+    "longFirstWordNearStart": true
+  },
+  "limits": [
+    "This measures intelligibility through a speech-to-text model, not human listening or phonetic quality. A human ear remains the final judge of accent and naturalness.",
+    "The strict WER keeps ASR orthography, accents, optional French plural -s and digit/word number forms; the canonical WER removes those non-phonetic variants. Both are reported.",
+    "The long clip is the page's merged audio from prove-browser, injected through the app's own aetherfall:aria-bark path; it is a fixed proof text, not a live LLM answer.",
+    "Whisper can hallucinate punctuation, accents or plurals on clean TTS; the isolated unit probe and the token-level list are included so each discrepancy can be audited.",
+    "Edge varies slightly between syntheses, so byte counts, exact word timings and WER can move by a few tokens between runs."
+  ]
+}
