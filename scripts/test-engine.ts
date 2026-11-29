@@ -162,5 +162,36 @@ const legacyLoaded = loadGame();
 assert(Number.isFinite(legacyLoaded?.rng) && (legacyLoaded?.idSeq ?? 0) >= 1, 'pre-RNG saves still load');
 clearSave();
 
+// Test 13: repairable values are accepted by the validator and repaired on load
+store[SAVE_KEY] = JSON.stringify({
+  ...s0,
+  population: -1,
+  sol: 0,
+  cycle: -5,
+  techs: [7],
+});
+const recovered = loadGame();
+assert(recovered?.population === 0, 'loadGame repairs negative population');
+assert(recovered?.sol === 1, 'loadGame repairs sol');
+assert(recovered?.cycle === 0, 'loadGame repairs cycle');
+assert(recovered?.techs.length === 0, 'loadGame repairs non-string techs');
+clearSave();
+
+store[SAVE_KEY] = JSON.stringify({ ...s0, modifiers: [{ id: 'bad', cycles: 1 }] });
+const modifierLoaded = loadGame();
+assert(
+  modifierLoaded !== null && modifierLoaded.modifiers.length === 0,
+  'loadGame drops modifiers without effect',
+);
+clearSave();
+
+store[SAVE_KEY] = JSON.stringify({
+  ...s0,
+  contracts: { active: 'foo', offers: [], completed: 0, failed: 0 },
+});
+const contractLoaded = loadGame();
+assert(contractLoaded?.contracts.active === null, 'loadGame drops corrupt active contract');
+clearSave();
+
 console.log(failures === 0 ? '\nENGINE TESTS OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

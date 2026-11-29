@@ -64,6 +64,7 @@ import {
 } from './contracts';
 import type {
   Action,
+  Contract,
   CrewRole,
   Difficulty,
   GameState,
@@ -1287,10 +1288,6 @@ export function isValidSave(parsed: unknown): parsed is GameState {
   if (s.status !== 'playing' && s.status !== 'won' && s.status !== 'lost') return false;
   if (!s.tiles || typeof s.tiles !== 'object' || Object.keys(s.tiles).length === 0) return false;
   if (!s.resources || typeof s.resources !== 'object') return false;
-  if (!isFiniteNumber(s.population) || s.population < 0) return false;
-  if (!isFiniteNumber(s.sol) || s.sol < 1) return false;
-  if (!isFiniteNumber(s.cycle)) return false;
-  if (!isStringArray(s.techs)) return false;
   if (!Array.isArray(s.log)) return false;
   if (s.event != null && (!s.event || typeof s.event.id !== 'string')) return false;
   return true;
@@ -1385,7 +1382,9 @@ export function loadGame(): GameState | null {
             modifier &&
             typeof modifier === 'object' &&
             typeof modifier.id === 'string' &&
-            isFiniteNumber(modifier.cycles),
+            isFiniteNumber(modifier.cycles) &&
+            Boolean(modifier.effect) &&
+            typeof modifier.effect === 'object',
         )
       : [];
     parsed.threat =
@@ -1420,11 +1419,25 @@ export function loadGame(): GameState | null {
         : null;
     parsed.crew = normalizeCrew(parsed);
     const savedContracts = parsed.contracts;
-    const savedOffers = savedContracts?.offers ?? [];
+    const savedOffers = Array.isArray(savedContracts?.offers)
+      ? savedContracts.offers.filter(
+          (offer): offer is Contract =>
+            Boolean(offer) &&
+            typeof offer === 'object' &&
+            typeof offer.id === 'string' &&
+            typeof offer.kind === 'string',
+        )
+      : [];
+    const validActive =
+      savedContracts?.active &&
+      typeof savedContracts.active === 'object' &&
+      typeof savedContracts.active.id === 'string'
+        ? savedContracts.active
+        : null;
     parsed.contracts = savedContracts
       ? {
-          active: savedContracts.active ?? null,
-          offers: savedContracts.active
+          active: validActive,
+          offers: validActive
             ? savedOffers
             : savedOffers.length
               ? savedOffers

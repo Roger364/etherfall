@@ -51,6 +51,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const flush = () => {
+      window.clearTimeout(saveTimer.current);
       const current = latestState.current;
       if (current.status !== 'intro') saveGame(current);
     };

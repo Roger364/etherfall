@@ -9,3 +9,9 @@ Hors périmètre volontaire : le déterminisme du moteur, déjà audité et vali
 Vérification attendue : `bun run test:engine` couvre l’id d’événement inconnu, les nombres non finis, le clamp de la balise, le recalcul de la puissance, le rejet d’un id d’événement mal formé et la reprise d’une sauvegarde pré-RNG.
 
 Point à relire en priorité : `recompute(parsed)` est appelé en fin de chargement et écrase volontairement les caches dérivés (`power`, `jobs`, `eff`, `offline`) ; confirmer qu’aucune valeur sauvegardée utile n’est ainsi perdue.
+
+## Corrections après la première revue
+
+- `isValidSave` n’interdit plus les valeurs réparables par `loadGame` (population, sol, cycle, techs) ; les tests vérifient la réparation.
+- Les modifiers sans `effect` et le contrat actif corrompu sont filtrés au chargement ; deux tests couvrent ces cas.
+- `flush()` annule le timer débouncé avant d’écrire, pour éviter qu’un ancien état n’écrase la sauvegarde finale.
