@@ -1,11 +1,11 @@
-# Notes de l’auteur — revue du Worker, de la CI et de la documentation
+# Notes de l’auteur — revue de la vérité de build
 
-Portée : `worker/index.js`, `vite.config.ts`, `.github/workflows/ci.yml`, `docs/AI-TEXT.md`.
+Portée : `MANIFEST.sha256` (régénéré), `build.ref.json` (nouveau), `docs/CLOUDFLARE.md`, `docs/INTEGRATION.md`, `docs/PERFORMANCE.md`, `docs/VOICE.md`, `.github/workflows/ci.yml`.
 
-Objectif : le Worker ne relaie plus aveuglément le corps client — il valide le modèle contre une allowlist, borne température/tokens/historique/taille des messages, normalise les rôles et ajoute des en-têtes d’observation. Il expose aussi `GET /api/ai-config` pour les valeurs par défaut. La CI exécute désormais `test:assistant`.
+Objectif : les hashes documentés correspondent au bundle réellement produit, et la CI échoue si le bundle dérive de la référence. Les preuves vocales historiques restent identifiées comme telles au lieu d’être présentées comme valides pour la version courante.
 
-Hors périmètre volontaire : le modèle de configuration, le prompt et l’interface, déjà audités.
+Hors périmètre volontaire : le code de jeu et le Worker, déjà audités aux étapes précédentes.
 
-Vérification attendue : `node --check worker/index.js`, `bun run build`, `bun run test:engine`, `bun run test:assistant`, `bun run test:voice`, `bun run check:i18n` — tous verts.
+Vérification attendue : `bun run build` produit `index-BW9y4V9Z.js` dont le SHA-256 est `f856e621bb29883c71812e0fc9bb015f51f6f8c0fe08f50d078197226a008113` ; `sha256sum --check` sur `build.ref.json` passe ; `grep -R "CmV90r1Z\\|61bf5dca" docs/` ne montre plus que les mentions historiques explicitement datées.
 
-Point à relire en priorité : le Worker accepte un message `system` venant du client (c’est le prompt CORE/STYLE construit côté navigateur). Confirmer que la limite à un seul message système et le filtrage des rôles empêchent un client hostile d’ajouter des instructions système multiples.
+Point à relire en priorité : la CI utilise `jq` et `sha256sum --check --status` ; confirmer que ces commandes existent sur `ubuntu-latest` et qu’une dérive fait bien échouer le job.

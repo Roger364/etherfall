@@ -76,6 +76,8 @@ Depuis le dossier de l'application :
 ```bash
 bun install --frozen-lockfile
 bun run test:voice
+bun run test:engine
+bun run test:assistant
 bun run check:i18n
 bunx tsc --noEmit
 bun run build
@@ -85,7 +87,7 @@ Le build doit produire :
 
 ```text
 dist/index.html
-dist/assets/index-CmV90r1Z.js
+dist/assets/index-BW9y4V9Z.js
 dist/assets/style-B8HIwzB2.css
 dist/aria/*.jpg
 ```
@@ -93,8 +95,8 @@ dist/aria/*.jpg
 Vérification du hash de référence :
 
 ```bash
-sha256sum dist/assets/index-CmV90r1Z.js
-# 61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf
+sha256sum dist/assets/index-BW9y4V9Z.js
+# f856e621bb29883c71812e0fc9bb015f51f6f8c0fe08f50d078197226a008113
 ```
 
 Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
@@ -167,7 +169,7 @@ curl -fsS -D /tmp/etherfall-tts.headers \
   -o /tmp/etherfall-tts.mp3
 
 sha256sum /tmp/etherfall-tts.mp3
-curl -fsS "$HOST/assets/index-CmV90r1Z.js" | sha256sum
+curl -fsS "$HOST/assets/index-BW9y4V9Z.js" | sha256sum
 ```
 
 Contrôles :
@@ -175,7 +177,7 @@ Contrôles :
 - `200` HTML sur `/` ; `content-type: text/html`.
 - `200` JSON sur `/api/voice-config`.
 - `200` audio sur `/api/tts`, `X-TTS-Voice: fr-FR-DeniseNeural`, `X-TTS-Chars` exact, corps > 1 000 octets.
-- Le hash de l'asset JS servi = `61bf5dca…e7bf`.
+- Le hash de l'asset JS servi = `f856e621…a008`.
 - Certificat TLS valide ; pas de redirection vers `workers.dev`.
 - `curl -I` ne montre pas de `cf-mitigated: challenge`.
 

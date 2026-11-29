@@ -2,7 +2,7 @@
 
 ## Bundle (build de référence)
 
-- `dist/assets/index-CmV90r1Z.js` : 591 678 B (192,52 KB gzip) — warning Vite attendu, acceptable.
+- `dist/assets/index-BW9y4V9Z.js` : 607 590 B (197,29 KB gzip), SHA-256 `f856e621…a008` — warning Vite attendu, acceptable.
 - `dist/assets/style-B8HIwzB2.css` : 76 929 B (16,20 KB gzip).
 - Pas de code-splitting configuré ; React + application dans un seul chunk.
 - Le bundle est sous 1 MB minifié ; pas de split nécessaire à ce stade. Si Bisse ajoute des contraintes de performance, envisager `manualChunks` pour Cosmos/Board (composants lourds) et lazy-loading des modals.

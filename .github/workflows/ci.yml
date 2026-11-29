@@ -6,19 +6,37 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      - run: node --check worker/index.js
       - run: bun run test:voice
       - run: bun run test:engine
       - run: bun run test:assistant
       - run: bun run check:i18n
       - run: bunx tsc --noEmit
       - run: bun run build
-      - run: sha256sum dist/assets/*.js
+      - name: Vérifier les empreintes du build
+        run: |
+          js="$(jq -r .js build.ref.json)"
+          js_sha="$(jq -r .jsSha256 build.ref.json)"
+          css="$(jq -r .css build.ref.json)"
+          css_sha="$(jq -r .cssSha256 build.ref.json)"
+          test -f "$js"
+          test -f "$css"
+          echo "$js_sha  $js" | sha256sum --check --status
+          echo "$css_sha  $css" | sha256sum --check --status
