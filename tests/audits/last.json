@@ -1,0 +1,17 @@
+{
+  "source": "C:\\Hermes\\etherfall\\tests\\audits\\audit-20261129-130357-ebf355e.md",
+  "resume": {
+    "total": 0,
+    "valides": 0,
+    "invalides": 0,
+    "par_severite": {
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 0,
+      "inconnue": 0
+    },
+    "bloquants": 0
+  },
+  "constats": []
+}
