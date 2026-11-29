@@ -122,7 +122,7 @@ Le warning Vite « chunk > 500 kB » est attendu (591,68 kB, 192,52 kB gzip) et 
 
 ### Développement local
 
-- `bun run dev` lance Vite. **Attention :** `vite.config.ts` proxifie `/api/*` vers l'ancienne production Freebuff. Pour travailler contre le Worker Bisse local, lancer `bun run build` puis `bunx wrangler dev --port 8787`, et pointer le proxy Vite vers `http://127.0.0.1:8787` (ou utiliser directement `http://127.0.0.1:8787`).
+- `bun run dev` lance Vite. Le proxy Vite (`vite.config.ts`) pointe désormais vers le Worker local (`http://127.0.0.1:8787`). Pour travailler contre le Worker Bisse local, lancer `bun run build` puis `bunx wrangler dev --port 8787`, et pointer le proxy Vite vers `http://127.0.0.1:8787` (ou utiliser directement `http://127.0.0.1:8787`).
 - `bun run preview` sert le build statique ; les `/api/*` ne fonctionnent que si un Worker/proxy est derrière.
 - `bunx wrangler dev` sert le Worker + `dist` et permet de tester les trois routes API en local, sans compte Cloudflare.
 

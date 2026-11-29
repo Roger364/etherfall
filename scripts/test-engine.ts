@@ -41,6 +41,7 @@ if (freeTile) {
 assert(!isValidSave(null), 'isValidSave null');
 assert(!isValidSave({}), 'isValidSave empty');
 assert(!isValidSave({ version: VERSION, seed: 1, status: 'intro', tiles: {}, resources: {}, population: 1, sol: 1, cycle: 0, techs: [], log: [] }), 'isValidSave rejects intro');
+assert(!isValidSave({ version: VERSION, seed: 1, status: 'playing', tiles: {}, resources: {}, population: 1, sol: 1, cycle: 0, techs: [], log: [] }), 'isValidSave rejects empty tiles');
 assert(isValidSave(s0), 'isValidSave accepts valid state');
 
 // Test 5: save/load roundtrip

@@ -1273,6 +1273,7 @@ export function isValidSave(parsed: unknown): parsed is GameState {
   if (typeof s.status !== 'string' || !['intro', 'playing', 'won', 'lost'].includes(s.status)) return false;
   if (s.status === 'intro') return false;
   if (!s.tiles || typeof s.tiles !== 'object') return false;
+  if (Object.keys(s.tiles).length === 0) return false;
   if (!s.resources || typeof s.resources !== 'object') return false;
   if (typeof s.population !== 'number' || !Number.isFinite(s.population)) return false;
   if (typeof s.sol !== 'number' || !Number.isFinite(s.sol)) return false;

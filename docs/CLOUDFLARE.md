@@ -153,7 +153,7 @@ curl -fsS -D - \
 stat -c '%s' /tmp/etherfall-tts.mp3
 ```
 
-`wrangler dev` sert le Worker et les assets. Il ne faut pas confondre avec `bun run dev` (Vite), dont le proxy pointe encore vers l'ancienne production Freebuff. Pour tester le jeu complet en local avec le Worker, utiliser `http://127.0.0.1:8787` après le build.
+`wrangler dev` sert le Worker et les assets. Il ne faut pas confondre avec `bun run dev` (Vite), dont le proxy pointe désormais vers le Worker local (`http://127.0.0.1:8787`). Pour tester le jeu complet en local avec le Worker, utiliser `http://127.0.0.1:8787` après le build.
 
 ## 6. Vérification après déploiement
 
