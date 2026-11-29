@@ -2,4 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
     url: https://github.com/Roger364/etherfall/security/advisories/new
-    about: Report a security issue privately
+    about: Report a security issue privately (email contact@bissestudio.ch also accepted)
+  - name: Question / support
+    url: https://github.com/Roger364/etherfall/issues
+    about: Ask a question or get support

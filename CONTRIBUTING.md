@@ -40,4 +40,4 @@ Be respectful and constructive. Maintainers may remove contributions that violat
 
 ## Support
 
-contact@bissestudio.ch · README.fr.md for the French version.
+contact@bissestudio.ch · [README.fr.md](README.fr.md) for the French version.

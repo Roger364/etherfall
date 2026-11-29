@@ -4,7 +4,7 @@ Describe what this PR does and why.
 
 ## Related issue
 
-Closes #
+Closes #<number> (or N/A)
 
 ## Type of change
 
@@ -20,7 +20,6 @@ Closes #
 ## Testing
 
 - [ ] `bun run check:i18n`
-- [ ] `bunx tsc --noEmit`
 - [ ] `bun run test:engine`
 - [ ] `bun run test:voice`
 - [ ] `bun run build`
