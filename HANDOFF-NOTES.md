@@ -9,3 +9,7 @@ Hors périmètre volontaire : le modèle de configuration, le prompt et les test
 Vérification attendue : `bun run build` et `bun run check:i18n` passent ; le nombre de clés UI passe de 804 à 834, toutes en 5 langues.
 
 Point à relire en priorité : le bouton « Tester localement » ajoute un message `local: true` au journal ; confirmer qu’aucun appel réseau n’est déclenché et que le badge local reste honnête.
+
+## Suite de la revue
+
+- Le sélecteur de profil utilise désormais `aria.textProfile` ; `aria.textTitle` sert de titre au panneau.

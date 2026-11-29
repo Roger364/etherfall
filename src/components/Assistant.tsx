@@ -759,8 +759,9 @@ export function Assistant({
 
             {textPanel && (
               <div className="aria-voice-panel" id="aria-text-panel">
+                <div className="aria-field-label">{t('aria.textTitle')}</div>
                 <label className="aria-field">
-                  <span className="aria-field-label">{t('aria.textTitle')}</span>
+                  <span className="aria-field-label">{t('aria.textProfile')}</span>
                   <select
                     className="aria-select"
                     value={textSettings.profile}
