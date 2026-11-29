@@ -111,18 +111,18 @@ Résultats attendus sur la source livrée :
 dist/index.html                   2.67 kB
 dist/assets/style-B8HIwzB2.css   76.93 kB
 dist/assets/react-BdZgHC1P.js   141.61 kB
-dist/assets/index-BnWf5ypH.js   464.88 kB
+dist/assets/index-MHf8EPPS.js   465.11 kB
 ```
 
 Empreintes du build de référence :
 
 ```text
 02650a84e54a06322b948e2ac3f425984b3b9a8f12b29b0a1f4758c0e82175d5  dist/assets/react-BdZgHC1P.js
-48dd65d189c268232e5830709982ecc77bf8b22b75acdced889086a14b9fda19  dist/assets/index-BnWf5ypH.js
+8591e92eeee0d798fe08345d9018fab6e28d7af6cd21a7d98476bec13fda3546  dist/assets/index-MHf8EPPS.js
 25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8  dist/assets/style-B8HIwzB2.css
 ```
 
-Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 464,88 kB (151,73 kB gzip).
+Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 465,11 kB (151,81 kB gzip).
 
 ### Développement local
 
@@ -163,9 +163,9 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 - [ ] `bun run test:voice` → exit 0.
 - [ ] `bun run test:engine` → exit 0.
 - [ ] `bun run test:assistant` → exit 0.
-- [ ] `bun run check:i18n` → exit 0 (834 clés UI, 293 chaînes de contenu, 5 langues).
+- [ ] `bun run check:i18n` → exit 0 (835 clés UI, 293 chaînes de contenu, 5 langues).
 - [ ] `bunx tsc --noEmit` → exit 0.
-- [ ] `bun run build` → exit 0 ; hash JS = `48dd65d1…da19` si la source n'a pas changé.
+- [ ] `bun run build` → exit 0 ; hash JS = `8591e92e…3546` si la source n'a pas changé.
 - [ ] `bunx wrangler dev --port 8787` répond sur `/`, `/api/voice-config`, `/api/ai-config` et `/api/tts`.
 
 ### 8.2 Smoke test sur le sous-domaine
@@ -187,7 +187,7 @@ Attendu :
 - `/` → `200`, `content-type: text/html` ;
 - `/api/voice-config` → `200`, JSON avec `endpoint`, `voice`, `provider` ;
 - `/api/tts` → `200`, `content-type: audio/mpeg`, `X-TTS-Voice: fr-FR-DeniseNeural`, `X-TTS-Provider` renseigné, `X-TTS-Chars` = longueur de `q`, corps > 1 000 octets ;
-- l'asset JS servi a le même SHA-256 que `dist/assets/index-BnWf5ypH.js` ;
+- l'asset JS servi a le même SHA-256 que `dist/assets/index-MHf8EPPS.js` ;
 - HTTPS valide sur le custom domain.
 
 Test same-origin de `/api/chat` :
@@ -229,7 +229,7 @@ Les chiffres ci-dessous proviennent des preuves du dépôt ; ils ne sont pas des
 | Preuve | Date (UTC) | Commande | Résultat |
 |---|---|---|---|
 | Tests + build (historique) | 2026-11-29T01:13:34Z | `bun run test:voice` ; `bun run check:i18n` ; `bunx tsc --noEmit` ; `bun run build` | 4× exit 0 ; JS `61bf5dca…e7bf` ; CSS `25110a8f…85e8` |
-| Tests + build (courant) | 2026-11-29T15:35:00Z | `node --check worker/index.js` ; `bun run test:engine` ; `bun run test:assistant` ; `bun run test:voice` ; `bun run check:i18n` ; `bun run build` | 6× exit 0 ; JS `48dd65d1…da19` + `02650a84…75d5` ; CSS `25110a8f…85e8` |
+| Tests + build (courant) | 2026-11-29T15:35:00Z | `node --check worker/index.js` ; `bun run test:engine` ; `bun run test:assistant` ; `bun run test:voice` ; `bun run check:i18n` ; `bun run build` | 6× exit 0 ; JS `8591e92e…3546` + `02650a84…75d5` ; CSS `25110a8f…85e8` |
 | Worker local | 2026-11-29T01:19:33Z | `bunx wrangler dev --port 8789 --ip 127.0.0.1` + `curl` | `/` 200 HTML ; `/api/voice-config` 200 ; `/api/tts` 200, Denise, 24 480 B |
 | Production Freebuff | 2026-11-29T00:37:52Z | déploiement Freebuff Sites `7c6956ab-8ab2-42ba-821d-09832c825f41` | `published: true`, build `CmV90r1Z` |
 | Voix automatisée | 2026-11-29T00:38:10Z | `bun run prove:voice` | Denise : 412 704 B, 34,392 s, 1 214 ms |

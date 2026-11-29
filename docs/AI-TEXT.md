@@ -81,7 +81,7 @@ Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si ell
 
 ```bash
 bun run test:assistant   # config, prompt, texte local
-bun run check:i18n       # 834 clés UI, 5 langues
+bun run check:i18n       # 835 clés UI, 5 langues
 bun run build
 ```
 

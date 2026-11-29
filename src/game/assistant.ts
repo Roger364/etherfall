@@ -10,6 +10,7 @@ export interface ChatMsg {
   role: 'user' | 'assistant';
   content: string;
   local?: boolean;
+  localReason?: 'daily' | 'fallback';
 }
 
 // Same-origin proxy: the Worker talks to the free text service and turns its

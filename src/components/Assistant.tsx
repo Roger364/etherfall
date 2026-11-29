@@ -425,9 +425,15 @@ export function Assistant({
       }
     } catch {
       if (seedRef.current === seed) {
+        const dailyReason = Boolean(s.daily);
         setMsgs((prev) => [
           ...prev,
-          { role: 'assistant', content: localAnswer(text, s, textSettings), local: true },
+          {
+            role: 'assistant',
+            content: localAnswer(text, s, textSettings),
+            local: true,
+            localReason: dailyReason ? 'daily' : 'fallback',
+          },
         ]);
         setEmotion('concerned');
       }
@@ -919,7 +925,11 @@ export function Assistant({
                 <div key={`${i}-${m.role}`} className={`aria-msg ${m.role}`}>
                   {m.role === 'assistant' && <span className="aria-who">ARIA</span>}
                   <p className="aria-text">{m.content}</p>
-                  {m.local && <span className="aria-local">{t('aria.local')}</span>}
+                  {m.local && (
+                    <span className="aria-local">
+                      {t(m.localReason === 'daily' ? 'aria.localDaily' : 'aria.local')}
+                    </span>
+                  )}
                 </div>
               ))}
               {busy && (

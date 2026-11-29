@@ -1270,6 +1270,13 @@ const UI: Record<string, UIRow> = {
   ],
   'aria.retry': ['Réessayer', 'Retry', 'Riprova', 'Erneut versuchen', 'Reintentar'],
   'aria.local': ['MODE LOCAL', 'LOCAL MODE', 'MODALITÀ LOCALE', 'LOKALMODUS', 'MODO LOCAL'],
+  'aria.localDaily': [
+    'MODE LOCAL · DAILY',
+    'LOCAL MODE · DAILY',
+    'MODALITÀ LOCALE · DAILY',
+    'LOKALMODUS · DAILY',
+    'MODO LOCAL · DAILY',
+  ],
   'aria.placeholder': ['Interroger ARIA…', 'Ask ARIA…', 'Interroga ARIA…', 'ARIA fragen…', 'Pregunta a ARIA…'],
   'aria.inputLabel': ['Votre message à ARIA', 'Your message to ARIA', 'Il tuo messaggio ad ARIA', 'Ihre Nachricht an ARIA', 'Tu mensaje para ARIA'],
   'aria.send': ['Envoyer', 'Send', 'Invia', 'Senden', 'Enviar'],

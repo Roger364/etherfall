@@ -99,9 +99,11 @@ TEST_CMD=""
 LINT_CMD=""
 
 if [[ -f "package.json" ]]; then
-  BUILD_CMD="npm run build"
-  TEST_CMD="npm test"
-  LINT_CMD="npm run lint"
+  # Le projet utilise Bun et n'a pas de script lint : ne pas inventer npm test/npm run lint,
+  # sinon le handoff annonce FAUX "Tests=FAIL Lint=FAIL" à chaque audit.
+  BUILD_CMD="bun run build"
+  TEST_CMD="bun run test:engine && bun run test:assistant && bun run test:voice && bun run check:i18n"
+  LINT_CMD=""
 elif [[ -f "pyproject.toml" ]] || [[ -f "setup.py" ]]; then
   BUILD_CMD="python -m pip install -e . >/dev/null 2>&1"
   TEST_CMD="python -m pytest -q"
