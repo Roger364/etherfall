@@ -1439,6 +1439,10 @@ async function chat(request, env) {
 }
 
 async function tts(request) {
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    return new Response('Forbidden', { status: 403 });
+  }
   const retryAfter = ttsRateLimit(request);
   if (retryAfter) {
     return new Response('Too many TTS requests', {
