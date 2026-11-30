@@ -3,6 +3,7 @@ import { createIntro } from '../src/game/engine';
 import { randomPick } from '../src/game/rng';
 import { placementIssue } from '../src/game/placement';
 import { BUILDINGS, CAPS } from '../src/game/data';
+import { DIRS, tileKey } from '../src/game/hex';
 import type { Action } from '../src/game/types';
 
 // Minimal localStorage mock for bun
@@ -214,12 +215,18 @@ const capped = startGame(43);
 capped.resources.metal = CAPS.metal;
 grantResources(capped, { metal: 999 });
 assert(capped.resources.metal === CAPS.metal, 'grantResources clamps caps');
+const unknownKey = startGame(44);
+grantResources(unknownKey, { alien: 5 } as never);
+assert(!('alien' in unknownKey.resources), 'grantResources ignores unknown resource keys');
 
 const noBeacon = { ...s0, beaconProgress: 6, finale: null, event: null } as typeof s0;
 assert(reducer(noBeacon, { type: 'tick' }).finale === null, 'finale requires a live beacon');
-const beaconTile = s0.tiles['1,0'];
-const solarTile = s0.tiles['0,1'];
-if (beaconTile && solarTile && beaconTile.terrain !== 'rift' && solarTile.terrain !== 'rift') {
+const freeAdjacent = DIRS.map(([dq, dr]) => tileKey(dq, dr)).filter(
+  (key) => s0.tiles[key] && !s0.tiles[key].building && s0.tiles[key].terrain !== 'rift',
+);
+assert(freeAdjacent.length >= 2, 'finale fixture has two free adjacent tiles');
+if (freeAdjacent.length >= 2) {
+  const [beaconKey, solarKey] = freeAdjacent;
   const withBeacon = {
     ...s0,
     beaconProgress: 6,
@@ -227,11 +234,12 @@ if (beaconTile && solarTile && beaconTile.terrain !== 'rift' && solarTile.terrai
     event: null,
     tiles: {
       ...s0.tiles,
-      '1,0': { ...beaconTile, building: 'beacon', level: 1 },
-      '0,1': { ...solarTile, building: 'solar_array', level: 3 },
+      [beaconKey]: { ...s0.tiles[beaconKey]!, building: 'beacon', level: 1 },
+      [solarKey]: { ...s0.tiles[solarKey]!, building: 'solar_array', level: 3 },
     },
   } as typeof s0;
   recompute(withBeacon);
+  assert((withBeacon.eff[beaconKey] ?? 0) >= 0.5, 'finale fixture beacon is powered');
   assert(reducer(withBeacon, { type: 'tick' }).finale === 'choice', 'finale opens when beacon is powered');
 }
 

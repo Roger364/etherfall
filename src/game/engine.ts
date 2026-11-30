@@ -437,8 +437,11 @@ export function grantResources(
   s: GameState,
   reward: Partial<Record<ResourceId, number>>,
 ): void {
+  const known = new Set<ResourceId>(RESOURCES.map((res) => res.id));
   for (const [key, value] of Object.entries(reward)) {
-    s.resources[key as ResourceId] += value ?? 0;
+    const id = key as ResourceId;
+    if (!known.has(id)) continue;
+    s.resources[id] += value ?? 0;
   }
   clampResources(s.resources);
 }
@@ -808,24 +811,36 @@ function place(s0: GameState, key: string): GameState {
 
   const issue = placementIssue(s, mode, key);
   if (issue) {
-    const message =
-      issue === 'occupied'
-        ? t('toast.occupied')
-        : issue === 'rift'
-          ? t('toast.rift')
-          : issue === 'landmark'
-            ? t('toast.landmark')
-            : issue === 'terrain'
-              ? t('toast.terrain', {
-                  list: (def.terrain ?? []).map((id) => tr(TERRAIN[id].name)).join(' / '),
-                })
-              : issue === 'tech'
-                ? t('toast.techReq')
-                : issue === 'doctrine'
-                  ? t('toast.doctrineReq')
-                  : issue === 'unique'
-                    ? t('toast.unique')
-                    : t('toast.poor');
+    if (issue === 'unknown') return s0;
+    let message: string;
+    switch (issue) {
+      case 'occupied':
+        message = t('toast.occupied');
+        break;
+      case 'rift':
+        message = t('toast.rift');
+        break;
+      case 'landmark':
+        message = t('toast.landmark');
+        break;
+      case 'terrain':
+        message = t('toast.terrain', {
+          list: (def.terrain ?? []).map((id) => tr(TERRAIN[id].name)).join(' / '),
+        });
+        break;
+      case 'tech':
+        message = t('toast.techReq');
+        break;
+      case 'doctrine':
+        message = t('toast.doctrineReq');
+        break;
+      case 'unique':
+        message = t('toast.unique');
+        break;
+      case 'poor':
+        message = t('toast.poor');
+        break;
+    }
     toast(s, message, 'bad');
     return s;
   }
@@ -932,8 +947,7 @@ function orderCrew(s0: GameState, role: CrewRole): GameState {
     log(s, t('crew.order.engineerLog'), 'good');
     toast(s, t('crew.order.engineerToast'), 'good');
   } else if (role === 'botanist') {
-    s.resources.food += 45;
-    s.resources.biomass += 30;
+    grantResources(s, { food: 45, biomass: 30 });
     s.resources.water = Math.max(0, s.resources.water - 10);
     log(s, t('crew.order.botanistLog'), 'good');
     toast(s, t('crew.order.botanistToast'), 'good');
@@ -942,7 +956,7 @@ function orderCrew(s0: GameState, role: CrewRole): GameState {
     log(s, t('crew.order.medicLog'), 'good');
     toast(s, t('crew.order.medicToast'), 'good');
   } else {
-    s.resources.research += 50;
+    grantResources(s, { research: 50 });
     s.nextEventIn = Math.min(s.nextEventIn, 12);
     log(s, t('crew.order.xenologistLog'), 'info');
     toast(s, t('crew.order.xenologistToast'), 'info');
@@ -984,15 +998,12 @@ function chooseMission(s0: GameState, choice: MissionChoice): GameState {
   s.doctrine = choice === 'cargo' ? 'orbital' : 'xeno';
 
   if (choice === 'cargo') {
-    s.resources.metal += 80;
-    s.resources.crystal += 40;
-    s.resources.food += 30;
-    s.resources.water += 20;
+    grantResources(s, { metal: 80, crystal: 40, food: 30, water: 20 });
     log(s, t('mission.cargoLog'), 'good');
     toast(s, t('mission.cargoToast'), 'good');
   } else {
     if (hasTech(s, 'xeno-bio')) {
-      s.resources.research += 40;
+      grantResources(s, { research: 40 });
       log(s, t('mission.signalFallbackLog'), 'good');
     } else {
       s.techs.push('xeno-bio');
