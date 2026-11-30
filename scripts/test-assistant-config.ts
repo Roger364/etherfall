@@ -1,6 +1,7 @@
 import {
   applyProfile,
   DEFAULT_TEXT_SETTINGS,
+  effectiveTextSettings,
   normalizeTextSettings,
 } from '../src/game/assistantConfig';
 
@@ -48,6 +49,17 @@ assert(
 assert(
   normalizeTextSettings({ enabled: 'yes', loreStrict: 0 }).loreStrict === true,
   'invalid booleans fall back',
+);
+
+const dailySettings = effectiveTextSettings({ daily: 'daily-42' }, technician);
+assert(dailySettings.enabled === false, 'daily settings disable the AI call');
+assert(
+  dailySettings.maxWords === DEFAULT_TEXT_SETTINGS.maxWords && dailySettings.tone === 'calme',
+  'daily local answers ignore player profile',
+);
+assert(
+  effectiveTextSettings({ daily: null }, technician).maxWords === 110,
+  'normal runs keep the player profile',
 );
 
 console.log(failures === 0 ? '\nASSISTANT CONFIG OK' : `\n${failures} FAILURE(S)`);

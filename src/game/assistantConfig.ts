@@ -127,6 +127,14 @@ export function applyProfile(profile: AriaProfile): AriaTextSettings {
   return normalizeTextSettings({ ...DEFAULT_TEXT_SETTINGS, ...TEXT_PROFILES[profile], profile });
 }
 
+/** Daily challenges must produce the same local answer for every player. */
+export function effectiveTextSettings(
+  state: { daily?: string | null },
+  settings: AriaTextSettings,
+): AriaTextSettings {
+  return state.daily ? { ...normalizeTextSettings(null), enabled: false } : settings;
+}
+
 export function loadTextSettings(): AriaTextSettings {
   try {
     const raw = localStorage.getItem(TEXT_STORAGE_KEY);

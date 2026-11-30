@@ -3,6 +3,7 @@ import { useGame } from '../game/store';
 import { askAria, greet, localAnswer, suggestions, type ChatMsg } from '../game/assistant';
 import {
   applyProfile,
+  effectiveTextSettings,
   loadTextSettings,
   normalizeTextSettings,
   saveTextSettings,
@@ -408,6 +409,7 @@ export function Assistant({
     const text = raw.trim().slice(0, 400);
     if (!text || busy) return;
     cancelSpeech();
+    const ariaSettings = effectiveTextSettings(s, textSettings);
     const seed = s.seed;
     const user: ChatMsg = { role: 'user', content: text };
     const history = [...msgs, user];
@@ -418,7 +420,7 @@ export function Assistant({
     setEmotion('focused');
 
     try {
-      const reply = await askAria(history, s, lang, textSettings);
+      const reply = await askAria(history, s, lang, ariaSettings);
       if (seedRef.current === seed) {
         setMsgs((prev) => [...prev, { role: 'assistant', content: reply }]);
         setEmotion(detectEmotion(reply));
@@ -430,7 +432,7 @@ export function Assistant({
           ...prev,
           {
             role: 'assistant',
-            content: localAnswer(text, s, textSettings),
+            content: localAnswer(text, s, ariaSettings),
             local: true,
             localReason: dailyReason ? 'daily' : 'fallback',
           },

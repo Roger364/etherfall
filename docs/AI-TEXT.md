@@ -92,7 +92,7 @@ Les tests couvrent les bornes, les profils, le rejet des modèles libres, la pr�
 - Le rate limiting est en mémoire par isolate : contournable à l’échelle du edge.
 - Aucun budget global de dépense ni dashboard de taux de repli pour l’instant.
 - La validation du lore est structurelle (marqueurs, rôles, longueur) ; elle ne garantit pas qu’un chiffre inventé sera détecté.
-- En daily challenge, `askAria()` refuse tout appel réseau dès que `state.daily` est posé : les réglages personnels ne changent pas les conseils reçus. Le repli local reste identique pour tous les joueurs.
+- En daily challenge, `effectiveTextSettings()` remplace les réglages personnels par les valeurs par défaut et désactive l’IA : `askAria()` ne fait aucun appel réseau et `localAnswer()` produit la même réponse pour tous les joueurs.
 
 ## 9. Limite de débit distribuée recommandée
 

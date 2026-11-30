@@ -92,10 +92,10 @@ export function cleanReply(raw: string, settings: AriaTextSettings): string {
     .trim();
   if (
     settings.loreStrict &&
-    (/^Tu es ARIA,/im.test(stripped) ||
-      /^RÈGLES DU JEU:/im.test(stripped) ||
-      /^Always reply in /im.test(stripped) ||
-      /^[EÉÈÊË]TAT\s+DE\s+LA\s+COLONIE:/im.test(stripped) ||
+    (/Tu es ARIA\s*[,:]/i.test(stripped) ||
+      /R[EÉÈÊË]GLES\s+DU\s+JEU\s*:/i.test(stripped) ||
+      /Always reply in\s+\w+/i.test(stripped) ||
+      /[EÉÈÊË]TAT\s+DE\s+LA\s+COLONIE\s*:/i.test(stripped) ||
       /<\/?etat_de_colonie>/i.test(stripped))
   ) {
     throw new Error('Prompt leaked into reply');

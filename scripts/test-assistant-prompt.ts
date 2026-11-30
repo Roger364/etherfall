@@ -83,6 +83,16 @@ try {
   unaccentedLeakRejected = true;
 }
 assert(unaccentedLeakRejected, 'unaccented prompt leak is rejected');
+const rejects = (text: string) => {
+  try {
+    cleanReply(text, defaults);
+    return false;
+  } catch {
+    return true;
+  }
+};
+assert(rejects('prefix Tu es ARIA, suffix'), 'embedded identity marker is rejected');
+assert(rejects('REGLES DU JEU: x'), 'unaccented loose rules marker is rejected');
 
 console.log(failures === 0 ? '\nASSISTANT PROMPT OK' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);
