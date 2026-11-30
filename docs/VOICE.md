@@ -100,7 +100,7 @@ La normalisation est **française uniquement** pour les remplacements de mots ; 
 
 Toutes les preuves ci-dessous ont été faites sur l'ancienne origine Freebuff, avec le build `index-CmV90r1Z.js` (SHA-256 `61bf5dca…e7bf`). Elles devront être rejouées sur le sous-domaine Bisse.
 
-Le build courant du dépôt est désormais `index-IWCbVcWa.js` (SHA-256 `85a03f3c…9a6bc9`, avec `react-BdZgHC1P.js`) : ces preuves restent historiques et ne valident pas la version livrée.
+Le build courant du dépôt est désormais `index-wX9BIERl.js` (SHA-256 `b8158971…c1c280`, avec `react-BdZgHC1P.js`) : ces preuves restent historiques et ne valident pas la version livrée.
 
 ### 7.1 Voix automatisée — `bun run prove:voice`
 

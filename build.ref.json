@@ -1,16 +1,32 @@
 {
   "assets": [
     {
-      "path": "dist/assets/react-BdZgHC1P.js",
+      "path": "assets/Assistant-DYhmoI8L.js",
+      "sha256": "75aef8655ab81a647818a50549d040855ff825f1c1af863ec30663b295d65528"
+    },
+    {
+      "path": "assets/Board--EnZGZDN.js",
+      "sha256": "af649549a077cb801e47da7d675d20f88aad7368286e245450d79aaecf74f523"
+    },
+    {
+      "path": "assets/Cosmos-B9sRNPQg.js",
+      "sha256": "bbed4c9eb503d438e7a3fb1870ba053eb32b63554a90a7287dae35555ccf5ad0"
+    },
+    {
+      "path": "assets/Overlays-BjFXHWNk.js",
+      "sha256": "36fadfc2aa0dc85315cf4587295141bd9e2b5c73132c39eed96d6d34b1bdf7ac"
+    },
+    {
+      "path": "assets/index-wX9BIERl.js",
+      "sha256": "b8158971465ca55d146a3bee180ffb09a4f5cf5dd5c0eefb80a67acf65c1c280"
+    },
+    {
+      "path": "assets/react-BdZgHC1P.js",
       "sha256": "02650a84e54a06322b948e2ac3f425984b3b9a8f12b29b0a1f4758c0e82175d5"
     },
     {
-      "path": "dist/assets/index-IWCbVcWa.js",
-      "sha256": "85a03f3cdeee4ba3d4f145c75ccd25aa06143a01396f47b3da4581b0bf9a6bc9"
-    },
-    {
-      "path": "dist/assets/style-B8HIwzB2.css",
-      "sha256": "25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8"
+      "path": "assets/style-CncBGfWv.css",
+      "sha256": "f5d2202480cddb795973ba4392941fb76181a9511ecc5f54f894560a1a93f404"
     }
   ]
 }
