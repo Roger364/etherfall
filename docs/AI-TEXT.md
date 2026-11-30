@@ -55,8 +55,12 @@ Changer un réglage individuel repasse automatiquement le profil en `personnalis
 
 ## 4. Stockage et source de vérité
 
-- Préférence joueur : `localStorage`, clé `aetherfall.aria.text.settings`.
-- Valeurs par défaut et allowlist de modèles : endpoint same-origin `GET /api/ai-config`, cache 5 minutes, aucun secret.
+- Préférence joueur : `localStorage`, clé `aetherfall.aria.text.settings` ; le client
+  n'appelle pas `/api/ai-config` : il combine les défauts embarqués
+  (`DEFAULT_TEXT_SETTINGS`) et les réglages de `localStorage`.
+- `GET /api/ai-config` (same-origin, cache 5 minutes, aucun secret) expose les
+  défauts et l'allowlist de modèles à des clients tiers ou à un futur client ;
+  l'endpoint existe mais n'est pas consommé par le client actuel (décision M3).
 - Le client envoie un objet normalisé ; le Worker re-valide le modèle, les bornes numériques, les rôles et la taille du payload avant de transmettre à `text.pollinations.ai/openai`.
 
 Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si elle existe, reste dans l’environnement du Worker.
@@ -81,7 +85,7 @@ Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si ell
 
 ```bash
 bun run test:assistant   # config, prompt, texte local
-bun run check:i18n       # 835 clés UI, 5 langues
+bun run check:i18n       # 836 clés UI, 5 langues
 bun run build
 ```
 
