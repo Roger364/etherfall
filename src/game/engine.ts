@@ -441,7 +441,8 @@ export function grantResources(
   for (const [key, value] of Object.entries(reward)) {
     const id = key as ResourceId;
     if (!known.has(id)) continue;
-    s.resources[id] += value ?? 0;
+    const delta = typeof value === 'number' && Number.isFinite(value) ? value : 0;
+    s.resources[id] += delta;
   }
   clampResources(s.resources);
 }

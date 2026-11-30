@@ -159,6 +159,7 @@ export function buildBrief(s: GameState, lang: Lang = getLang()): string {
       `${trIn(lang, r.label)} ${Math.floor(s.resources[r.id])} (${signed(s.deltas[r.id] ?? 0)}/cycle)`,
   ).join(', ');
   const urgent = alerts(s, lang);
+  const alertsLabel = tIn(lang, 'aria.alertsHeader');
 
   return `SOL ${s.sol} · ${isDay(s) ? tIn(lang, 'hud.day') : tIn(lang, 'hud.night')} · CYCLE ${s.cycle + 1}/12
 POPULATION ${s.population}/${s.popCap} · ${tIn(lang, 'right.morale').toUpperCase()} ${Math.round(s.morale)}% · ${tIn(lang, 'tile.jobs').toUpperCase()} ${s.jobs.filled}/${s.jobs.total} · ${tIn(lang, 'left.defense').toUpperCase()} ${fmt(s.defense)}
@@ -166,7 +167,7 @@ ${tIn(lang, 'tile.energy').toUpperCase()}: ${fmt(s.power.produced)} / ${fmt(s.po
 ${tIn(lang, 'left.resources').toUpperCase()}: ${res}
 ${tIn(lang, 'right.structures').toUpperCase()}: ${shown || tIn(lang, 'aria.onlyCore')} · ${tIn(lang, 'right.breakthroughs').toUpperCase()} ${s.techs.length}/${TECHS.length} · ${tIn(lang, 'left.directives').toUpperCase()} ${s.objectives.length}/${OBJECTIVES.length}
 ${tIn(lang, 'overlay.current').toUpperCase()}: ${next ? `${trIn(lang, next.title)} — ${trIn(lang, next.hint)}` : tIn(lang, 'aria.allDone')}
-ALERTES: ${urgent.length ? urgent.join(' ') : tIn(lang, 'aria.urgentNone')}`;
+${alertsLabel}: ${urgent.length ? urgent.join(' ') : tIn(lang, 'aria.urgentNone')}`;
 }
 
 export function greet(s: GameState): string {

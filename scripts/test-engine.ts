@@ -218,6 +218,12 @@ assert(capped.resources.metal === CAPS.metal, 'grantResources clamps caps');
 const unknownKey = startGame(44);
 grantResources(unknownKey, { alien: 5 } as never);
 assert(!('alien' in unknownKey.resources), 'grantResources ignores unknown resource keys');
+const nanKey = startGame(45);
+grantResources(nanKey, { metal: NaN, food: Infinity } as never);
+assert(
+  Object.values(nanKey.resources).every((value) => Number.isFinite(value)),
+  'grantResources ignores non-finite reward values',
+);
 
 const noBeacon = { ...s0, beaconProgress: 6, finale: null, event: null } as typeof s0;
 assert(reducer(noBeacon, { type: 'tick' }).finale === null, 'finale requires a live beacon');
