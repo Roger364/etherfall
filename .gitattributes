@@ -1,3 +1,4 @@
+* text=auto eol=lf
 run-audit.sh text eol=lf
 generate-handoff.sh text eol=lf
 tests/check-workflow.sh text eol=lf

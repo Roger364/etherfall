@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Vérifier le manifeste des sources
+        run: sha256sum --check MANIFEST.sha256
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
