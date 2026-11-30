@@ -2071,7 +2071,7 @@ const UI: Record<string, UIRow> = {
   'aria.textEnabled': ['IA activée', 'AI enabled', 'IA attiva', 'KI aktiv', 'IA activada'],
   'aria.textLore': ['Lore strict', 'Strict lore', 'Lore rigoroso', 'Strenges Lore', 'Lore estricto'],
   'aria.textReset': ['Réinitialiser', 'Reset', 'Ripristina', 'Zurücksetzen', 'Restablecer'],
-  'aria.alertsHeader': ['ALERTES', 'ALERTS', 'ALLARTI', 'ALARMIERUNG', 'ALERTAS'],
+  'aria.alertsHeader': ['ALERTES', 'ALERTS', 'ALLARMI', 'ALARMIERUNG', 'ALERTAS'],
   'aria.textTest': [
     'Tester localement',
     'Test locally',

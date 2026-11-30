@@ -219,10 +219,17 @@ const unknownKey = startGame(44);
 grantResources(unknownKey, { alien: 5 } as never);
 assert(!('alien' in unknownKey.resources), 'grantResources ignores unknown resource keys');
 const nanKey = startGame(45);
-grantResources(nanKey, { metal: NaN, food: Infinity } as never);
+const metalBefore = nanKey.resources.metal;
+const foodBefore = nanKey.resources.food;
+const crystalBefore = nanKey.resources.crystal;
+grantResources(nanKey, { metal: NaN, food: Infinity, crystal: 7 } as never);
 assert(
-  Object.values(nanKey.resources).every((value) => Number.isFinite(value)),
+  nanKey.resources.metal === metalBefore && nanKey.resources.food === foodBefore,
   'grantResources ignores non-finite reward values',
+);
+assert(
+  nanKey.resources.crystal === crystalBefore + 7,
+  'grantResources applies finite reward values',
 );
 
 const noBeacon = { ...s0, beaconProgress: 6, finale: null, event: null } as typeof s0;
