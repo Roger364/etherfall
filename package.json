@@ -9,6 +9,7 @@
     "check:i18n": "bun scripts/check-i18n.ts",
     "test:voice": "bun scripts/test-voice.ts",
     "test:engine": "bun scripts/test-engine.ts",
+    "test:assistant": "bun scripts/test-assistant-config.ts && bun scripts/test-assistant-prompt.ts && bun scripts/test-assistant-text.ts",
     "prove:voice": "bun scripts/prove-voice.ts",
     "prove:browser": "bun scripts/prove-browser.ts",
     "prove:asr": "bun scripts/capture-asr-short.ts && bun scripts/asr-fixtures.ts && python scripts/prove-asr.py",

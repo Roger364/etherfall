@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { BUILDINGS, TERRAIN, isDay } from '../game/data';
 import { networkInfo, previewPlacement } from '../game/engine';
+import { canPlace } from '../game/placement';
 import { DIRS, HEX_SIZE, axialToPixel, hash01, hexCorners, tileKey } from '../game/hex';
 import type { GameState, Tile } from '../game/types';
 import { useGame } from '../game/store';
@@ -21,17 +22,6 @@ const CAT_COLOR: Record<string, string> = {
   defense: '#ff8a3d',
   protocole: '#b026ff',
 };
-
-function fits(s: GameState, t: Tile, id: string) {
-  const def = BUILDINGS[id];
-  if (!def) return false;
-  if (t.building || t.terrain === 'rift') return false;
-  if (t.landmark && !t.landmarkUsed) return false;
-  if (def.terrain && !def.terrain.includes(t.terrain)) return false;
-  if (def.requiresTech && !s.techs.includes(def.requiresTech)) return false;
-  if (def.unique && Object.values(s.tiles).some((x) => x.building === def.id)) return false;
-  return true;
-}
 
 function TileArt({ t }: { t: Tile }) {
   const r = (salt: number) => hash01(t.key, salt);
@@ -223,7 +213,7 @@ export function Board() {
   );
   const previewInfo = useMemo(
     () =>
-      s.buildMode && hoverKey && hover && fits(s, hover.tile, s.buildMode)
+      s.buildMode && hoverKey && hover && canPlace(s, s.buildMode, hover.tile.key)
         ? previewPlacement(s, s.buildMode, hoverKey)
         : null,
     [s, s.buildMode, hoverKey],
@@ -237,7 +227,7 @@ export function Board() {
       tiles.map((t) => {
         const p = axialToPixel(t.q, t.r);
         const isSel = s.selection === t.key;
-        const placeable = s.buildMode ? fits(s, t, s.buildMode) : false;
+        const placeable = s.buildMode ? canPlace(s, s.buildMode, t.key) : false;
         const dim = !!s.buildMode && !placeable;
         const def = t.building ? BUILDINGS[t.building] : null;
         const eff = s.eff[t.key] ?? 0;
@@ -355,7 +345,7 @@ export function Board() {
         );
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tiles, s.selection, s.buildMode, s.eff, s.techs, s.tiles],
+    [tiles, s.selection, s.buildMode, s.eff, s.techs, s.tiles, s.resources, s.doctrine],
   );
 
   return (

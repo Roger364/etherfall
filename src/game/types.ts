@@ -176,6 +176,10 @@ export interface Modifier {
 export interface GameState {
   version: number;
   seed: number;
+  /** Cursor of the run's deterministic PRNG. */
+  rng: number;
+  /** Next id for logs and toasts; kept in state so the reducer stays pure. */
+  idSeq: number;
   /** Unique id for this expedition, used to make archive bookkeeping idempotent. */
   runId: string;
   status: Status;

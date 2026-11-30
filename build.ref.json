@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {
+      "path": "dist/assets/react-BdZgHC1P.js",
+      "sha256": "02650a84e54a06322b948e2ac3f425984b3b9a8f12b29b0a1f4758c0e82175d5"
+    },
+    {
+      "path": "dist/assets/index-IWCbVcWa.js",
+      "sha256": "85a03f3cdeee4ba3d4f145c75ccd25aa06143a01396f47b3da4581b0bf9a6bc9"
+    },
+    {
+      "path": "dist/assets/style-B8HIwzB2.css",
+      "sha256": "25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8"
+    }
+  ]
+}

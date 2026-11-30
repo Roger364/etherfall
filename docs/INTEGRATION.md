@@ -98,6 +98,8 @@ Prérequis : Bun (le dépôt a été construit avec Bun 1.4.x), Node 20+ pour Vi
 ```bash
 bun install --frozen-lockfile
 bun run test:voice
+bun run test:engine
+bun run test:assistant
 bun run check:i18n
 bunx tsc --noEmit
 bun run build
@@ -106,19 +108,21 @@ bun run build
 Résultats attendus sur la source livrée :
 
 ```text
-dist/index.html                   1.71 kB
+dist/index.html                   2.67 kB
 dist/assets/style-B8HIwzB2.css   76.93 kB
-dist/assets/index-CmV90r1Z.js   591.68 kB
+dist/assets/react-BdZgHC1P.js   141.61 kB
+dist/assets/index-IWCbVcWa.js   465.46 kB
 ```
 
 Empreintes du build de référence :
 
 ```text
-61bf5dca297b5c2286083c5d5f58c21ecb7b1a8aed3d006f2c0e01d730c3e7bf  dist/assets/index-CmV90r1Z.js
+02650a84e54a06322b948e2ac3f425984b3b9a8f12b29b0a1f4758c0e82175d5  dist/assets/react-BdZgHC1P.js
+85a03f3cdeee4ba3d4f145c75ccd25aa06143a01396f47b3da4581b0bf9a6bc9  dist/assets/index-IWCbVcWa.js
 25110a8f7844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8  dist/assets/style-B8HIwzB2.css
 ```
 
-Le warning Vite « chunk > 500 kB » est attendu (591,68 kB, 192,52 kB gzip) et n'est pas une erreur.
+Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 465,46 kB (151,96 kB gzip).
 
 ### Développement local
 
@@ -157,10 +161,12 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 
 - [ ] `bun install --frozen-lockfile` réussit sans modifier le lockfile.
 - [ ] `bun run test:voice` → exit 0.
-- [ ] `bun run check:i18n` → exit 0 (804 clés UI, 293 chaînes de contenu, 5 langues).
+- [ ] `bun run test:engine` → exit 0.
+- [ ] `bun run test:assistant` → exit 0.
+- [ ] `bun run check:i18n` → exit 0 (836 clés UI, 293 chaînes de contenu, 5 langues).
 - [ ] `bunx tsc --noEmit` → exit 0.
-- [ ] `bun run build` → exit 0 ; hash JS = `61bf5dca…e7bf` si la source n'a pas changé.
-- [ ] `bunx wrangler dev --port 8787` répond sur `/`, `/api/voice-config` et `/api/tts`.
+- [ ] `bun run build` → exit 0 ; hash JS = `85a03f3c…9a6bc9` si la source n'a pas changé.
+- [ ] `bunx wrangler dev --port 8787` répond sur `/`, `/api/voice-config`, `/api/ai-config` et `/api/tts`.
 
 ### 8.2 Smoke test sur le sous-domaine
 
@@ -181,7 +187,7 @@ Attendu :
 - `/` → `200`, `content-type: text/html` ;
 - `/api/voice-config` → `200`, JSON avec `endpoint`, `voice`, `provider` ;
 - `/api/tts` → `200`, `content-type: audio/mpeg`, `X-TTS-Voice: fr-FR-DeniseNeural`, `X-TTS-Provider` renseigné, `X-TTS-Chars` = longueur de `q`, corps > 1 000 octets ;
-- l'asset JS servi a le même SHA-256 que `dist/assets/index-CmV90r1Z.js` ;
+- l'asset JS servi a le même SHA-256 que `dist/assets/index-IWCbVcWa.js` ;
 - HTTPS valide sur le custom domain.
 
 Test same-origin de `/api/chat` :
@@ -222,7 +228,8 @@ Les chiffres ci-dessous proviennent des preuves du dépôt ; ils ne sont pas des
 
 | Preuve | Date (UTC) | Commande | Résultat |
 |---|---|---|---|
-| Tests + build | 2026-11-29T01:13:34Z | `bun run test:voice` ; `bun run check:i18n` ; `bunx tsc --noEmit` ; `bun run build` | 4× exit 0 ; JS `61bf5dca…e7bf` ; CSS `25110a8f…85e8` |
+| Tests + build (historique) | 2026-11-29T01:13:34Z | `bun run test:voice` ; `bun run check:i18n` ; `bunx tsc --noEmit` ; `bun run build` | 4× exit 0 ; JS `61bf5dca…e7bf` ; CSS `25110a8f…85e8` |
+| Tests + build (courant) | 2026-11-30T22:00:00Z | `node --check worker/index.js` ; `bun run test:engine` ; `bun run test:assistant` ; `bun run test:voice` ; `bun run check:i18n` ; `bun run build` | 6× exit 0 ; JS `85a03f3c…9a6bc9` + `02650a84…75d5` ; CSS `25110a8f…85e8` |
 | Worker local | 2026-11-29T01:19:33Z | `bunx wrangler dev --port 8789 --ip 127.0.0.1` + `curl` | `/` 200 HTML ; `/api/voice-config` 200 ; `/api/tts` 200, Denise, 24 480 B |
 | Production Freebuff | 2026-11-29T00:37:52Z | déploiement Freebuff Sites `7c6956ab-8ab2-42ba-821d-09832c825f41` | `published: true`, build `CmV90r1Z` |
 | Voix automatisée | 2026-11-29T00:38:10Z | `bun run prove:voice` | Denise : 412 704 B, 34,392 s, 1 214 ms |

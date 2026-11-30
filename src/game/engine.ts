@@ -5,6 +5,7 @@ import {
   MAX_LEVEL,
   OBJECTIVES,
   RESOURCES,
+  SPEEDS,
   TECH_MAP,
   TERRAIN,
   isDay,
@@ -13,6 +14,8 @@ import {
   upgradeCost,
 } from './data';
 import { DIRS, tileKey } from './hex';
+import { placementIssue } from './placement';
+import { randomInt } from './rng';
 import { generateMap } from './map';
 import { EVENTS, pickEvent } from './events';
 import { LANDMARKS } from './landmarks';
@@ -62,6 +65,7 @@ import {
 } from './contracts';
 import type {
   Action,
+  Contract,
   CrewRole,
   Difficulty,
   GameState,
@@ -78,10 +82,16 @@ import type {
 export const SAVE_KEY = 'aetherfall.save.v3';
 export const VERSION = 3;
 
-let seq = 1;
-const nextId = () => seq++;
-
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+const finiteOr = (value: unknown, fallback: number): number =>
+  isFiniteNumber(value) ? value : fallback;
 
 const blank = (): Record<ResourceId, number> => ({
   metal: 0,
@@ -93,12 +103,12 @@ const blank = (): Record<ResourceId, number> => ({
 });
 
 function log(s: GameState, text: string, kind: LogKind = 'info') {
-  s.log.push({ id: nextId(), sol: s.sol, text, kind });
+  s.log.push({ id: s.idSeq++, sol: s.sol, text, kind });
   if (s.log.length > 90) s.log = s.log.slice(-90);
 }
 
 function toast(s: GameState, text: string, kind: 'good' | 'bad' | 'info' = 'info') {
-  s.toasts.push({ id: nextId(), text, kind });
+  s.toasts.push({ id: s.idSeq++, text, kind });
   if (s.toasts.length > 4) s.toasts = s.toasts.slice(-4);
 }
 
@@ -120,6 +130,8 @@ export function createIntro(): GameState {
   return {
     version: VERSION,
     seed: 0,
+    rng: 1,
+    idSeq: 1,
     runId: 'intro',
     status: 'intro',
     tiles: {},
@@ -176,7 +188,6 @@ export function startGame(
   difficulty: Difficulty = 'normal',
 ): GameState {
   // Every run starts its own counters, including log/toast ids.
-  seq = 1;
   const settings = difficultyFor(difficulty);
   const tiles = generateMap(seed);
   const core = tileKey(0, 0);
@@ -184,7 +195,9 @@ export function startGame(
   const s: GameState = {
     ...createIntro(),
     seed,
-    runId: `${seed}-${Date.now().toString(36)}-${seq}`,
+    rng: seed >>> 0,
+    idSeq: 1,
+    runId: `${seed}-${daily ?? 'run'}-1`,
     status: 'playing',
     mission: createMission('first-breath', 1, seed),
     tiles,
@@ -420,16 +433,26 @@ function clampResources(r: Record<ResourceId, number>) {
   for (const res of RESOURCES) r[res.id] = clamp(r[res.id], 0, CAPS[res.id]);
 }
 
+export function grantResources(
+  s: GameState,
+  reward: Partial<Record<ResourceId, number>>,
+): void {
+  const known = new Set<ResourceId>(RESOURCES.map((res) => res.id));
+  for (const [key, value] of Object.entries(reward)) {
+    const id = key as ResourceId;
+    if (!known.has(id)) continue;
+    const delta = typeof value === 'number' && Number.isFinite(value) ? value : 0;
+    s.resources[id] += delta;
+  }
+  clampResources(s.resources);
+}
+
 function checkObjectives(s: GameState) {
   for (const o of OBJECTIVES) {
     if (s.objectives.includes(o.id)) continue;
     if (!o.test(s)) continue;
     s.objectives.push(o.id);
-    if (o.reward) {
-      for (const [k, v] of Object.entries(o.reward)) {
-        s.resources[k as ResourceId] += v ?? 0;
-      }
-    }
+    if (o.reward) grantResources(s, o.reward);
     log(s, t('log.objective', { title: tr(o.title) }), 'good');
     toast(s, t('toast.objective', { title: tr(o.title) }), 'good');
   }
@@ -451,11 +474,7 @@ function markCrewLoss(s: GameState, lost: ReturnType<typeof syncCrew>) {
 
 function grantMissionReward(s: GameState, def: ReturnType<typeof missionDef>) {
   const reward = def.reward?.(s);
-  if (!reward) return;
-  for (const [key, value] of Object.entries(reward)) {
-    s.resources[key as ResourceId] += value ?? 0;
-  }
-  clampResources(s.resources);
+  if (reward) grantResources(s, reward);
 }
 
 function grantMissionUnlock(s: GameState) {
@@ -542,9 +561,7 @@ function checkContracts(s: GameState) {
   const client = t(contractClientKey(active));
 
   if (contractDone(s, active)) {
-    for (const [key, amount] of Object.entries(active.reward)) {
-      s.resources[key as ResourceId] += amount ?? 0;
-    }
+    grantResources(s, active.reward);
     s.contracts.completed += 1;
     s.contracts.active = null;
     s.contracts.offers = makeOffers(s);
@@ -565,6 +582,13 @@ function checkContracts(s: GameState) {
   }
 }
 
+function beaconReady(s: GameState): boolean {
+  const beacon = Object.values(s.tiles).find((tile) => tile.building === 'beacon');
+  return Boolean(
+    beacon && networkKeys(s).has(beacon.key) && (s.eff[beacon.key] ?? 0) >= 0.5,
+  );
+}
+
 function endCheck(s: GameState) {
   if (s.status !== 'playing') return;
   if (s.population <= 0) {
@@ -572,7 +596,7 @@ function endCheck(s: GameState) {
     s.status = 'lost';
     log(s, t('log.lost'), 'bad');
     recordArchiveRun(null, runScore(s), s.runId);
-  } else if (!s.finale && s.beaconProgress >= 6) {
+  } else if (!s.finale && s.beaconProgress >= 6 && beaconReady(s)) {
     s.lastUndo = null;
     s.speed = 0;
     s.finale = 'choice';
@@ -651,7 +675,7 @@ function tick(prev: GameState): GameState {
         (missionSettings?.output ?? 1) *
         legacyOutputMultiplier(s, out.resource);
     }
-    if (tile.building === 'beacon') {
+    if (tile.building === 'beacon' && e >= 0.5) {
       s.beaconProgress = Math.min(6, s.beaconProgress + 1);
       if (s.beaconProgress === 1) toast(s, t('log.beaconFirst'), 'good');
     }
@@ -725,13 +749,13 @@ function tick(prev: GameState): GameState {
   if (s.nextEventIn <= 0 && (s.stats.cycles > 16 || firstContact)) {
     const ev = firstContact
       ? EVENTS.find((entry) => entry.id === 'first-contact') ??
-        pickEvent(s.eventHistory, s.storyFlags, s.doctrine)
-      : pickEvent(s.eventHistory, s.storyFlags, s.doctrine);
+        pickEvent(s)
+      : pickEvent(s);
     s.lastUndo = null;
     s.event = { id: ev.id };
     recordArchiveEvent(ev.id);
     s.nextEventIn = Math.round(
-      (36 + Math.floor(Math.random() * 24)) *
+      (36 + randomInt(s, 24)) *
         settings.eventInterval *
         (missionSettings?.eventInterval ?? 1),
     );
@@ -747,7 +771,7 @@ function tick(prev: GameState): GameState {
     if (s.defense >= threat.defense) {
       const reward =
         threat.kind === 'fauna' ? 'biomass' : threat.kind === 'storm' ? 'crystal' : 'research';
-      s.resources[reward] += 30;
+      grantResources(s, { [reward]: 30 });
       log(s, t('threat.repelledLog', { name }), 'good');
       toast(s, t('threat.repelledToast', { name }), 'good');
     } else {
@@ -786,40 +810,39 @@ function place(s0: GameState, key: string): GameState {
   const s = draftState(s0);
   if (!def || !tile) return s0;
 
-  if (tile.building) {
-    toast(s, t('toast.occupied'), 'bad');
-    return s;
-  }
-  if (terrainBlocked(tile)) {
-    toast(s, t('toast.rift'), 'bad');
-    return s;
-  }
-  if (tile.landmark && !tile.landmarkUsed) {
-    toast(s, t('toast.landmark'), 'bad');
-    return s;
-  }
-  if (def.terrain && !def.terrain.includes(tile.terrain)) {
-    toast(
-      s,
-      t('toast.terrain', { list: def.terrain.map((id) => tr(TERRAIN[id].name)).join(' / ') }),
-      'bad',
-    );
-    return s;
-  }
-  if (def.requiresTech && !hasTech(s, def.requiresTech)) {
-    toast(s, t('toast.techReq'), 'bad');
-    return s;
-  }
-  if (def.requiresDoctrine && s.doctrine !== def.requiresDoctrine) {
-    toast(s, t('toast.doctrineReq'), 'bad');
-    return s;
-  }
-  if (def.unique && Object.values(s.tiles).some((t) => t.building === def.id)) {
-    toast(s, t('toast.unique'), 'bad');
-    return s;
-  }
-  if (!canPay(s.resources, def.cost)) {
-    toast(s, t('toast.poor'), 'bad');
+  const issue = placementIssue(s, mode, key);
+  if (issue) {
+    if (issue === 'unknown') return s0;
+    let message: string;
+    switch (issue) {
+      case 'occupied':
+        message = t('toast.occupied');
+        break;
+      case 'rift':
+        message = t('toast.rift');
+        break;
+      case 'landmark':
+        message = t('toast.landmark');
+        break;
+      case 'terrain':
+        message = t('toast.terrain', {
+          list: (def.terrain ?? []).map((id) => tr(TERRAIN[id].name)).join(' / '),
+        });
+        break;
+      case 'tech':
+        message = t('toast.techReq');
+        break;
+      case 'doctrine':
+        message = t('toast.doctrineReq');
+        break;
+      case 'unique':
+        message = t('toast.unique');
+        break;
+      case 'poor':
+        message = t('toast.poor');
+        break;
+    }
+    toast(s, message, 'bad');
     return s;
   }
 
@@ -850,8 +873,6 @@ function place(s0: GameState, key: string): GameState {
   return s;
 }
 
-const terrainBlocked = (t: Tile) => t.terrain === 'rift';
-
 function demolish(s0: GameState, key: string): GameState {
   const tile = s0.tiles[key];
   if (!tile?.building || tile.building === 'core') return s0;
@@ -861,9 +882,11 @@ function demolish(s0: GameState, key: string): GameState {
   const undo = { ...s0, lastUndo: null };
   s.resources = { ...s.resources };
   const refund = (cost: Partial<Record<ResourceId, number>>) => {
+    const partial: Partial<Record<ResourceId, number>> = {};
     for (const [k, v] of Object.entries(cost)) {
-      s.resources[k as ResourceId] += Math.floor((v ?? 0) * 0.4);
+      partial[k as ResourceId] = Math.floor((v ?? 0) * 0.4);
     }
+    grantResources(s, partial);
   };
   refund(def.cost);
   for (let paid = 1; paid < level; paid += 1) refund(upgradeCost(def, paid));
@@ -883,13 +906,15 @@ function upgrade(s0: GameState, key: string): GameState {
   if (!tile || !def || def.upgradable === false) return s0;
   const level = levelOf(tile);
   if (level >= MAX_LEVEL) {
-    toast(s0, t('toast.maxLevel'), 'info');
-    return s0;
+    const s = draftState(s0);
+    toast(s, t('toast.maxLevel'), 'info');
+    return s;
   }
   const cost = upgradeCost(def, level);
   if (!canPay(s0.resources, cost)) {
-    toast(s0, t('toast.poorUpgrade'), 'bad');
-    return s0;
+    const s = draftState(s0);
+    toast(s, t('toast.poorUpgrade'), 'bad');
+    return s;
   }
   const s = draftState(s0);
   const undo = { ...s0, lastUndo: null };
@@ -923,8 +948,7 @@ function orderCrew(s0: GameState, role: CrewRole): GameState {
     log(s, t('crew.order.engineerLog'), 'good');
     toast(s, t('crew.order.engineerToast'), 'good');
   } else if (role === 'botanist') {
-    s.resources.food += 45;
-    s.resources.biomass += 30;
+    grantResources(s, { food: 45, biomass: 30 });
     s.resources.water = Math.max(0, s.resources.water - 10);
     log(s, t('crew.order.botanistLog'), 'good');
     toast(s, t('crew.order.botanistToast'), 'good');
@@ -933,7 +957,7 @@ function orderCrew(s0: GameState, role: CrewRole): GameState {
     log(s, t('crew.order.medicLog'), 'good');
     toast(s, t('crew.order.medicToast'), 'good');
   } else {
-    s.resources.research += 50;
+    grantResources(s, { research: 50 });
     s.nextEventIn = Math.min(s.nextEventIn, 12);
     log(s, t('crew.order.xenologistLog'), 'info');
     toast(s, t('crew.order.xenologistToast'), 'info');
@@ -975,15 +999,12 @@ function chooseMission(s0: GameState, choice: MissionChoice): GameState {
   s.doctrine = choice === 'cargo' ? 'orbital' : 'xeno';
 
   if (choice === 'cargo') {
-    s.resources.metal += 80;
-    s.resources.crystal += 40;
-    s.resources.food += 30;
-    s.resources.water += 20;
+    grantResources(s, { metal: 80, crystal: 40, food: 30, water: 20 });
     log(s, t('mission.cargoLog'), 'good');
     toast(s, t('mission.cargoToast'), 'good');
   } else {
     if (hasTech(s, 'xeno-bio')) {
-      s.resources.research += 40;
+      grantResources(s, { research: 40 });
       log(s, t('mission.signalFallbackLog'), 'good');
     } else {
       s.techs.push('xeno-bio');
@@ -1051,8 +1072,7 @@ function resolveMissionCrisis(s0: GameState, choice: MissionCrisisChoice): GameS
     const passed = s.defense >= def.crisis.threshold;
     outcome = passed ? 'success' : 'failure';
     if (passed) {
-      s.resources[resource] += 55;
-      s.resources.research += 25;
+      grantResources(s, { [resource]: 55, research: 25 });
       s.morale = clamp(s.morale + 4, 0, 100);
       log(s, t('mission.crisis.attemptSuccessLog'), 'good');
       toast(s, t('mission.crisis.attemptSuccessToast'), 'good');
@@ -1090,11 +1110,11 @@ function resolveMissionExtraction(s0: GameState, choice: MissionExtractionChoice
   s.mission = { ...s.mission, extraction: choice };
 
   if (choice === 'leave') {
-    s.resources.research += 20;
+    grantResources(s, { research: 20 });
     log(s, t('mission.extraction.leaveLog'), 'good');
     toast(s, t('mission.extraction.leaveToast'), 'good');
   } else {
-    s.resources[def.crisis?.resource ?? 'crystal'] += 25;
+    grantResources(s, { [def.crisis?.resource ?? 'crystal']: 25 });
     s.morale = clamp(s.morale - 4, 0, 100);
     s.nextEventIn = Math.min(s.nextEventIn, 18);
     log(s, t('mission.extraction.stayLog'), 'info');
@@ -1252,11 +1272,12 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, toasts: state.toasts.filter((t) => t.id !== action.id) };
     case 'undo':
       return state.lastUndo ? { ...state.lastUndo, lastUndo: null } : state;
-    case 'restart':
-      return startGame(Math.floor(Math.random() * 1_000_000), null, state.difficulty);
+    case 'restart': {
+      const nextSeed = (Math.imul(state.seed, 1664525) + 1013904223 + state.idSeq) >>> 0;
+      return startGame(nextSeed, null, state.difficulty);
+    }
     case 'menu':
       clearSave();
-      seq = 1;
       return createIntro();
     default:
       return state;
@@ -1269,17 +1290,12 @@ export function isValidSave(parsed: unknown): parsed is GameState {
   if (!parsed || typeof parsed !== 'object') return false;
   const s = parsed as Partial<GameState>;
   if (s.version !== VERSION) return false;
-  if (typeof s.seed !== 'number' || !Number.isFinite(s.seed)) return false;
-  if (typeof s.status !== 'string' || !['intro', 'playing', 'won', 'lost'].includes(s.status)) return false;
-  if (s.status === 'intro') return false;
-  if (!s.tiles || typeof s.tiles !== 'object') return false;
-  if (Object.keys(s.tiles).length === 0) return false;
+  if (!isFiniteNumber(s.seed)) return false;
+  if (s.status !== 'playing' && s.status !== 'won' && s.status !== 'lost') return false;
+  if (!s.tiles || typeof s.tiles !== 'object' || Object.keys(s.tiles).length === 0) return false;
   if (!s.resources || typeof s.resources !== 'object') return false;
-  if (typeof s.population !== 'number' || !Number.isFinite(s.population)) return false;
-  if (typeof s.sol !== 'number' || !Number.isFinite(s.sol)) return false;
-  if (typeof s.cycle !== 'number' || !Number.isFinite(s.cycle)) return false;
-  if (!Array.isArray(s.techs)) return false;
   if (!Array.isArray(s.log)) return false;
+  if (s.event != null && (!s.event || typeof s.event.id !== 'string')) return false;
   return true;
 }
 
@@ -1290,14 +1306,27 @@ export function loadGame(): GameState | null {
     const parsed = JSON.parse(raw) as GameState;
     if (!isValidSave(parsed)) return null;
     // Continue ids after the restored log so React keys never collide.
-    seq = Math.max(seq, ...(parsed.log ?? []).map((entry) => entry.id), 0) + 1;
+    const restoredIds = [
+      ...(parsed.log ?? []).map((entry) => Number(entry?.id)),
+      ...(parsed.toasts ?? []).map((toast) => Number(toast?.id)),
+    ].filter((id) => Number.isFinite(id));
+    const persistedSeq = Number(parsed.idSeq);
+    const baseSeq = Number.isFinite(persistedSeq) ? Math.floor(persistedSeq) : 1;
+    parsed.idSeq = Math.max(baseSeq, 1, ...restoredIds.map((id) => id + 1));
+    parsed.rng = Number.isFinite(parsed.rng)
+      ? parsed.rng >>> 0
+      : ((parsed.seed ^ Math.imul(parsed.sol, 2654435761) ^ parsed.cycle) >>> 0) || 1;
     parsed.toasts = [];
     parsed.lastUndo = null;
     parsed.runId =
       typeof parsed.runId === 'string' && parsed.runId
         ? parsed.runId
         : `legacy-${parsed.seed}-${parsed.sol}-${parsed.cycle}`;
-    parsed.event = parsed.event ?? null;
+    const savedEventId = parsed.event?.id;
+    parsed.event =
+      savedEventId && EVENTS.some((event) => event.id === savedEventId)
+        ? { id: savedEventId }
+        : null;
     parsed.threat = parsed.threat ?? null;
     parsed.storyFlags = Array.isArray(parsed.storyFlags)
       ? parsed.storyFlags.filter((flag): flag is string => typeof flag === 'string')
@@ -1310,6 +1339,68 @@ export function loadGame(): GameState | null {
         : parsed.status === 'won'
           ? 'escape'
           : null;
+    // Migration and damage control: older saves lack rng/idSeq, and a corrupted
+    // save must never leave the UI waiting on a modal that cannot render.
+    parsed.status = parsed.status === 'won' || parsed.status === 'lost' ? parsed.status : 'playing';
+    parsed.speed = Object.keys(SPEEDS).map(Number).includes(parsed.speed) ? parsed.speed : 1;
+    parsed.population = Math.max(0, Math.floor(finiteOr(parsed.population, 0)));
+    parsed.popCap = Math.max(parsed.population, Math.floor(finiteOr(parsed.popCap, parsed.population)));
+    parsed.morale = clamp(finiteOr(parsed.morale, 60), 0, 100);
+    parsed.moraleTarget = clamp(finiteOr(parsed.moraleTarget, parsed.morale), 0, 100);
+    parsed.hunger = Math.max(0, finiteOr(parsed.hunger, 0));
+    parsed.growth = Math.max(0, finiteOr(parsed.growth, 0));
+    parsed.sol = Math.max(1, Math.floor(finiteOr(parsed.sol, 1)));
+    parsed.cycle = clamp(Math.floor(finiteOr(parsed.cycle, 0)), 0, CYCLES_PER_SOL - 1);
+    parsed.nextEventIn = Math.max(1, Math.floor(finiteOr(parsed.nextEventIn, 44)));
+    parsed.beaconProgress = clamp(Math.floor(finiteOr(parsed.beaconProgress, 0)), 0, 6);
+    for (const res of RESOURCES) parsed.resources[res.id] = finiteOr(parsed.resources[res.id], 0);
+    clampResources(parsed.resources);
+    if (!parsed.deltas || typeof parsed.deltas !== 'object') parsed.deltas = blank();
+    for (const res of RESOURCES) parsed.deltas[res.id] = finiteOr(parsed.deltas[res.id], 0);
+    parsed.techs = isStringArray(parsed.techs)
+      ? parsed.techs.filter((id) => Boolean(TECH_MAP[id]))
+      : [];
+    parsed.objectives = isStringArray(parsed.objectives)
+      ? parsed.objectives.filter((id) => OBJECTIVES.some((objective) => objective.id === id))
+      : [];
+    parsed.eventHistory = isStringArray(parsed.eventHistory) ? parsed.eventHistory : [];
+    parsed.daily = typeof parsed.daily === 'string' ? parsed.daily : null;
+    parsed.selection = typeof parsed.selection === 'string' ? parsed.selection : null;
+    parsed.buildMode =
+      typeof parsed.buildMode === 'string' && BUILDINGS[parsed.buildMode] ? parsed.buildMode : null;
+    parsed.offline = Math.max(0, finiteOr(parsed.offline, 0));
+    parsed.eff = parsed.eff && typeof parsed.eff === 'object' ? parsed.eff : {};
+    if (!parsed.power || typeof parsed.power !== 'object') {
+      parsed.power = { produced: 0, demand: 0, load: 0 };
+    }
+    if (!parsed.jobs || typeof parsed.jobs !== 'object') {
+      parsed.jobs = { total: 0, filled: 0 };
+    }
+    parsed.stats = {
+      built: Math.max(0, finiteOr(parsed.stats?.built, 0)),
+      events: Math.max(0, finiteOr(parsed.stats?.events, 0)),
+      cycles: Math.max(0, finiteOr(parsed.stats?.cycles, 0)),
+      demolitions: Math.max(0, finiteOr(parsed.stats?.demolitions, 0)),
+    };
+    parsed.modifiers = Array.isArray(parsed.modifiers)
+      ? parsed.modifiers.filter(
+          (modifier) =>
+            modifier &&
+            typeof modifier === 'object' &&
+            typeof modifier.id === 'string' &&
+            isFiniteNumber(modifier.cycles) &&
+            Boolean(modifier.effect) &&
+            typeof modifier.effect === 'object',
+        )
+      : [];
+    parsed.threat =
+      parsed.threat &&
+      typeof parsed.threat === 'object' &&
+      typeof parsed.threat.id === 'string' &&
+      typeof parsed.threat.kind === 'string' &&
+      isFiniteNumber(parsed.threat.dueSol)
+        ? parsed.threat
+        : null;
     parsed.crewOrders = normalizeCrewOrders(parsed.crewOrders);
     parsed.mission = normalizeMission(parsed);
     parsed.doctrine =
@@ -1334,21 +1425,37 @@ export function loadGame(): GameState | null {
         : null;
     parsed.crew = normalizeCrew(parsed);
     const savedContracts = parsed.contracts;
-    const savedOffers = savedContracts?.offers ?? [];
+    const savedOffers = Array.isArray(savedContracts?.offers)
+      ? savedContracts.offers.filter(
+          (offer): offer is Contract =>
+            Boolean(offer) &&
+            typeof offer === 'object' &&
+            typeof offer.id === 'string' &&
+            typeof offer.kind === 'string',
+        )
+      : [];
+    const validActive =
+      savedContracts?.active &&
+      typeof savedContracts.active === 'object' &&
+      typeof savedContracts.active.id === 'string'
+        ? savedContracts.active
+        : null;
     parsed.contracts = savedContracts
       ? {
-          active: savedContracts.active ?? null,
-          offers: savedContracts.active
+          active: validActive,
+          offers: validActive
             ? savedOffers
             : savedOffers.length
               ? savedOffers
               : parsed.daily
                 ? []
                 : makeOffers(parsed),
-          completed: savedContracts.completed ?? 0,
-          failed: savedContracts.failed ?? 0,
+          completed: Math.max(0, finiteOr(savedContracts.completed, 0)),
+          failed: Math.max(0, finiteOr(savedContracts.failed, 0)),
         }
       : createContractBoard(parsed);
+    if (parsed.event) parsed.finale = null;
+    recompute(parsed);
     return parsed;
   } catch {
     return null;

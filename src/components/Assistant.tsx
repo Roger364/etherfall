@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGame } from '../game/store';
 import { askAria, greet, localAnswer, suggestions, type ChatMsg } from '../game/assistant';
+import {
+  applyProfile,
+  effectiveTextSettings,
+  loadTextSettings,
+  normalizeTextSettings,
+  saveTextSettings,
+  type AriaDetail,
+  type AriaProfile,
+  type AriaStyle,
+  type AriaTextSettings,
+  type AriaTone,
+} from '../game/assistantConfig';
 import { AriaFace, detectEmotion, type AriaEmotion, type AriaFaceState } from './AriaFace';
 import { AriaVoice, isAutoplayBlocked, speechText } from '../game/voice';
 import {
@@ -13,7 +25,7 @@ import {
   voiceOptions,
   type VoiceSettings,
 } from '../game/voiceConfig';
-import { langMeta } from '../game/i18n';
+import { LANGS, langMeta, type Lang } from '../game/i18n';
 import { useI18n } from '../game/i18nProvider';
 import { Icon } from './Icon';
 
@@ -100,6 +112,9 @@ export function Assistant({
   const [voiceOn, setVoiceOn] = useState(() => (cloudReady || speechReady) && readVoicePref());
   const [voiceSettings, setVoiceSettings] = useState<VoiceSettings>(() => loadVoiceSettings(lang));
   const [voicePanel, setVoicePanel] = useState(false);
+  const [textSettings, setTextSettings] = useState<AriaTextSettings>(() => loadTextSettings());
+  const [textPanel, setTextPanel] = useState(false);
+  const [textNote, setTextNote] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
   const [fallbackNote, setFallbackNote] = useState<string | null>(null);
@@ -394,6 +409,7 @@ export function Assistant({
     const text = raw.trim().slice(0, 400);
     if (!text || busy) return;
     cancelSpeech();
+    const ariaSettings = effectiveTextSettings(s, textSettings);
     const seed = s.seed;
     const user: ChatMsg = { role: 'user', content: text };
     const history = [...msgs, user];
@@ -404,14 +420,23 @@ export function Assistant({
     setEmotion('focused');
 
     try {
-      const reply = await askAria(history, s, lang);
+      const reply = await askAria(history, s, lang, ariaSettings);
       if (seedRef.current === seed) {
         setMsgs((prev) => [...prev, { role: 'assistant', content: reply }]);
         setEmotion(detectEmotion(reply));
       }
     } catch {
       if (seedRef.current === seed) {
-        setMsgs((prev) => [...prev, { role: 'assistant', content: localAnswer(text, s), local: true }]);
+        const dailyReason = Boolean(s.daily);
+        setMsgs((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: localAnswer(text, s, ariaSettings),
+            local: true,
+            localReason: dailyReason ? 'daily' : 'fallback',
+          },
+        ]);
         setEmotion('concerned');
       }
     } finally {
@@ -432,6 +457,26 @@ export function Assistant({
     setVoiceBlocked(false);
     spokenRef.current = msgs.length;
     if (preview) speakWith(preview, next);
+  };
+
+  const commitTextSettings = (next: AriaTextSettings) => {
+    const normalized = normalizeTextSettings(next);
+    setTextSettings(normalized);
+    saveTextSettings(normalized);
+    setTextNote(t('aria.textSaved'));
+  };
+
+  const chooseProfile = (profile: AriaProfile) => commitTextSettings(applyProfile(profile));
+
+  const updateText = (patch: Partial<AriaTextSettings>) =>
+    commitTextSettings({ ...textSettings, ...patch });
+
+  const resetText = () => commitTextSettings(normalizeTextSettings(null));
+
+  const testText = () => {
+    const reply = localAnswer(t('aria.suggest1'), s, textSettings);
+    setMsgs((prev) => [...prev, { role: 'assistant', content: reply, local: true }]);
+    setEmotion(detectEmotion(reply));
   };
 
   const changeVoice = (id: string) => {
@@ -513,6 +558,29 @@ export function Assistant({
     .join(' · ');
   const canRetry =
     voiceBlocked || Boolean(fallbackNote) || Boolean(voiceNote && !voiceUnavailable);
+
+  const textProfiles: Array<{ value: AriaProfile; label: string }> = [
+    { value: 'conseiller', label: t('aria.profile.conseiller') },
+    { value: 'narrateur', label: t('aria.profile.narrateur') },
+    { value: 'technicien', label: t('aria.profile.technicien') },
+    { value: 'personnalise', label: t('aria.profile.personnalise') },
+  ];
+  const textTones: Array<{ value: AriaTone; label: string }> = [
+    { value: 'calme', label: t('aria.tone.calme') },
+    { value: 'chaleureux', label: t('aria.tone.chaleureux') },
+    { value: 'strict', label: t('aria.tone.strict') },
+    { value: 'joueur', label: t('aria.tone.joueur') },
+  ];
+  const textStyles: Array<{ value: AriaStyle; label: string }> = [
+    { value: 'tactique', label: t('aria.style.tactique') },
+    { value: 'narratif', label: t('aria.style.narratif') },
+    { value: 'technique', label: t('aria.style.technique') },
+  ];
+  const textDetails: Array<{ value: AriaDetail; label: string }> = [
+    { value: 'bref', label: t('aria.detail.bref') },
+    { value: 'standard', label: t('aria.detail.standard') },
+    { value: 'detailler', label: t('aria.detail.detailler') },
+  ];
 
   return (
     <>
@@ -597,6 +665,17 @@ export function Assistant({
                 disabled={!canVoice}
               >
                 <Icon name="sliders" size={14} />
+              </button>
+              <button
+                type="button"
+                className={`aria-voice ${textPanel ? 'on' : ''}`}
+                onClick={() => setTextPanel((shown) => !shown)}
+                aria-expanded={textPanel}
+                aria-controls="aria-text-panel"
+                aria-label={t('aria.textConfigure')}
+                title={t('aria.textConfigure')}
+              >
+                <Icon name="menu" size={14} />
               </button>
               <button
                 type="button"
@@ -686,6 +765,152 @@ export function Assistant({
               </div>
             )}
 
+            {textPanel && (
+              <div className="aria-voice-panel" id="aria-text-panel">
+                <div className="aria-field-label">{t('aria.textTitle')}</div>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textProfile')}</span>
+                  <select
+                    className="aria-select"
+                    value={textSettings.profile}
+                    onChange={(e) => chooseProfile(e.target.value as AriaProfile)}
+                  >
+                    {textProfiles.map((profile) => (
+                      <option key={profile.value} value={profile.value}>
+                        {profile.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textTone')}</span>
+                  <select
+                    className="aria-select"
+                    value={textSettings.tone}
+                    onChange={(e) => {
+                      updateText({ tone: e.target.value as AriaTone, profile: 'personnalise' });
+                    }}
+                  >
+                    {textTones.map((tone) => (
+                      <option key={tone.value} value={tone.value}>
+                        {tone.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textStyle')}</span>
+                  <select
+                    className="aria-select"
+                    value={textSettings.style}
+                    onChange={(e) => {
+                      updateText({ style: e.target.value as AriaStyle, profile: 'personnalise' });
+                    }}
+                  >
+                    {textStyles.map((style) => (
+                      <option key={style.value} value={style.value}>
+                        {style.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textDetail')}</span>
+                  <select
+                    className="aria-select"
+                    value={textSettings.detail}
+                    onChange={(e) => {
+                      updateText({ detail: e.target.value as AriaDetail, profile: 'personnalise' });
+                    }}
+                  >
+                    {textDetails.map((detail) => (
+                      <option key={detail.value} value={detail.value}>
+                        {detail.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textLanguage')}</span>
+                  <select
+                    className="aria-select"
+                    value={textSettings.language}
+                    onChange={(e) => {
+                      updateText({ language: e.target.value as 'auto' | Lang });
+                    }}
+                  >
+                    <option value="auto">{t('aria.lang.auto')}</option>
+                    {LANGS.map((language) => (
+                      <option key={language.id} value={language.id}>
+                        {language.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">
+                    {t('aria.textMaxWords')} <b className="mono">{textSettings.maxWords}</b>
+                  </span>
+                  <input
+                    className="aria-range"
+                    type="range"
+                    min={20}
+                    max={120}
+                    step={10}
+                    value={textSettings.maxWords}
+                    onChange={(e) => {
+                      updateText({ maxWords: Number(e.target.value), profile: 'personnalise' });
+                    }}
+                  />
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">
+                    {t('aria.textTemperature')} <b className="mono">{textSettings.temperature.toFixed(2)}</b>
+                  </span>
+                  <input
+                    className="aria-range"
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={textSettings.temperature}
+                    onChange={(e) => {
+                      updateText({ temperature: Number(e.target.value), profile: 'personnalise' });
+                    }}
+                  />
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textEnabled')}</span>
+                  <input
+                    type="checkbox"
+                    checked={textSettings.enabled}
+                    onChange={(e) => updateText({ enabled: e.target.checked })}
+                  />
+                </label>
+                <label className="aria-field">
+                  <span className="aria-field-label">{t('aria.textLore')}</span>
+                  <input
+                    type="checkbox"
+                    checked={textSettings.loreStrict}
+                    onChange={(e) => updateText({ loreStrict: e.target.checked })}
+                  />
+                </label>
+                <div className="aria-voice-actions">
+                  <button type="button" className="aria-voice-test" onClick={testText}>
+                    {t('aria.textTest')}
+                  </button>
+                  <button type="button" className="aria-voice-test" onClick={resetText}>
+                    {t('aria.textReset')}
+                  </button>
+                </div>
+                {textNote && (
+                  <div className="aria-voice-note" role="status">
+                    <span>{textNote}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
             {(voiceNote || fallbackNote) && (
               <div className="aria-voice-note" role="status">
                 <span>{voiceNote ?? fallbackNote}</span>
@@ -702,7 +927,11 @@ export function Assistant({
                 <div key={`${i}-${m.role}`} className={`aria-msg ${m.role}`}>
                   {m.role === 'assistant' && <span className="aria-who">ARIA</span>}
                   <p className="aria-text">{m.content}</p>
-                  {m.local && <span className="aria-local">{t('aria.local')}</span>}
+                  {m.local && (
+                    <span className="aria-local">
+                      {t(m.localReason === 'daily' ? 'aria.localDaily' : 'aria.local')}
+                    </span>
+                  )}
                 </div>
               ))}
               {busy && (

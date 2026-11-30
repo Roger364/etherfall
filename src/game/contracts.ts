@@ -1,4 +1,5 @@
 import { BUILDINGS, CAPS, RESOURCE_MAP, TECHS, countBuilding } from './data';
+import { randomInt, randomPick } from './rng';
 import type {
   Contract,
   ContractBoard,
@@ -13,8 +14,8 @@ const STOCK_RESOURCES: ResourceId[] = ['metal', 'crystal', 'biomass', 'water', '
 const CONTRACT_BUILDINGS = ['relay', 'iron_mine', 'lab', 'habitat', 'solar_array', 'cryo_pump'];
 const CLIENTS: ContractClient[] = ['orbital', 'guild', 'archive', 'xeno'];
 
-function randomId(kind: ContractKind) {
-  return `${kind}-${Math.floor(Math.random() * 1_000_000_000).toString(36)}`;
+function randomId(kind: ContractKind, s: GameState) {
+  return `${kind}-${randomInt(s, 1_000_000_000).toString(36)}`;
 }
 
 function clientFor(s: GameState, kind: ContractKind, resource?: ResourceId): ContractClient {
@@ -24,7 +25,7 @@ function clientFor(s: GameState, kind: ContractKind, resource?: ResourceId): Con
   if (s.doctrine === 'orbital' && (kind === 'build' || kind === 'defense' || resource === 'metal')) {
     return 'orbital';
   }
-  return CLIENTS[Math.floor(Math.random() * CLIENTS.length)];
+  return randomPick(s, CLIENTS);
 }
 
 function rewardFor(kind: ContractKind, s: GameState) {
@@ -39,14 +40,12 @@ function rewardFor(kind: ContractKind, s: GameState) {
 function makeOffer(s: GameState, forcedKind?: ContractKind): Contract {
   const kind =
     forcedKind ??
-    (['stock', 'build', 'population', 'defense', 'research'] as ContractKind[])[
-      Math.floor(Math.random() * 5)
-    ];
+    randomPick(s, ['stock', 'build', 'population', 'defense', 'research'] as ContractKind[]);
 
   if (kind === 'build') {
-    const building = CONTRACT_BUILDINGS[Math.floor(Math.random() * CONTRACT_BUILDINGS.length)];
+    const building = randomPick(s, CONTRACT_BUILDINGS);
     return {
-      id: randomId(kind),
+      id: randomId(kind, s),
       kind,
       building,
       target: countBuilding(s, building) + 2,
@@ -58,7 +57,7 @@ function makeOffer(s: GameState, forcedKind?: ContractKind): Contract {
 
   if (kind === 'population') {
     return {
-      id: randomId(kind),
+      id: randomId(kind, s),
       kind,
       target: Math.max(6, s.population + 2),
       window: 4,
@@ -69,7 +68,7 @@ function makeOffer(s: GameState, forcedKind?: ContractKind): Contract {
 
   if (kind === 'defense') {
     return {
-      id: randomId(kind),
+      id: randomId(kind, s),
       kind,
       target: Math.max(10, s.defense + 8),
       window: 3,
@@ -80,7 +79,7 @@ function makeOffer(s: GameState, forcedKind?: ContractKind): Contract {
 
   if (kind === 'research') {
     return {
-      id: randomId(kind),
+      id: randomId(kind, s),
       kind,
       target: Math.min(TECHS.length, s.techs.length + 2),
       window: 4,
@@ -89,9 +88,9 @@ function makeOffer(s: GameState, forcedKind?: ContractKind): Contract {
     };
   }
 
-  const resource = STOCK_RESOURCES[Math.floor(Math.random() * STOCK_RESOURCES.length)];
+  const resource = randomPick(s, STOCK_RESOURCES);
   return {
-    id: randomId(kind),
+    id: randomId(kind, s),
     kind,
     resource,
     target: Math.min(CAPS[resource], Math.ceil(s.resources[resource] + 40 + s.sol * 5)),
@@ -106,7 +105,7 @@ function offerPair(s: GameState): Contract[] {
   const kinds = (['stock', 'build', 'population', 'defense', 'research'] as ContractKind[]).filter(
     (kind) => kind !== first.kind,
   );
-  const second = makeOffer(s, kinds[Math.floor(Math.random() * kinds.length)]);
+  const second = makeOffer(s, randomPick(s, kinds));
   return [first, second];
 }
 

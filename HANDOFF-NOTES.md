@@ -1,9 +1,15 @@
-# Notes de l’auteur — revue du déterminisme
+# Notes de l’auteur — suite de l’audit gameplay ERNIE 5.5
 
-Portée de cette étape : moteur de jeu uniquement — `src/game/engine.ts`, `rng.ts`, `contracts.ts`, `events.ts`, `types.ts` et `scripts/test-engine.ts`.
+Portée : `src/game/engine.ts`, `scripts/test-engine.ts`, `build.ref.json`, docs de build.
 
-Hors périmètre volontaire : `src/components/Cosmos.tsx` (étoiles décoratives), `src/game/audio.ts` (bruit de fond) et `src/components/Intro.tsx` (graine choisie par le joueur). Le hasard y est visuel ou d’entrée ; il ne doit pas être déterministe.
+Objectif : corriger les deux constats bloquants de la revue gameplay — clés de ressources inconnues dans `grantResources()` et récompenses non routées, puis test de finale silencieusement sauté selon le hasard de la carte.
 
-Vérification attendue : `bun run test:engine` contient désormais un test de rejeu sur 12 cycles avec la graine 42. Ce test échouait avant la modification (`nextEventIn` 37 contre 43, offres de contrat différentes).
+Détail :
+- `grantResources()` ignore désormais toute clé absente de `RESOURCES`, ce qui empêche une propriété `NaN` non clampée.
+- Les ordres d’équipage (botaniste/xénologue) et le cargo de mission passent maintenant par `grantResources()` ; les deux assert supplémentaires couvrent le clamp et la clé inconnue.
+- Le test de finale cherche deux tuiles libres adjacentes au lieu de dépendre de `1,0` et `0,1` ; l’existence du fixture est désormais assertée, et l’alimentation de la balise est vérifiée avant l’ouverture.
+- Le mapping des `PlacementIssue` est rendu exhaustif avec un `switch`, `unknown` étant traité explicitement.
 
-Point à relire en priorité : les anciennes sauvegardes sans `rng` ni `idSeq` reçoivent une graine dérivée de `seed`, `sol` et `cycle`. Confirmer que cette migration ne casse pas la reprise ni la génération des offres.
+Hors périmètre volontaire : assistant, moteur/sauvegarde, Worker, UI et outillage, déjà audités. Bundle recalculé : `index-C71lNi5i.js`, SHA-256 `df9b254f…2713`.
+
+Point à relire en priorité : `clampResources()` reste appelé après les ordres d’équipage pour la consommation d’eau ; confirmer que ce double passage n’écrase pas une autre récompense.

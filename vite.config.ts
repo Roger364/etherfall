@@ -29,7 +29,15 @@ function directVoiceConfig(): Plugin {
 
 export default defineConfig({
   plugins: [react(), directVoiceConfig()],
-  build: { target: 'es2020', cssCodeSplit: false },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        manualChunks: { react: ['react', 'react-dom'] },
+      },
+    },
+  },
   server: {
     proxy: {
       '/api/tts': {
@@ -37,6 +45,10 @@ export default defineConfig({
         changeOrigin: true,
       },
       '/api/chat': {
+        target: 'http://127.0.0.1:8787',
+        changeOrigin: true,
+      },
+      '/api/ai-config': {
         target: 'http://127.0.0.1:8787',
         changeOrigin: true,
       },

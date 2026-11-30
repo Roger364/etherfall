@@ -6,18 +6,37 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  CI:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Vérifier le manifeste des sources
+        run: sha256sum --check MANIFEST.sha256
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      - run: node --check worker/index.js
       - run: bun run test:voice
       - run: bun run test:engine
+      - run: bun run test:assistant
       - run: bun run check:i18n
       - run: bunx tsc --noEmit
       - run: bun run build
-      - run: sha256sum dist/assets/*.js
+      - name: Vérifier les empreintes du build
+        run: |
+          rows="$(bun -e 'const r = await Bun.file("build.ref.json").json(); if (!Array.isArray(r.assets) || r.assets.length === 0) process.exit(1); for (const a of r.assets) console.log(`${a.sha256}\t${a.path}`);')"
+          test -n "$rows"
+          while IFS=$'\t' read -r sha path; do
+            test -f "$path"
+            echo "$sha  $path" | sha256sum --check --status
+          done <<< "$rows"
