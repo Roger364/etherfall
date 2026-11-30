@@ -1,18 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useGame } from './game/store';
 import { audio } from './game/audio';
-import { Cosmos } from './components/Cosmos';
+const Cosmos = lazy(() => import('./components/Cosmos').then(m => ({ default: m.Cosmos })));
+const Board = lazy(() => import('./components/Board').then(m => ({ default: m.Board })));
+const EventModal = lazy(() => import('./components/Overlays').then(m => ({ default: m.EventModal })));
+const FinaleModal = lazy(() => import('./components/Overlays').then(m => ({ default: m.FinaleModal })));
+const EndScreen = lazy(() => import('./components/Overlays').then(m => ({ default: m.EndScreen })));
+const Briefing = lazy(() => import('./components/Overlays').then(m => ({ default: m.Briefing })));
+const Assistant = lazy(() => import('./components/Assistant').then(m => ({ default: m.Assistant })));
 import { MobileResources, TopBar } from './components/Hud';
 import { LeftPanel } from './components/LeftPanel';
 import { RightPanel } from './components/RightPanel';
-import { Board } from './components/Board';
 import { TileCard } from './components/TileCard';
-import { Briefing, EndScreen, EventModal, FinaleModal, Toasts } from './components/Overlays';
+import { Toasts } from './components/Toasts';
 import { ContractRibbon, MissionModal, MissionRibbon } from './components/Mission';
 import { isCampaignFinal, isMissionDecision } from './game/mission';
 import { storyChainOf } from './game/events';
 import { Intro } from './components/Intro';
-import { Assistant } from './components/Assistant';
 import { useI18n } from './game/i18nProvider';
 
 const emitAriaBark = (text: string) => {
@@ -183,9 +187,12 @@ export default function App() {
     techRef.current = s.techs.length;
   }, [s.techs.length]);
 
+  const fallback = <div className="app-loading" aria-busy="true" />;
   return (
     <div className="app">
-      <Cosmos />
+      <Suspense fallback={fallback}>
+        <Cosmos />
+      </Suspense>
       {s.status === 'intro' ? (
         <Intro onHelp={() => setHelp(true)} onMission={() => setMissionOpen(true)} />
       ) : (
@@ -196,20 +203,38 @@ export default function App() {
           <div className="workspace">
             <LeftPanel />
             <section className="stage">
-              <Board />
+              <Suspense fallback={fallback}>
+                <Board />
+              </Suspense>
               <MobileResources />
               <TileCard />
             </section>
             <RightPanel />
           </div>
-          <Assistant open={aria} onOpen={() => setAria(true)} onClose={() => setAria(false)} />
+          <Suspense fallback={fallback}>
+            <Assistant open={aria} onOpen={() => setAria(true)} onClose={() => setAria(false)} />
+          </Suspense>
           <Toasts />
-          {s.event && <EventModal />}
-          <FinaleModal />
-          {(s.status === 'won' || s.status === 'lost') && <EndScreen />}
+          {s.event && (
+            <Suspense fallback={fallback}>
+              <EventModal />
+            </Suspense>
+          )}
+          <Suspense fallback={fallback}>
+            <FinaleModal />
+          </Suspense>
+          {(s.status === 'won' || s.status === 'lost') && (
+            <Suspense fallback={fallback}>
+              <EndScreen />
+            </Suspense>
+          )}
         </>
       )}
-      {help && <Briefing onClose={() => setHelp(false)} />}
+      {help && (
+        <Suspense fallback={fallback}>
+          <Briefing onClose={() => setHelp(false)} />
+        </Suspense>
+      )}
       {(missionOpen || isMissionDecision(s.mission.status)) && (
         <MissionModal onClose={() => setMissionOpen(false)} />
       )}
