@@ -26,9 +26,7 @@ jobs:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - run: node --check worker/index.js
-      - run: bun run test:voice
-      - run: bun run test:engine
-      - run: bun run test:assistant
+      - run: bun run test
       - run: bun run check:i18n
       - run: bunx tsc --noEmit
       - run: bun run build

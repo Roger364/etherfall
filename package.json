@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "check:i18n": "bun scripts/check-i18n.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:voice": "bun scripts/test-voice.ts",
     "test:engine": "bun scripts/test-engine.ts",
     "test:assistant": "bun scripts/test-assistant-config.ts && bun scripts/test-assistant-prompt.ts && bun scripts/test-assistant-text.ts",
@@ -23,9 +25,12 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "typescript": "^5.6.3",
     "vite": "^6.0.7",
+    "vitest": "^5.1.2",
     "wrangler": "^4.169.0"
   }
 }
