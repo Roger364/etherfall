@@ -348,7 +348,7 @@ button {
   margin: 7px 0 0;
   font-size: 10.5px;
   line-height: 1.5;
-  color: var(--dim);
+  color: var(--ink-soft);
 }
 .intro-actions {
   display: flex;
@@ -368,7 +368,7 @@ button {
   font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--ink-soft);
   animation: rise 1.4s var(--ease) both;
 }
 
@@ -524,7 +524,7 @@ button {
   font-style: normal;
   font-size: 8.5px;
   letter-spacing: 0.18em;
-  color: var(--dim);
+  color: var(--ink-soft);
 }
 
 .pa-coords {
@@ -2851,7 +2851,7 @@ body {
   color: #9bfaff;
 }
 .pa-label i {
-  color: #8b6fae;
+  color: var(--ink-soft);
 }
 .pa-coords {
   color: #ff9bc0;
@@ -4086,7 +4086,7 @@ body {
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.14em;
-  opacity: 0.6;
+  color: var(--ink-soft);
 }
 .lang-switch select {
   appearance: none;

@@ -30,6 +30,12 @@ jobs:
       - run: bun run check:i18n
       - run: bunx tsc --noEmit
       - run: bun run build
+      - name: Audit accessibilité
+        run: |
+          bun run preview --port 4173 &
+          sleep 5
+          bun run scripts/audit-a11y.ts
+          kill %1 2>/dev/null || true
       - name: Vérifier les empreintes du build
         run: |
           rows="$(bun -e 'const r = await Bun.file("build.ref.json").json(); if (!Array.isArray(r.assets) || r.assets.length === 0) process.exit(1); for (const a of r.assets) console.log(`${a.sha256}\t${a.path}`);')"
