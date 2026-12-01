@@ -1,7 +1,7 @@
-import { vi } from 'vitest';
+import { vi, afterEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
-// Mock localStorage
+// Mock localStorage (configurable so tests can override safely)
 const store: Record<string, string> = {};
 const mockLocalStorage = {
   getItem: vi.fn((key: string) => store[key] ?? null),
@@ -11,18 +11,26 @@ const mockLocalStorage = {
   get length() { return Object.keys(store).length; },
   key: vi.fn((i: number) => Object.keys(store)[i] ?? null),
 };
-Object.defineProperty(globalThis, 'localStorage', { value: mockLocalStorage });
+Object.defineProperty(globalThis, 'localStorage', { value: mockLocalStorage, configurable: true, writable: true });
+
+// Reset localStorage state + mock call history between tests
+afterEach(() => {
+  mockLocalStorage.clear();
+  vi.clearAllMocks();
+});
 
 // Mock AudioContext
 class MockAudioContext {
   state = 'running';
   destination = {};
   currentTime = 0;
-  createOscillator() { return { connect: () => {}, start: () => {}, stop: () => {}, frequency: { value: 0, setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} }, type: 'sine', detune: { value: 0 } }; }
+  createOscillator() { return { connect: () => {}, start: () => {}, stop: () => {}, frequency: { value: 0, setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {}, linearRampToValueAtTime: () => {} }, type: 'sine', detune: { value: 0 } }; }
   createGain() { return { connect: () => {}, gain: { value: 1, setValueAtTime: () => {}, cancelScheduledValues: () => {}, linearRampToValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} } }; }
-  createBuffer() { return { getChannelData: () => new Float32Array(0) }; }
+  createBuffer() { return { getChannelData: () => new Float32Array(1024) }; }
   createBufferSource() { return { connect: () => {}, start: () => {}, stop: () => {}, buffer: null }; }
   createBiquadFilter() { return { connect: () => {}, type: 'lowpass', frequency: { value: 0 }, Q: { value: 0 } }; }
+  createDynamicsCompressor() { return { connect: () => {}, threshold: { value: 0 }, knee: { value: 0 }, ratio: { value: 0 }, attack: { value: 0 }, release: { value: 0 } }; }
+  createStereoPanner() { return { connect: () => {}, pan: { value: 0 } }; }
   resume() { return Promise.resolve(); }
   close() { return Promise.resolve(); }
 }
@@ -46,24 +54,26 @@ Object.defineProperty(window, 'matchMedia', {
 if (typeof Element.prototype.scrollTo !== 'function') Element.prototype.scrollTo = function () {};
 if (typeof Element.prototype.scrollIntoView !== 'function') Element.prototype.scrollIntoView = function () {};
 Object.defineProperty(window, 'scrollTo', { value: () => {}, writable: true });
-const mockCtx2d = {
-  setTransform: () => {}, clearRect: () => {}, save: () => {}, restore: () => {},
-  translate: () => {}, rotate: () => {}, scale: () => {},
-  beginPath: () => {}, moveTo: () => {}, lineTo: () => {}, closePath: () => {},
-  fill: () => {}, stroke: () => {}, fillRect: () => {}, strokeRect: () => {},
-  arc: () => {}, ellipse: () => {}, rect: () => {},
-  fillText: () => {}, strokeText: () => {}, measureText: () => ({ width: 0 }),
-  drawImage: () => {}, createLinearGradient: () => ({ addColorStop: () => {} }),
-  createRadialGradient: () => ({ addColorStop: () => {} }),
-  getImageData: () => ({ data: new Uint8ClampedArray(0) }),
-  putImageData: () => {}, createPattern: () => null, createImageData: () => ({}),
-  globalAlpha: 1, globalCompositeOperation: 'source-over',
-  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left',
-  textBaseline: 'alphabetic', shadowBlur: 0, shadowColor: '', shadowOffsetX: 0, shadowOffsetY: 0,
-  canvas: { width: 0, height: 0 },
-};
+function makeMockCtx2d() {
+  return {
+    setTransform: () => {}, clearRect: () => {}, save: () => {}, restore: () => {},
+    translate: () => {}, rotate: () => {}, scale: () => {},
+    beginPath: () => {}, moveTo: () => {}, lineTo: () => {}, closePath: () => {},
+    fill: () => {}, stroke: () => {}, fillRect: () => {}, strokeRect: () => {},
+    arc: () => {}, ellipse: () => {}, rect: () => {},
+    fillText: () => {}, strokeText: () => {}, measureText: () => ({ width: 0 }),
+    drawImage: () => {}, createLinearGradient: () => ({ addColorStop: () => {} }),
+    createRadialGradient: () => ({ addColorStop: () => {} }),
+    getImageData: () => ({ data: new Uint8ClampedArray(0) }),
+    putImageData: () => {}, createPattern: () => null, createImageData: () => ({}),
+    globalAlpha: 1, globalCompositeOperation: 'source-over',
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left' as any,
+    textBaseline: 'alphabetic' as any, shadowBlur: 0, shadowColor: '', shadowOffsetX: 0, shadowOffsetY: 0,
+    canvas: { width: 0, height: 0 },
+  };
+}
 if (typeof HTMLCanvasElement !== 'undefined') {
-  HTMLCanvasElement.prototype.getContext = function () { return mockCtx2d as any; };
+  HTMLCanvasElement.prototype.getContext = function () { return makeMockCtx2d() as any; };
 }
 if (typeof window !== 'undefined' && !window.requestAnimationFrame) {
   window.requestAnimationFrame = (cb: any) => { setTimeout(() => cb(performance.now()), 0); return 0; };
