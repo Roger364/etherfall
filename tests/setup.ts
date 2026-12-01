@@ -17,10 +17,12 @@ Object.defineProperty(globalThis, 'localStorage', { value: mockLocalStorage });
 class MockAudioContext {
   state = 'running';
   destination = {};
-  createOscillator() { return { connect: () => {}, start: () => {}, stop: () => {}, frequency: { value: 0 }, type: 'sine' }; }
-  createGain() { return { connect: () => {}, gain: { value: 1, setValueAtTime: () => {} } }; }
+  currentTime = 0;
+  createOscillator() { return { connect: () => {}, start: () => {}, stop: () => {}, frequency: { value: 0, setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} }, type: 'sine', detune: { value: 0 } }; }
+  createGain() { return { connect: () => {}, gain: { value: 1, setValueAtTime: () => {}, cancelScheduledValues: () => {}, linearRampToValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} } }; }
   createBuffer() { return { getChannelData: () => new Float32Array(0) }; }
   createBufferSource() { return { connect: () => {}, start: () => {}, stop: () => {}, buffer: null }; }
+  createBiquadFilter() { return { connect: () => {}, type: 'lowpass', frequency: { value: 0 }, Q: { value: 0 } }; }
   resume() { return Promise.resolve(); }
   close() { return Promise.resolve(); }
 }
