@@ -32,3 +32,4 @@ HANDOFF.md
 tests/audits/
 .kilo/.mask-count
 coverage/
+coverage/
