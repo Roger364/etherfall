@@ -19,12 +19,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier le manifeste des sources
-        run: sha256sum --check MANIFEST.sha256
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      - name: Vérifier le manifeste des sources
+        run: |
+          bun run gen:manifest
+          git diff --exit-code MANIFEST.sha256
       - run: node --check worker/index.js
       - run: bun run test
       - run: bun run check:i18n

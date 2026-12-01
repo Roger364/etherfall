@@ -1,0 +1,4 @@
+#!/bin/sh
+# Regenerate MANIFEST.sha256 before commit
+bun run gen:manifest
+git add MANIFEST.sha256
