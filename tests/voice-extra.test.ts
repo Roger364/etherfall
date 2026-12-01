@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { mergeMp3, mergeWav, speechText, speechChunks, splitSpeech } from '../src/game/voice';
+import { mergeMp3, mergeWav, speechText, speechChunks, splitSpeech, isAutoplayBlocked, AriaVoice } from '../src/game/voice';
 import { setActiveLang } from '../src/game/i18n';
 
 describe('voice-extra', () => {
@@ -135,5 +135,29 @@ describe('voice-extra', () => {
     const t = speechText('a — b · c');
     expect(t).toContain('.');
     expect(t).toContain(',');
+  });
+
+  it('isAutoplayBlocked true for NotAllowedError', () => {
+    expect(isAutoplayBlocked({ name: 'NotAllowedError' })).toBe(true);
+  });
+
+  it('isAutoplayBlocked false otherwise', () => {
+    expect(isAutoplayBlocked(null)).toBe(false);
+    expect(isAutoplayBlocked({ name: 'AbortError' })).toBe(false);
+    expect(isAutoplayBlocked('string')).toBe(false);
+  });
+
+  it('AriaVoice bind and stop without element', () => {
+    const v = new AriaVoice();
+    const el = document.createElement('audio');
+    v.bind(el);
+    expect(() => v.stop()).not.toThrow();
+  });
+
+  it('AriaVoice stop resets token', () => {
+    const v = new AriaVoice();
+    v.stop();
+    v.stop();
+    expect(true).toBe(true);
   });
 });

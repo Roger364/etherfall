@@ -111,7 +111,7 @@ describe('engine-extra', () => {
     // set event to first event id
     (s as any).event = { id: 'dust' };
     const r = reducer(s, { type: 'event-choice', index: 0 });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
     // invalid index
     (s as any).event = { id: 'dust' };
     const r2 = reducer(s, { type: 'event-choice', index: 99 });
@@ -130,7 +130,7 @@ describe('engine-extra', () => {
     expect(siteTile).toBeTruthy();
     if (siteTile) {
       const r = reducer(s, { type: 'site', key: siteTile, choice: 0 });
-      expect(r).toBeDefined();
+      expect(r).not.toBe(s);
       // invalid
       const r2 = reducer(s, { type: 'site', key: siteTile, choice: 99 });
       expect(r2).toBeDefined();
@@ -147,7 +147,7 @@ describe('engine-extra', () => {
     const s = state();
     (s as any).mission.status = 'choice';
     const r = reducer(s, { type: 'mission-choice', choice: 'cargo' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('mission-crisis', () => {
@@ -161,7 +161,7 @@ describe('engine-extra', () => {
     const s = state();
     (s as any).mission.status = 'extract';
     const r = reducer(s, { type: 'mission-extract', choice: 'leave' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('mission-start', () => {
@@ -172,7 +172,7 @@ describe('engine-extra', () => {
     // valid: complete first mission then start next
     const s2 = { ...s, mission: { ...s.mission, status: 'complete' } } as any;
     const r = reducer(s2, { type: 'mission-start', id: 'glass-flesh' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
     expect(r.mission.id).toBe('glass-flesh');
   });
 
@@ -184,7 +184,7 @@ describe('engine-extra', () => {
     // valid path: final mission complete
     const s2 = { ...s, mission: { ...s.mission, id: 'last-dawn', status: 'complete' } } as any;
     const r = reducer(s2, { type: 'mission-operation' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('contract-accept and abandon', () => {
@@ -193,10 +193,10 @@ describe('engine-extra', () => {
     if (s.contracts.offers.length) {
       const id = s.contracts.offers[0].id;
       const r = reducer(s, { type: 'contract-accept', id });
-      expect(r).toBeDefined();
+      expect(r).not.toBe(s);
       // abandon
       const r2 = reducer(r, { type: 'contract-abandon' });
-      expect(r2).toBeDefined();
+      expect(r2).not.toBe(r);
     }
     // accept invalid id
     const r3 = reducer(s, { type: 'contract-accept', id: 'nope' });
@@ -209,21 +209,21 @@ describe('engine-extra', () => {
   it('crew-order', () => {
     const s = state();
     const r = reducer(s, { type: 'crew-order', role: 'engineer' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('finale', () => {
     const s = state();
     (s as any).finale = 'choice';
     const r = reducer(s, { type: 'finale', choice: 'escape' });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('dismiss-toast', () => {
     const s = state();
     const toastId = s.toasts.length ? s.toasts[0].id : 999;
     const r = reducer(s, { type: 'dismiss-toast', id: toastId });
-    expect(r).toBeDefined();
+    expect(r).not.toBe(s);
   });
 
   it('undo with snapshot', () => {
@@ -318,5 +318,22 @@ describe('engine-extra', () => {
     let cur = s;
     for (let i = 0; i < 200; i++) cur = reducer(cur, { type: 'tick' });
     expect(cur).toBeDefined();
+  });
+
+
+  it('recompute with techs, crew, hunger, offline', () => {
+    const s = state();
+    // grant techs and crew
+    s.techs.push('thermal', 'habitat-2', 'terraform', 'shielding');
+    s.crew.push('engineer', 'medic');
+    s.resources.food = s.population * 5;
+    s.resources.water = s.population * 4;
+    s.hunger = 2;
+    s.offline = 3;
+    recompute(s);
+    expect(s.moraleTarget).toBeGreaterThanOrEqual(0);
+    expect(s.moraleTarget).toBeLessThanOrEqual(100);
+    expect(s.power).toBeDefined();
+    expect(s.popCap).toBeGreaterThanOrEqual(0);
   });
 });
