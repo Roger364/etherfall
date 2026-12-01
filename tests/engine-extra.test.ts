@@ -39,6 +39,7 @@ describe('engine-extra', () => {
     const s = state();
     const bs = reducer(s, { type: 'build-mode', id: 'solar_array' });
     const freeTile = Object.values(bs.tiles).find((t) => !t.building && t.terrain !== 'rift' && !t.landmark);
+    expect(freeTile).toBeTruthy();
     if (freeTile) {
       const placed = reducer(bs, { type: 'place', key: freeTile.key });
       expect(placed.stats.built).toBeGreaterThanOrEqual(bs.stats.built);
@@ -47,6 +48,7 @@ describe('engine-extra', () => {
       expect(demolished.stats.demolitions).toBeGreaterThanOrEqual(placed.stats.demolitions);
       // upgrade on a level-1 building
       const sol = Object.values(placed.tiles).find((t) => t.building === 'solar_array');
+      expect(sol).toBeTruthy();
       if (sol) {
         const upgraded = reducer(placed, { type: 'upgrade', key: sol.key });
         // may succeed or fail depending on resources; just no throw
@@ -86,6 +88,7 @@ describe('engine-extra', () => {
     // give research
     s.resources.research = 9999;
     const tech = TECHS.find((t) => !t.requires || t.requires.every((r) => s.techs.includes(r)));
+    expect(tech).toBeTruthy();
     if (tech) {
       const r = reducer(s, { type: 'research', id: tech.id });
       expect(r.techs).toContain(tech.id);
@@ -124,6 +127,7 @@ describe('engine-extra', () => {
   it('site exploration', () => {
     const s = state();
     const siteTile = Object.keys(s.tiles).find((k) => s.tiles[k].landmark && !s.tiles[k].landmarkUsed);
+    expect(siteTile).toBeTruthy();
     if (siteTile) {
       const r = reducer(s, { type: 'site', key: siteTile, choice: 0 });
       expect(r).toBeDefined();
@@ -227,6 +231,7 @@ describe('engine-extra', () => {
     // create a lastUndo by placing
     const bs = reducer(s, { type: 'build-mode', id: 'solar_array' });
     const freeTile = Object.values(bs.tiles).find((t) => !t.building && t.terrain !== 'rift' && !t.landmark);
+    expect(freeTile).toBeTruthy();
     if (freeTile) {
       const placed = reducer(bs, { type: 'place', key: freeTile.key });
       const undone = reducer(placed, { type: 'undo' });
