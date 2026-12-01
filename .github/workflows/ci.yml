@@ -32,6 +32,7 @@ jobs:
       - run: bun run build
       - name: Audit accessibilité
         run: |
+          npx playwright install chromium --with-deps
           bun run preview --port 4173 &
           sleep 5
           bun run scripts/audit-a11y.ts
