@@ -98,7 +98,7 @@ describe('engine-extra', () => {
   it('research invalid/already-owned tech', () => {
     const s = state();
     const r1 = reducer(s, { type: 'research', id: 'nope-tech' });
-    expect(r1).toBeDefined();
+    expect(r1).toBe(s);
     // already owned
     if (s.techs.length) {
       const r2 = reducer(s, { type: 'research', id: s.techs[0] });
@@ -121,7 +121,7 @@ describe('engine-extra', () => {
   it('event-choice with null event', () => {
     const s = state();
     const r = reducer(s, { type: 'event-choice', index: 0 });
-    expect(r).toBeDefined();
+    expect(r).toBe(s);
   });
 
   it('site exploration', () => {
@@ -140,7 +140,7 @@ describe('engine-extra', () => {
   it('site invalid key', () => {
     const s = state();
     const r = reducer(s, { type: 'site', key: '999,999', choice: 0 });
-    expect(r).toBeDefined();
+    expect(r).toBe(s);
   });
 
   it('mission-choice', () => {
@@ -200,10 +200,10 @@ describe('engine-extra', () => {
     }
     // accept invalid id
     const r3 = reducer(s, { type: 'contract-accept', id: 'nope' });
-    expect(r3).toBeDefined();
+    expect(r3).toBe(s);
     // abandon with no active
     const r4 = reducer(s, { type: 'contract-abandon' });
-    expect(r4).toBeDefined();
+    expect(r4).toBe(s);
   });
 
   it('crew-order', () => {
