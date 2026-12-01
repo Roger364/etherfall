@@ -60,15 +60,20 @@ describe('voice-extra', () => {
     expect(blob.type).toBe('audio/mpeg');
   });
 
-  it('mergeMp3 strips ID3', () => {
+  it('mergeMp3 strips ID3', async () => {
     const firstFrame = new Uint8Array([0xff, 0xfb, 0x90, 0x64, 1, 2, 3]);
     const secondFrame = new Uint8Array([0xff, 0xfb, 0x90, 0x64, 4, 5, 6]);
     const tagged = new Uint8Array(15 + secondFrame.length);
-    tagged.set([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 5]);
+    tagged.set([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 5]); // ID3v2 header
     tagged.set([9, 8, 7, 6, 5], 10);
     tagged.set(secondFrame, 15);
     const b = mergeMp3([firstFrame.buffer, tagged.buffer]);
     expect(b.size).toBe(firstFrame.length + secondFrame.length);
+    const bytes = new Uint8Array(await b.arrayBuffer());
+    // merged starts with first frame (no ID3)
+    expect(Array.from(bytes.slice(0, firstFrame.length))).toEqual(Array.from(firstFrame));
+    // ID3 magic must not appear at the very start
+    expect(bytes[0]).toBe(0xff);
   });
 
   it('mergeWav rejects inconsistent sample rates', () => {
