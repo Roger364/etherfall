@@ -1,0 +1,396 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/game/i18nLandmarks.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/game</a> i18nLandmarks.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { Dict } from './i18nTypes';
+&nbsp;
+/** Landmarks are one-use stories; their prose is translated like events. */
+export const LANDMARKS_I18N: Dict = {
+  'Épave de sonde': ['Probe wreck', 'Relitto di sonda', 'Sondenwrack', 'Restos de sonda'],
+  'Une coque de sonde affleure sous la cendre. Son transpondeur clignote encore, comme un dernier souffle.': [
+    'A probe hull breaks through the ash. Its transponder still blinks, like a last breath.',
+    'Uno scafo di sonda affiora sotto la cenere. Il trasponder lampeggia ancora, come un ultimo respiro.',
+    'Ein Sondenschiff ragt aus der Asche. Sein Transponder blinkt noch, wie ein letzter Atemzug.',
+    'Un casco de sonda asoma bajo la ceniza. Su transpondedor aún parpadea, como un último aliento.',
+  ],
+  'Fouiller la coque': ['Search the hull', 'Frugare lo scafo', 'Den Rumpf durchsuchen', 'Registrar el casco'],
+  '+35 ferrite · +12 R&amp;D': ['+35 ferrite · +12 R&amp;D', '+35 ferrite · +12 R&amp;S', '+35 Ferrit · +12 F&amp;E', '+35 ferrita · +12 I+D'],
+  'Écouter la balise': ['Listen to the beacon', 'Ascoltare la balise', 'Die Bake abhören', 'Escuchar la baliza'],
+  '+22 R&amp;D · entrée xéno': ['+22 R&amp;D · xeno entry', '+22 R&amp;S · voce xeno', '+22 F&amp;E · Xeno-Eintrag', '+22 I+D · entrada xeno'],
+  'Les panneaux cèdent. Sous la coque, un compartiment intact : du ferrite et des relevés encore lisibles.': [
+    'The panels give way. Beneath the hull, an intact compartment: ferrite and still-legible readings.',
+    'I pannelli cedono. Sotto lo scafo, un compartimento intatto: ferrite e letture ancora leggibili.',
+    'Die Platten geben nach. Unter dem Rumpf ein intakter Raum: Ferrit und noch lesbare Messungen.',
+    'Los paneles ceden. Bajo el casco, un compartimento intacto: ferrita y lecturas aún legibles.',
+  ],
+  'La balise répète une coordonnée qui n’existe pas sur vos cartes. Les chercheurs la consignent avec soin.': [
+    'The beacon repeats a coordinate that exists on none of your maps. The researchers record it carefully.',
+    'La balise ripete una coordinata che non esiste sulle vostre mappe. I ricercatori la annotano con cura.',
+    'Die Bake wiederholt eine Koordinate, die auf keiner eurer Karten existiert. Die Forscher notieren sie sorgfältig.',
+    'La baliza repite una coordenada que no existe en vuestros mapas. Los investigadores la anotan con cuidado.',
+  ],
+&nbsp;
+  'Monolithe de veille': ['Watcher monolith', 'Monolite di guardia', 'Wächter-Monolith', 'Monolito vigía'],
+  'Une lame de cristal haut comme trois colons. Sa surface change quand personne ne la regarde.': [
+    'A crystal blade as tall as three colonists. Its surface changes when no one is looking.',
+    'Una lama di cristallo alta come tre coloni. La sua superficie cambia quando nessuno guarda.',
+    'Eine Kristallklinge, so hoch wie drei Kolonisten. Ihre Oberfläche verändert sich, wenn niemand hinsieht.',
+    'Una hoja de cristal tan alta como tres colonos. Su superficie cambia cuando nadie mira.',
+  ],
+  'Lire les glyphes': ['Read the glyphs', 'Leggere i glifi', 'Die Glyphen lesen', 'Leer los glifos'],
+  '+28 R&amp;D · moral +3': ['+28 R&amp;D · morale +3', '+28 R&amp;S · morale +3', '+28 F&amp;E · Moral +3', '+28 I+D · moral +3'],
+  'Toucher la pierre': ['Touch the stone', 'Toccare la pietra', 'Den Stein berühren', 'Tocar la piedra'],
+  '+12 biomasse · moral −2': ['+12 biomass · morale −2', '+12 biomassa · morale −2', '+12 Biomasse · Moral −2', '+12 biomasa · moral −2'],
+  'Les glyphes se réorganisent en une phrase : « Vous êtes arrivés plus tôt que les autres. »': [
+    'The glyphs rearrange into a sentence: “You arrived earlier than the others.”',
+    'I glifi si riorganizzano in una frase: «Siete arrivati prima degli altri.»',
+    'Die Glyphen ordnen sich zu einem Satz: „Ihr seid früher angekommen als die anderen.“',
+    'Los glifos se reorganizan en una frase: «Llegasteis antes que los demás».',
+  ],
+  'La pierre est tiède. Pendant une seconde, chaque colon voit la même plaine sous deux lunes.': [
+    'The stone is warm. For a second, every colonist sees the same plain under two moons.',
+    'La pietra è tiepida. Per un secondo, ogni colono vede la stessa pianura sotto due lune.',
+    'Der Stein ist warm. Für eine Sekunde sieht jeder Kolonist dieselbe Ebene unter zwei Monden.',
+    'La piedra está tibia. Durante un segundo, cada colono ve la misma llanura bajo dos lunas.',
+  ],
+&nbsp;
+  'Geyser de méthane': ['Methane geyser', 'Geyser di metano', 'Methan-Geysir', 'Géiser de metano'],
+  'Une colonne de vapeur jaillit du glacier à intervalles réguliers. Le sol tremble avant chaque éruption.': [
+    'A column of steam bursts from the glacier at regular intervals. The ground trembles before every eruption.',
+    'Una colonna di vapore sgorga dal ghiacciaio a intervalli regolari. Il suolo trema prima di ogni eruzione.',
+    'Eine Dampfsäule schießt in regelmäßigen Abständen aus dem Gletscher. Der Boden bebt vor jedem Ausbruch.',
+    'Una columna de vapor brota del glaciar a intervalos regulares. El suelo tiembla antes de cada erupción.',
+  ],
+  'Capter la vapeur': ['Capture the steam', 'Catturare il vapore', 'Den Dampf auffangen', 'Capturar el vapor'],
+  '+30 eau · pas de risque': ['+30 water · no risk', '+30 acqua · nessun rischio', '+30 Wasser · kein Risiko', '+30 agua · sin riesgo'],
+  'Sonder la cheminée': ['Probe the vent', 'Sondare il camino', 'Den Schlot sondieren', 'Sondear la chimenea'],
+  '+18 cristal · moral −3': ['+18 crystal · morale −3', '+18 cristallo · morale −3', '+18 Kristall · Moral −3', '+18 cristal · moral −3'],
+  'Les condensateurs se remplissent. L’eau a un goût de pierre, mais elle est propre.': [
+    'The condensers fill. The water tastes of stone, but it is clean.',
+    'I condensatori si riempiono. L’acqua sa di pietra, ma è pulita.',
+    'Die Kondensatoren füllen sich. Das Wasser schmeckt nach Stein, ist aber sauber.',
+    'Los condensadores se llenan. El agua sabe a piedra, pero está limpia.',
+  ],
+  'Le forage ramène des éclats de cristal et une odeur qui donne mal à la tête à toute la colonie.': [
+    'The drill brings up crystal shards and a smell that gives the whole colony a headache.',
+    'La trivella riporta schegge di cristallo e un odore che fa venire mal di testa a tutta la colonia.',
+    'Der Bohrer bringt Kristallsplitter und einen Geruch hoch, der der ganzen Kolonie Kopfschmerzen macht.',
+    'La perforadora trae esquirlas de cristal y un olor que da dolor de cabeza a toda la colonia.',
+  ],
+&nbsp;
+  'Ruine des premiers colons': ['Ruins of the first colonists', 'Rovine dei primi coloni', 'Ruine der ersten Kolonisten', 'Ruinas de los primeros colonos'],
+  'Des murs trop droits pour être naturels. Quelqu’un a vécu ici avant vous, et n’est jamais reparti.': [
+    'Walls too straight to be natural. Someone lived here before you, and never left.',
+    'Muri troppo dritti per essere naturali. Qualcuno ha vissuto qui prima di voi, e non è mai ripartito.',
+    'Mauern zu gerade für die Natur. Jemand lebte hier vor euch und ist nie gegangen.',
+    'Muros demasiado rectos para ser naturales. Alguien vivió aquí antes que vosotros y nunca se fue.',
+  ],
+  'Descendre dans la citerne': ['Descend into the cistern', 'Scendere nella cisterna', 'In die Zisterne steigen', 'Bajar a la cisterna'],
+  '+25 ferrite · +18 R&amp;D': ['+25 ferrite · +18 R&amp;D', '+25 ferrite · +18 R&amp;S', '+25 Ferrit · +18 F&amp;E', '+25 ferrita · +18 I+D'],
+  'Honorer les noms': ['Honour the names', 'Onorare i nomi', 'Die Namen ehren', 'Honrar los nombres'],
+  'moral +12': ['morale +12', 'morale +12', 'Moral +12', 'moral +12'],
+  'La citerne contient des outils, un journal et assez de pièces pour réparer une nacelle.': [
+    'The cistern holds tools, a journal and enough parts to repair a shuttle.',
+    'La cisterna contiene attrezzi, un diario e abbastanza pezzi per riparare una navetta.',
+    'Die Zisterne enthält Werkzeug, ein Tagebuch und genug Teile, um ein Shuttle zu reparieren.',
+    'La cisterna contiene herramientas, un diario y piezas suficientes para reparar una lanzadera.',
+  ],
+  'Les noms sont gravés dans le basalte. La colonie ajoute le sien, puis remonte en silence.': [
+    'The names are carved into the basalt. The colony adds its own, then climbs back in silence.',
+    'I nomi sono incisi nel basalto. La colonia aggiunge il proprio, poi risale in silenzio.',
+    'Die Namen sind in den Basalt gemeißelt. Die Kolonie fügt ihren hinzu und steigt schweigend hinauf.',
+    'Los nombres están grabados en el basalto. La colonia añade el suyo y sube en silencio.',
+  ],
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-01T01:21:12.051Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
