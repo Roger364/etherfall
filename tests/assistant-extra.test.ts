@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { askAria, localAnswer, buildBrief, buildSystemPrompt, cleanReply, sanitizeHistory, greet } from '../src/game/assistant';
+import { askAria, localAnswer, buildBrief, buildSystemPrompt, cleanReply, sanitizeHistory, greet, resetChatCooldown } from '../src/game/assistant';
 import { normalizeTextSettings, applyProfile } from '../src/game/assistantConfig';
 import { startGame } from '../src/game/engine';
 import { setActiveLang, getLang } from '../src/game/i18n';
@@ -8,61 +8,55 @@ describe('assistant-extra', () => {
   beforeEach(() => {
     localStorage.clear();
     setActiveLang('fr');
+    resetChatCooldown();
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
   it('askAria success path', async () => {
     const s = startGame(42) as any;
-    const origFetch = globalThis.fetch;
-    globalThis.fetch = (async () => ({
+    vi.stubGlobal('fetch', (async () => ({
       ok: true,
       json: async () => ({ choices: [{ message: { content: 'Bonjour commandant.' } }] }),
-    })) as any;
+    })) as any);
     const res = await askAria([], s, 'fr', normalizeTextSettings({ enabled: true }));
     expect(res).toContain('Bonjour');
-    globalThis.fetch = origFetch;
   });
 
   it('askAria HTTP error', async () => {
     const s = startGame(42) as any;
-    const origFetch = globalThis.fetch;
-    globalThis.fetch = (async () => ({ ok: false, status: 500, json: async () => ({}) })) as any;
+    vi.stubGlobal('fetch', (async () => ({ ok: false, status: 500, json: async () => ({}) })) as any);
     let err = '';
     try { await askAria([], s, 'fr', normalizeTextSettings({ enabled: true })); }
     catch (e) { err = (e as Error).message; }
     expect(err).toBe('API 500');
-    globalThis.fetch = origFetch;
   });
 
   it('askAria empty reply', async () => {
     const s = startGame(42) as any;
-    const origFetch = globalThis.fetch;
-    globalThis.fetch = (async () => ({
+    vi.stubGlobal('fetch', (async () => ({
       ok: true,
       json: async () => ({ choices: [{ message: { content: '' } }] }),
-    })) as any;
+    })) as any);
     let err = '';
     try { await askAria([], s, 'fr', normalizeTextSettings({ enabled: true })); }
     catch (e) { err = (e as Error).message; }
     expect(err).toBe('Empty reply');
-    globalThis.fetch = origFetch;
   });
 
   it('askAria disabled throws before fetch', async () => {
     const s = startGame(42) as any;
     s.daily = 'daily-42';
-    const origFetch = globalThis.fetch;
     let calls = 0;
-    globalThis.fetch = (async () => { calls++; return { ok: true, json: async () => ({}) }; }) as any;
+    vi.stubGlobal('fetch', (async () => { calls++; return { ok: true, json: async () => ({}) }; }) as any);
     let err = '';
     try { await askAria([], s, 'fr', normalizeTextSettings({ enabled: true })); }
     catch (e) { err = (e as Error).message; }
     expect(err).toBe('AI disabled');
     expect(calls).toBe(0);
-    globalThis.fetch = origFetch;
   });
 
   it('askAria settings disabled', async () => {
@@ -78,7 +72,7 @@ describe('assistant-extra', () => {
     for (const lang of ['fr', 'en'] as any) {
       const p = buildSystemPrompt(normalizeTextSettings(null), s, lang);
       expect(p).toContain('Tu es ARIA');
-      expect(p).toContain('etat_de_colonie'.replace(/_/g, '_'));
+      expect(p).toContain('etat_de_colonie');
     }
   });
 
@@ -214,11 +208,12 @@ describe('assistant-extra', () => {
     expect(a).toBe(b);
   });
 
-  it('localAnswer maxWords truncation', () => {
+  it('localAnswer maxWords truncation respects clamp', () => {
     const s = startGame(42) as any;
-    const ans = localAnswer('analyse', s, normalizeTextSettings({ maxWords: 3 }));
-    const minWords = normalizeTextSettings({ maxWords: 1 }).maxWords;
-    expect(ans.split(/\s+/).length).toBeLessThanOrEqual(minWords + 1);
+    const settings = normalizeTextSettings({ maxWords: 3 });
+    expect(settings.maxWords).toBe(20); // clamped to minimum
+    const ans = localAnswer('analyse', s, settings);
+    expect(ans.split(/\s+/).length).toBeLessThanOrEqual(21);
   });
 
   it('buildBrief english', () => {
@@ -231,11 +226,10 @@ describe('assistant-extra', () => {
 
   it('askAria fallback sets cooldown', async () => {
     const s = startGame(42) as any;
-    const origFetch = globalThis.fetch;
-    globalThis.fetch = (async () => ({
+    vi.stubGlobal('fetch', (async () => ({
       ok: true,
       json: async () => ({ fallback: true }),
-    })) as any;
+    })) as any);
     let err = '';
     try { await askAria([], s, 'fr', normalizeTextSettings({ enabled: true })); }
     catch (e) { err = (e as Error).message; }
@@ -244,6 +238,5 @@ describe('assistant-extra', () => {
     try { await askAria([], s, 'fr', normalizeTextSettings({ enabled: true })); }
     catch (e) { err2 = (e as Error).message; }
     expect(err2).toBe('API fallback');
-    globalThis.fetch = origFetch;
   });
 });

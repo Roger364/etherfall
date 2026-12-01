@@ -19,6 +19,7 @@ export interface ChatMsg {
 const API_URL = '/api/chat';
 // After a refusal, wait out the configured window before trying the LLM again.
 let chatUnavailableUntil = 0;
+export function resetChatCooldown(): void { chatUnavailableUntil = 0; }
 
 /** Non-negotiable identity, lore and safety. Never derived from user settings. */
 const CORE = `Tu es ARIA, l'intelligence tactique embarquée de la colonie ÆTHERFALL sur Xylos-9.

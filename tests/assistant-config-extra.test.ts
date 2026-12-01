@@ -5,17 +5,23 @@ import { startGame } from '../src/game/engine';
 describe('assistant-config-extra', () => {
   it('loadTextSettings swallows storage errors', () => {
     const orig = localStorage.getItem;
-    (localStorage as any).getItem = () => { throw new Error('x'); };
-    const r = loadTextSettings();
-    expect(r).toBeDefined();
-    (localStorage as any).getItem = orig;
+    try {
+      (localStorage as any).getItem = () => { throw new Error('x'); };
+      const r = loadTextSettings();
+      expect(r).toBeDefined();
+    } finally {
+      (localStorage as any).getItem = orig;
+    }
   });
 
   it('saveTextSettings swallows storage errors', () => {
     const orig = localStorage.setItem;
-    (localStorage as any).setItem = () => { throw new Error('x'); };
-    expect(() => saveTextSettings({ enabled: true, tone: 'calme', detail: 'normal', maxWords: 60, language: 'fr', loreStrict: true, profile: 'standard' } as any)).not.toThrow();
-    (localStorage as any).setItem = orig;
+    try {
+      (localStorage as any).setItem = () => { throw new Error('x'); };
+      expect(() => saveTextSettings({ enabled: true, tone: 'calme', detail: 'normal', maxWords: 60, language: 'fr', loreStrict: true, profile: 'standard' } as any)).not.toThrow();
+    } finally {
+      (localStorage as any).setItem = orig;
+    }
   });
 
   it('effectiveTextSettings daily disables', () => {
