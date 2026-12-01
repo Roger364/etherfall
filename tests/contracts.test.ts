@@ -227,6 +227,18 @@ describe('contracts', () => {
     expect(makeOffers(s2).length).toBe(2);
   });
 
+  it('clientFor xeno branch', () => {
+    const s = startGame(42) as GameState;
+    s.doctrine = 'xeno';
+    s.daily = null;
+    let seen = false;
+    for (let i = 0; i < 200 && !seen; i++) {
+      s.seed = i;
+      const offers = makeOffers(s);
+      if (offers.some((o) => o.client === 'xeno')) seen = true;
+    }
+    expect(seen).toBe(true);
+  });
   it('build contract target uses countBuilding', () => {
     const s = startGame(42) as GameState;
     s.daily = null;
