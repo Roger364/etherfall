@@ -58,19 +58,19 @@ describe('engine-extra', () => {
   it('place returns state unchanged for invalid key', () => {
     const s = state();
     const r = reducer(s, { type: 'place', key: '999,999' });
-    expect(r).toBeDefined();
+    expect(r).toBe(s);
   });
 
   it('demolish invalid key', () => {
     const s = state();
     const r = reducer(s, { type: 'demolish', key: '999,999' });
-    expect(r).toBeDefined();
+    expect(r).toBe(s);
   });
 
   it('upgrade invalid key', () => {
     const s = state();
     const r = reducer(s, { type: 'upgrade', key: '999,999' });
-    expect(r).toBeDefined();
+    expect(r).toBe(s);
   });
 
   it('upgrade maxed building does nothing', () => {
