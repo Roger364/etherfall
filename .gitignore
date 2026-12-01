@@ -33,3 +33,4 @@ tests/audits/
 .kilo/.mask-count
 coverage/
 coverage/
+a11y-report.json
