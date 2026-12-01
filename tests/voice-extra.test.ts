@@ -67,8 +67,6 @@ describe('voice-extra', () => {
     tagged.set([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 5]);
     tagged.set([9, 8, 7, 6, 5], 10);
     tagged.set(secondFrame, 15);
-    const merged = new Uint8Array(mergeMp3([firstFrame.buffer, tagged.buffer]).arrayBuffer() as any);
-    // compare via blob
     const b = mergeMp3([firstFrame.buffer, tagged.buffer]);
     expect(b.size).toBe(firstFrame.length + secondFrame.length);
   });

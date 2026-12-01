@@ -105,8 +105,6 @@ describe('engine-extra', () => {
 
   it('event-choice', () => {
     const s = state();
-    // trigger an event by setting state.event
-    const ev = (window as any).__ev;
     // set event to first event id
     (s as any).event = { id: 'dust' };
     const r = reducer(s, { type: 'event-choice', index: 0 });
