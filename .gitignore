@@ -31,3 +31,4 @@ evidence/voice-ab/
 HANDOFF.md
 tests/audits/
 .kilo/.mask-count
+coverage/
