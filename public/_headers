@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://mowdep-kokoro-french.hf.space https://pendrokar-kokoro-tts.hf.space https://leonelhs-kokoro-tts-italian.hf.space https://leonelhs-kokoro-tts-spanish.hf.space; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://mowdep-kokoro-french.hf.space https://pendrokar-kokoro-tts.hf.space https://leonelhs-kokoro-tts-italian.hf.space https://leonelhs-kokoro-tts-spanish.hf.space; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), camera=(), payment=(), microphone=()
