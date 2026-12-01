@@ -35,9 +35,9 @@ describe('components-basic', () => {
     expect(select.querySelectorAll('option').length).toBeGreaterThan(0);
   });
 
-  it('LangSwitch compact', () => {
-    render(<LangProvider><LangSwitch compact /></LangProvider>);
-    expect(screen.getByRole('combobox')).not.toBeNull();
+  it('LangSwitch shows LANG label', () => {
+    render(<LangProvider><LangSwitch /></LangProvider>);
+    expect(screen.getByText('LANG')).not.toBeNull();
   });
 
   it('Toasts renders empty initially', () => {

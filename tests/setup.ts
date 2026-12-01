@@ -28,7 +28,6 @@ class MockAudioContext {
 }
 Object.defineProperty(globalThis, 'AudioContext', { value: MockAudioContext });
 
-// Mock window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({
@@ -42,3 +41,31 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 });
+
+// Mock scroll helpers for jsdom
+if (typeof Element.prototype.scrollTo !== 'function') Element.prototype.scrollTo = function () {};
+if (typeof Element.prototype.scrollIntoView !== 'function') Element.prototype.scrollIntoView = function () {};
+Object.defineProperty(window, 'scrollTo', { value: () => {}, writable: true });
+const mockCtx2d = {
+  setTransform: () => {}, clearRect: () => {}, save: () => {}, restore: () => {},
+  translate: () => {}, rotate: () => {}, scale: () => {},
+  beginPath: () => {}, moveTo: () => {}, lineTo: () => {}, closePath: () => {},
+  fill: () => {}, stroke: () => {}, fillRect: () => {}, strokeRect: () => {},
+  arc: () => {}, ellipse: () => {}, rect: () => {},
+  fillText: () => {}, strokeText: () => {}, measureText: () => ({ width: 0 }),
+  drawImage: () => {}, createLinearGradient: () => ({ addColorStop: () => {} }),
+  createRadialGradient: () => ({ addColorStop: () => {} }),
+  getImageData: () => ({ data: new Uint8ClampedArray(0) }),
+  putImageData: () => {}, createPattern: () => null, createImageData: () => ({}),
+  globalAlpha: 1, globalCompositeOperation: 'source-over',
+  fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left',
+  textBaseline: 'alphabetic', shadowBlur: 0, shadowColor: '', shadowOffsetX: 0, shadowOffsetY: 0,
+  canvas: { width: 0, height: 0 },
+};
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = function () { return mockCtx2d as any; };
+}
+if (typeof window !== 'undefined' && !window.requestAnimationFrame) {
+  window.requestAnimationFrame = (cb: any) => { setTimeout(() => cb(performance.now()), 0); return 0; };
+  window.cancelAnimationFrame = () => {};
+}
