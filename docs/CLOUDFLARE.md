@@ -99,7 +99,7 @@ sha256sum dist/assets/index-wX9BIERl.js
 # b8158971465ca55d146a3bee180ffb09a4f5cf5dd5c0eefb80a67acf65c1c280
 ```
 
-`bun run test` exécute les 292 tests Vitest, dont `tests/worker-chat.test.ts` (chaîne de chat). Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
+`bun run test` exécute les 295 tests Vitest, dont `tests/worker-chat.test.ts` (chaîne de chat). Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
 
 ## 4. Déploiement
 
@@ -204,7 +204,7 @@ VOICE_PROOF_BASE="$HOST" bun run prove:browser
 
 Elles nécessitent `ffprobe` et Playwright/Chromium sur la machine Hermès. `prove:asr` est optionnel et plus lourd (Python, Whisper, ffmpeg).
 
-Dernier déploiement vérifié (2026-12-08) : version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`, bindings `AI` + `ASSETS`. Version précédente : `f39a492b-c8ee-4b47-9894-3e5a472f27b9`. Le chat a répondu `200` avec `X-Chat-Provider: workers-ai` en 1,0–1,5 s ; `/api/ai-config` a répondu `200 application/json`. Les preuves `prove:voice` / `prove:browser` n'ont pas encore été rejouées sur ce hostname.
+Dernier déploiement de code vérifié (2026-12-08) : version `ef99bb7a-0ca3-4e05-ab80-13e801ede5f2`, commit `9df0448`, bindings `AI` + `ASSETS`. La version active après le drill est `dc020bb5-54ae-41ff-9099-2380590e39f6` (même code, sans secret). Le chat répond `200` avec `X-Chat-Provider: workers-ai` par défaut ; BlockRun a été forcé depuis l'egress Cloudflare le 2026-12-08 (`200`, `X-Chat-Provider: blockrun`) puis le secret a été supprimé. Preuve, commandes et contrôles : [`AI-TEXT.md`](AI-TEXT.md) §10. `/api/ai-config` répond `200 application/json`. Les preuves `prove:voice` / `prove:browser` n'ont pas encore été rejouées sur ce hostname.
 
 ## 7. DNS, TLS et cache
 
@@ -239,10 +239,10 @@ bunx wrangler rollback <version-id>
 
 `wrangler rollback` attend un **version-id** (pas un deployment-id). Le custom domain reste attaché au Worker ; le rollback ne change que la version servie. En cas de doute, redéployer l'archive/build précédent et vérifier le hash servi. Ne pas supprimer le Worker pour « annuler » : cela retirerait aussi le custom domain et le secret.
 
-Dernier déploiement connu : `14a47432-5f79-410b-a4b8-b10b978888ef` (2026-12-08, commit `c5c0095`) ; cible de rollback : `f39a492b-c8ee-4b47-9894-3e5a472f27b9`.
+Dernier déploiement de code : `ef99bb7a-0ca3-4e05-ab80-13e801ede5f2` (2026-12-08, commit `9df0448`) ; version active après le drill : `dc020bb5-54ae-41ff-9099-2380590e39f6` (même code, sans secret). Cible de rollback code : `ef99bb7a-0ca3-4e05-ab80-13e801ede5f2`.
 
 ```bash
-bunx wrangler rollback f39a492b-c8ee-4b47-9894-3e5a472f27b9
+bunx wrangler rollback ef99bb7a-0ca3-4e05-ab80-13e801ede5f2
 ```
 
 ## 10. Décisions prises
