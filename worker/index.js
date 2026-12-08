@@ -1509,6 +1509,21 @@ async function runChatProvider(provider, payload, env, timeoutMs) {
   return blockrunChat(payload, timeoutMs);
 }
 
+function activeChatProviders(env) {
+  // Reversible incident drill: a comma-separated deny-list, unset in normal
+  // operation. Unknown ids are ignored; disabling every provider falls back to
+  // the default chain so a typo cannot take chat down.
+  const raw = typeof env?.CHAT_DISABLED_PROVIDERS === 'string' ? env.CHAT_DISABLED_PROVIDERS : '';
+  const disabled = new Set(
+    raw
+      .split(',')
+      .map((id) => id.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  const active = CHAT_PROVIDERS.filter((provider) => !disabled.has(provider.id));
+  return active.length ? active : CHAT_PROVIDERS;
+}
+
 function chatCompletionResponse(result, provider, payload) {
   return new Response(
     JSON.stringify({
@@ -1600,7 +1615,7 @@ async function chat(request, env) {
   const deadline = Date.now() + CHAT_DEADLINE_MS;
   const failures = [];
 
-  for (const provider of CHAT_PROVIDERS) {
+  for (const provider of activeChatProviders(env)) {
     const budget = Math.min(provider.timeoutMs, deadline - Date.now());
     if (budget < 1500) {
       failures.push(`${provider.id}: deadline exhausted`);
