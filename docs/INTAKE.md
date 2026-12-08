@@ -31,10 +31,10 @@ Si la zone n'est pas dans le compte Cloudflare Bisse, l'indiquer : le déploieme
 | Build | `bun install --frozen-lockfile && bun run build` |
 | Assets | `dist/`, binding `ASSETS`, SPA fallback |
 | Custom domain | `custom_domain: true` dans `wrangler.jsonc` |
-| Secret | `POLLINATIONS_TOKEN` optionnel ; pas de clé TTS |
+| Secret | `POLLINATIONS_TOKEN` optionnel ; Workers AI (binding `AI`) et BlockRun sans clé ; pas de clé TTS |
 | Sauvegardes | Nouvelle origine ; pas de migration des parties Freebuff |
 | CSP | À confirmer ; autoriser Google Fonts et, si Kokoro direct reste actif, `mowdep-kokoro-french.hf.space` |
-| Chat LLM | Optionnel ; fallback local si Pollinations indisponible |
+| Chat LLM | Optionnel ; chaîne Pollinations → Workers AI → BlockRun, réponse locale si les trois échouent |
 
 ## 3. Contexte utile (non bloquant)
 

@@ -36,24 +36,33 @@ class MockAudioContext {
 }
 Object.defineProperty(globalThis, 'AudioContext', { value: MockAudioContext });
 
-Object.defineProperty(window, 'matchMedia', {
-  writable: true,
-  value: vi.fn().mockImplementation((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-});
+// The Worker chain test runs in the node environment, where window and Element
+// do not exist; keep the jsdom-only helpers behind guards so the shared setup
+// works for both environments.
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
 
 // Mock scroll helpers for jsdom
-if (typeof Element.prototype.scrollTo !== 'function') Element.prototype.scrollTo = function () {};
-if (typeof Element.prototype.scrollIntoView !== 'function') Element.prototype.scrollIntoView = function () {};
-Object.defineProperty(window, 'scrollTo', { value: () => {}, writable: true });
+if (typeof Element !== 'undefined') {
+  if (typeof Element.prototype.scrollTo !== 'function') Element.prototype.scrollTo = function () {};
+  if (typeof Element.prototype.scrollIntoView !== 'function') Element.prototype.scrollIntoView = function () {};
+}
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'scrollTo', { value: () => {}, writable: true });
+}
 function makeMockCtx2d() {
   return {
     setTransform: () => {}, clearRect: () => {}, save: () => {}, restore: () => {},
