@@ -7,14 +7,15 @@ Thanks for your interest. ÆTHERFALL is a strategy and base-building (xenno-arch
 1. Fork and clone the repo.
 2. Install [Bun](https://bun.sh).
 3. `bun install && bun run dev`.
-4. Run checks before committing: `bun run check:i18n && bunx tsc --noEmit && bun run test:engine && bun run test:voice && bun run build`.
+4. Run checks before committing: `bun run test && bun run test:engine && bun run test:voice && bun run check:i18n && bunx tsc --noEmit && bun run build`.
 
 ## Pull requests
 
 - Open an issue first for large changes.
 - Keep PRs focused and small.
 - Include tests for new engine logic (add them in `scripts/test-engine.ts`).
-- Update i18n strings in both `en` and `fr` when adding UI text.
+- For the AI chat chain, add cases to `tests/worker-chat.test.ts` (provider fallthrough, timeouts, same-origin guard).
+- Update i18n strings in all five locales (`fr`, `en`, `it`, `de`, `es`) when adding UI text; `bun run check:i18n` enforces parity.
 
 ## Code style
 

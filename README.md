@@ -4,14 +4,26 @@
 
 Strategy and base-building game on the hostile exoplanet Xylos-9: expand your colony, master energy, uncover the secret of the signal. Part of Bisse Studio.
 
+**Play: [etherfall.bissestudio.ch](https://etherfall.bissestudio.ch)**
+
 ## About
 
-ÆTHERFALL is a xenno-architectural strategy game: build the first human colony on Xylos-9, manage resources and energy, and decode an alien signal. Runs entirely in the browser; deployable to Cloudflare Workers.
+ÆTHERFALL is a xenno-architectural strategy game: build the first human colony on Xylos-9, manage resources and energy, and decode an alien signal. Runs entirely in the browser; deployed to Cloudflare Workers.
+
+## AI assistant (ARIA)
+
+ARIA is the in-game guide. Its replies come from the same-origin `/api/chat` route, which tries three free providers in order:
+
+1. **Pollinations** — anonymous tier; the optional `POLLINATIONS_TOKEN` secret raises its limits.
+2. **Workers AI** — the `AI` binding declared in `wrangler.jsonc` (10,000 Neurons/day on the Free plan, no key).
+3. **BlockRun** — free models, no key.
+
+The first non-empty answer wins. If all three fail, the game answers locally and retries later. The chain is bounded to 19 s and covered by `tests/worker-chat.test.ts`; details are in [`docs/AI-TEXT.md`](docs/AI-TEXT.md).
 
 ## Stack
 
-- Vite, TypeScript, React
-- Cloudflare Workers (wrangler)
+- Vite, TypeScript, React 18
+- Cloudflare Workers (Wrangler), bindings `ASSETS` and `AI`
 - Package name: `aetherfall` (see `package.json`)
 
 ## Development
@@ -23,7 +35,10 @@ bun install
 bun run dev          # http://localhost:5173
 bun run build        # tsc --noEmit && vite build
 bun run preview      # preview the production build
+bun run test         # 292 Vitest tests
 bun run test:engine  # engine tests
+bun run test:assistant
+bun run test:voice
 bun run check:i18n   # i18n consistency
 ```
 
@@ -31,8 +46,10 @@ Deploy (Cloudflare Workers):
 
 ```bash
 bun run build
-npx wrangler deploy
+bunx wrangler deploy
 ```
+
+The Worker is `etherfall`; `wrangler.jsonc` attaches the custom domain `etherfall.bissestudio.ch` and the `AI` binding. Deployment, verification and rollback are documented in [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
 
 ## License
 

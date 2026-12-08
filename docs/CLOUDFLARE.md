@@ -1,16 +1,16 @@
 # Etherfall — déploiement Cloudflare
 
-Ce document décrit le chemin **recommandé** : un Worker dédié `etherfall`, le build Vite dans `dist/`, et un custom domain sur la zone Bisse. Il ne crée rien : toutes les commandes ci-dessous sont à exécuter par Hermès après confirmation du hostname.
+Ce document décrit le déploiement **en place** : un Worker dédié `etherfall`, le build Vite dans `dist/`, et le custom domain `etherfall.bissestudio.ch` sur la zone `bissestudio.ch`. Les commandes servent au redéploiement, à la vérification et au rollback.
 
 ## 1. Prérequis
 
-- Un compte Cloudflare avec accès à la **zone** qui contient le sous-domaine.
-- Le sous-domaine exact, par exemple `etherfall.bissestudio.ch` (à confirmer dans `INTAKE.md`).
+- Un compte Cloudflare avec accès à la **zone** `bissestudio.ch`.
+- Le sous-domaine confirmé : `etherfall.bissestudio.ch` (voir `INTAKE.md`).
 - Un token API Cloudflare avec les droits Workers (ou `wrangler login` en interactif).
 - Bun + Wrangler 4.x, ou Node 20+ avec `npx wrangler`.
 - Le build `dist/` produit localement.
 
-Le sous-domaine doit appartenir à une zone **active dans le même compte Cloudflare** pour utiliser `custom_domain: true`. Si la zone est chez un autre registrar ou un autre compte, il faut soit la déplacer, soit utiliser un `workers.dev` provisoire, soit passer par une configuration DNS différente validée par Bisse.
+Le custom domain est actif : la zone `bissestudio.ch` est dans le compte Cloudflare Bisse et le Worker `etherfall` sert ce hostname. Si la zone change de compte, il faut soit la déplacer, soit utiliser un `workers.dev` provisoire, soit passer par une configuration DNS différente validée par Bisse.
 
 ## 2. Configuration Wrangler
 
@@ -18,28 +18,20 @@ Le fichier livré est :
 
 ```jsonc
 {
-  "name": "aetherfall",
-  "compatibility_date": "2025-09-01",
-  "main": "worker/index.js",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
-  }
-}
-```
-
-Pour Bisse, remplacer `name` par un nom non conflictuel (`etherfall` ou `etherfall-bisse`) et ajouter la route du custom domain **après confirmation** :
-
-```jsonc
-{
   "name": "etherfall",
   "compatibility_date": "2025-09-01",
   "main": "worker/index.js",
+  "ai": {
+    "binding": "AI"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
   },
   "routes": [
     {
@@ -52,15 +44,19 @@ Pour Bisse, remplacer `name` par un nom non conflictuel (`etherfall` ou `etherfa
 
 Points importants :
 
+- Le binding `AI` est **indispensable** à la chaîne ARIA (`Pollinations → Workers AI → BlockRun`) : sans lui, le Worker saute Workers AI et perd le seul fournisseur qui ne dépend pas de l'IP de sortie. Ne pas le retirer lors d'un redéploiement.
 - `main` et `assets.directory` sont relatifs au fichier de config. Si le projet est dans un sous-dossier du monorepo, lancer Wrangler depuis ce dossier ou adapter les chemins.
 - `custom_domain: true` demande à Cloudflare de créer le DNS et le certificat du hostname. Le hostname ne doit pas déjà être attaché à un autre Worker/Pages.
 - Ne pas mettre de `route` avec un pattern `*` qui capturerait tout le domaine ; garder un hostname dédié.
+- `observability` est activé à 100 % (`head_sampling_rate: 1`) pour garder les traces du chat et des TTS.
 - Aucun binding KV/D1/R2/DO/queue n'est nécessaire.
 - Aucun `nodejs_compat` n'est nécessaire : le Worker utilise les APIs Web standard.
 
-### Alternative dashboard
+### Alternative dashboard (non utilisée)
 
-Si Bisse préfère ne pas mettre la route dans le dépôt :
+La route est déjà dans `wrangler.jsonc`. Cette procédure ne sert qu'en cas de migration vers une configuration sans `routes` dans le dépôt.
+
+> **Attention** : sur le Worker en production, retirer `routes` puis déployer détache le custom domain. Ne l'appliquer qu'à un premier déploiement ou après accord explicite.
 
 1. Déployer le Worker sans `routes`.
 2. Workers & Pages → le Worker → **Settings → Domains & Routes → Add custom domain**.
@@ -75,6 +71,7 @@ Depuis le dossier de l'application :
 
 ```bash
 bun install --frozen-lockfile
+bun run test
 bun run test:voice
 bun run test:engine
 bun run test:assistant
@@ -90,6 +87,8 @@ dist/index.html
 dist/assets/react-BdZgHC1P.js
 dist/assets/index-wX9BIERl.js
 dist/assets/style-B8HIwzB2.css
+dist/fonts/fonts.css
+dist/fonts/*.woff2
 dist/aria/*.jpg
 ```
 
@@ -100,7 +99,7 @@ sha256sum dist/assets/index-wX9BIERl.js
 # b8158971465ca55d146a3bee180ffb09a4f5cf5dd5c0eefb80a67acf65c1c280
 ```
 
-Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
+`bun run test` exécute les 292 tests Vitest, dont `tests/worker-chat.test.ts` (chaîne de chat). Si le hash diffère sans modification de source, vérifier la version de Vite/Bun et le contenu de `dist/` avant de déployer. Ne pas déployer un `dist/` provenant d'un autre build que celui testé.
 
 ## 4. Déploiement
 
@@ -108,10 +107,10 @@ Si le hash diffère sans modification de source, vérifier la version de Vite/Bu
 
 ```bash
 bunx wrangler login
-bunx wrangler deploy
+bunx wrangler deploy --message "release: $(git rev-parse --short HEAD)"
 ```
 
-Wrangler affiche l'URL `*.workers.dev`, le nom du Worker et le custom domain s'il est configuré.
+Wrangler affiche l'URL `*.workers.dev`, le nom du Worker et le custom domain s'il est configuré. `--message` inscrit le SHA dans les métadonnées du déploiement ; le déploiement du 2026-12-08 n'en avait pas, la correspondance version → commit est dans la PR #2.
 
 ### 4.2 En CI
 
@@ -175,7 +174,7 @@ curl -fsS -D - -X POST http://127.0.0.1:8787/api/chat \
 ## 6. Vérification après déploiement
 
 ```bash
-HOST=https://etherfall.bissestudio.ch   # remplacer par le hostname confirmé
+HOST=https://etherfall.bissestudio.ch
 
 curl -fsSI "$HOST/"
 curl -fsS  "$HOST/api/voice-config" | jq .
@@ -204,6 +203,8 @@ VOICE_PROOF_BASE="$HOST" bun run prove:browser
 ```
 
 Elles nécessitent `ffprobe` et Playwright/Chromium sur la machine Hermès. `prove:asr` est optionnel et plus lourd (Python, Whisper, ffmpeg).
+
+Dernier déploiement vérifié (2026-12-08) : version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`, bindings `AI` + `ASSETS`. Version précédente : `f39a492b-c8ee-4b47-9894-3e5a472f27b9`. Le chat a répondu `200` avec `X-Chat-Provider: workers-ai` en 1,0–1,5 s ; `/api/ai-config` a répondu `200 application/json`. Les preuves `prove:voice` / `prove:browser` n'ont pas encore été rejouées sur ce hostname.
 
 ## 7. DNS, TLS et cache
 
@@ -238,15 +239,19 @@ bunx wrangler rollback <version-id>
 
 `wrangler rollback` attend un **version-id** (pas un deployment-id). Le custom domain reste attaché au Worker ; le rollback ne change que la version servie. En cas de doute, redéployer l'archive/build précédent et vérifier le hash servi. Ne pas supprimer le Worker pour « annuler » : cela retirerait aussi le custom domain et le secret.
 
-## 10. Ce qui reste à décider
+Dernier déploiement connu : `14a47432-5f79-410b-a4b8-b10b978888ef` (2026-12-08, commit `c5c0095`) ; cible de rollback : `f39a492b-c8ee-4b47-9894-3e5a472f27b9`.
 
-- Le **hostname exact** (`etherfall.bissestudio.ch` ? autre ?).
-- La **zone** qui le contient et le compte Cloudflare cible.
-- Le **nom du Worker** (`etherfall`, `etherfall-bisse`, autre) pour éviter un conflit.
-- L'emplacement du dépôt/CI et le gestionnaire de paquets (Bun recommandé, lockfile fourni).
-- La politique CSP de Bisse, notamment :
-  - `fonts.googleapis.com` / `fonts.gstatic.com` pour les polices ;
-  - `mowdep-kokoro-french.hf.space` si l'option Kokoro directe reste activée ;
-  - sinon, désactiver l'option directe ou la proxifier par le Worker.
+```bash
+bunx wrangler rollback f39a492b-c8ee-4b47-9894-3e5a472f27b9
+```
 
-Répondre dans `INTAKE.md` ; c'est la seule dépendance externe du paquet.
+## 10. Décisions prises
+
+- **Hostname** : `etherfall.bissestudio.ch`, zone `bissestudio.ch`, custom domain actif.
+- **Worker** : `etherfall`.
+- **Dépôt / CI** : `Roger364/etherfall`, GitHub Actions (`.github/workflows/ci.yml`), Bun avec `bun.lock`.
+- **CSP** : définie dans la balise `meta` de `index.html` — `default-src 'self'`, `script-src 'self'`, `font-src 'self'` (polices auto-hébergées dans `public/fonts/`), `connect-src 'self'` plus les quatre Spaces Kokoro (`mowdep-kokoro-french`, `pendrokar-kokoro-tts`, `leonelhs-kokoro-tts-italian`, `leonelhs-kokoro-tts-spanish`). Aucune origine Google Fonts.
+- **Chat** : activé ; chaîne Pollinations → Workers AI → BlockRun, sans clé obligatoire.
+- **Sauvegardes** : `localStorage` par origine ; pas de migration depuis Freebuff.
+
+Reste optionnel : la règle de rate limiting distribuée et les alertes de `AI-TEXT.md` §9, à appliquer dans le dashboard Cloudflare avec l'accord de Ro.

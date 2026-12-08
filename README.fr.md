@@ -4,14 +4,26 @@
 
 Jeu de stratégie et de construction de base sur l'exoplanète hostile Xylos-9 : étendez votre colonie, maîtrisez l'énergie, percez le secret du signal. Fait partie de Bisse Studio.
 
+**Jouer : [etherfall.bissestudio.ch](https://etherfall.bissestudio.ch)**
+
 ## À propos
 
-ÆTHERFALL est un jeu de stratégie xéno-architectural : construisez la première colonie humaine sur Xylos-9, gérez ressources et énergie, décodez un signal alien. Fonctionne entièrement dans le navigateur ; déployable sur Cloudflare Workers.
+ÆTHERFALL est un jeu de stratégie xéno-architectural : construisez la première colonie humaine sur Xylos-9, gérez ressources et énergie, décodez un signal alien. Fonctionne entièrement dans le navigateur ; déployé sur Cloudflare Workers.
+
+## Assistante IA (ARIA)
+
+ARIA est la guide du jeu. Ses réponses passent par la route same-origin `/api/chat`, qui essaie trois fournisseurs gratuits dans l'ordre :
+
+1. **Pollinations** — tier anonyme ; le secret optionnel `POLLINATIONS_TOKEN` relève ses limites.
+2. **Workers AI** — binding `AI` déclaré dans `wrangler.jsonc` (10 000 Neurons/jour sur le plan Free, aucune clé).
+3. **BlockRun** — modèles gratuits, sans clé.
+
+La première réponse non vide gagne. Si les trois échouent, le jeu répond localement et retente plus tard. La chaîne est bornée à 19 s et couverte par `tests/worker-chat.test.ts` ; le détail est dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md).
 
 ## Stack
 
-- Vite, TypeScript, React
-- Cloudflare Workers (wrangler)
+- Vite, TypeScript, React 18
+- Cloudflare Workers (Wrangler), bindings `ASSETS` et `AI`
 - Nom du package : `aetherfall` (voir `package.json`)
 
 ## Développement
@@ -23,7 +35,10 @@ bun install
 bun run dev          # http://localhost:5173
 bun run build        # tsc --noEmit && vite build
 bun run preview      # prévisualiser le build de production
+bun run test         # 292 tests Vitest
 bun run test:engine  # tests du moteur
+bun run test:assistant
+bun run test:voice
 bun run check:i18n   # cohérence i18n
 ```
 
@@ -31,8 +46,10 @@ Déploiement (Cloudflare Workers) :
 
 ```bash
 bun run build
-npx wrangler deploy
+bunx wrangler deploy
 ```
+
+Le Worker est `etherfall` ; `wrangler.jsonc` attache le custom domain `etherfall.bissestudio.ch` et le binding `AI`. Déploiement, vérification et rollback sont documentés dans [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
 
 ## Licence
 

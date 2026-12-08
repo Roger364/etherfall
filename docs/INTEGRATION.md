@@ -6,19 +6,21 @@
 | Destinataire | Hermès / Bisse Studio |
 | Date | 2026-11-29T02:15:00+01:00 |
 | Objet | Reprendre le jeu complet **ÆTHERFALL** et le publier sur un sous-domaine Cloudflare |
-| État Freebuff | Paquet source + preuves prêt ; **aucune source Hermès/Bisse modifiée ; aucun déploiement Cloudflare effectué** |
-| Bloqueur | Le **hostname exact** et la **zone Cloudflare** restent à confirmer (voir `INTAKE.md`) |
+| État Freebuff | Paquet source + preuves livré le 2026-11-29 ; **aucune source Hermès/Bisse modifiée ; aucun déploiement Cloudflare à cette date** |
+| Bloqueur | **Résolu le 2026-12-08** : déployé sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version `14a47432…`, commit `c5c0095`) |
+
+> **Mise à jour 2026-12-08** — Le hostname est confirmé et le jeu est en ligne. La chaîne ARIA est Pollinations → Workers AI → BlockRun. Les preuves de voix n'ont pas encore été rejouées sur ce hostname ; voir §8.5.
 
 ## 1. Résultat attendu
 
-À la fin, `https://<sous-domaine>` doit servir le jeu complet, avec :
+Le site `https://etherfall.bissestudio.ch` sert le jeu complet, avec :
 
 - l'interface React/Vite et tous les assets sous `/` ;
 - le Worker same-origin qui sert `/api/tts`, `/api/chat` et `/api/voice-config` ;
 - le fallback SPA vers `index.html` ;
 - la voix française par défaut **Denise** (`fr-FR-DeniseNeural`), sans clé ;
 - le build servi identique au build produit localement ;
-- les preuves de voix rejouées sur le nouveau hostname, pas seulement sur l'ancien Freebuff Sites.
+- les preuves de voix à rejouer sur ce hostname (pas encore faites ; voir §8.5).
 
 Le jeu est une application statique + un Worker. Il n'y a **ni base de données, ni compte, ni authentification, ni état serveur**. Les sauvegardes sont dans le `localStorage` du navigateur.
 
@@ -68,13 +70,13 @@ Le Worker ne fait aucun CORS : les APIs sont prévues pour être appelées **sam
 
 ## 4. Intégration recommandée
 
-### Option A — sous-domaine dédié, Worker dédié (recommandée)
+### Option A — sous-domaine dédié, Worker dédié (retenue et réalisée)
 
-1. Créer un dossier d'application, par exemple `apps/etherfall` ou un dépôt dédié.
+1. Dépôt dédié `Roger364/etherfall` (Bun, `bun.lock`).
 2. Extraire l'archive dedans.
 3. Garder le Worker et les assets ensemble : le Worker doit être déployé avec le dossier `dist` courant.
 4. Choisir un nom de Worker non conflictuel (`etherfall` ou `etherfall-bisse`).
-5. Ajouter le custom domain dans `wrangler.jsonc` (ou via le dashboard) après confirmation du hostname.
+5. Custom domain dans `wrangler.jsonc` : `etherfall.bissestudio.ch` (fait).
 6. Déployer. Le sous-domaine pointe directement sur ce Worker ; aucune autre application n'est touchée.
 
 ### Option B — monorepo Bisse existant
@@ -99,6 +101,7 @@ Prérequis : Bun (le dépôt a été construit avec Bun 1.4.x), Node 20+ pour Vi
 
 ```bash
 bun install --frozen-lockfile
+bun run test
 bun run test:voice
 bun run test:engine
 bun run test:assistant
@@ -114,6 +117,8 @@ dist/index.html                   2.67 kB
 dist/assets/style-B8HIwzB2.css   76.93 kB
 dist/assets/react-BdZgHC1P.js   141.61 kB
 dist/assets/index-wX9BIERl.js   394.94 kB
+dist/fonts/fonts.css
+dist/fonts/*.woff2
 ```
 
 Empreintes du build de référence :
@@ -124,7 +129,7 @@ b8158971465ca55d146a3bee180ffb09a4f5cf5dd5c0eefb80a67acf65c1c280  dist/assets/in
 f5d220247844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8  dist/assets/style-B8HIwzB2.css
 ```
 
-Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 465,46 kB (151,96 kB gzip).
+`bun run test` exécute 292 tests Vitest, dont `tests/worker-chat.test.ts`. Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 394,94 kB (151,96 kB gzip).
 
 ### Développement local
 
@@ -143,7 +148,7 @@ bunx wrangler deploy
 ```
 
 - Config : `wrangler.jsonc` (`main: worker/index.js`, assets `./dist`, binding `ASSETS`, SPA fallback).
-- Custom domain : `etherfall.<zone>` (nom exact à confirmer) via `routes` + `custom_domain: true`, ou via Workers → Custom Domains dans le dashboard.
+- Custom domain : `etherfall.bissestudio.ch` via `routes` + `custom_domain: true` (actif).
 - Secret optionnel : `bunx wrangler secret put POLLINATIONS_TOKEN` (jamais dans le client, jamais dans le dépôt).
 - Binding `AI` (Workers AI) déclaré dans `wrangler.jsonc` ; 10 000 Neurons/jour inclus dans le plan Free, aucune clé.
 - Aucun KV, D1, R2, Durable Object, cron ou queue n'est nécessaire.
@@ -162,9 +167,10 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 
 ## 8. Recette d'acceptation
 
-### 8.1 Build et tests locaux
+### 8.1 Build et tests locaux (recette à exécuter)
 
 - [ ] `bun install --frozen-lockfile` réussit sans modifier le lockfile.
+- [ ] `bun run test` → exit 0 (292 tests).
 - [ ] `bun run test:voice` → exit 0.
 - [ ] `bun run test:engine` → exit 0.
 - [ ] `bun run test:assistant` → exit 0.
@@ -176,7 +182,7 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 ### 8.2 Smoke test sur le sous-domaine
 
 ```bash
-HOST=https://<sous-domaine>
+HOST=https://etherfall.bissestudio.ch
 
 curl -fsSI "$HOST/" | sed -n '1,20p'
 curl -fsS  "$HOST/api/voice-config" | jq .
@@ -217,9 +223,9 @@ VOICE_PROOF_BASE="$HOST" bun run prove:asr   # optionnel, Python + ffmpeg
 - `prove:voice` exige `ffprobe` ; vérifie voix, locale `fr-*`, absence de troncature, octets et durée.
 - `prove:browser` exige Playwright/Chromium ; vérifie lecture, mute, cache et réponse longue.
 - `prove:asr` est une mesure d'intelligibilité par Whisper, pas une écoute humaine ; les seuils et les écarts sont documentés dans `VOICE.md`.
-- Les preuves du paquet ont été faites sur l'ancienne origine Freebuff. **Elles ne prouvent pas encore le nouveau sous-domaine** : il faut les rejouer après déploiement.
+- Les preuves du paquet ont été faites sur l'ancienne origine Freebuff. **Elles ne prouvent pas encore le nouveau sous-domaine** : il faut les rejouer sur `etherfall.bissestudio.ch` (voir §8.5).
 
-### 8.4 Critères de sortie
+### 8.4 Critères de sortie (recette)
 
 - [ ] Le build servi correspond au hash attendu (ou l'écart est expliqué).
 - [ ] Les trois routes API répondent, sans erreur console ni requête same-origin cassée.
@@ -227,9 +233,16 @@ VOICE_PROOF_BASE="$HOST" bun run prove:asr   # optionnel, Python + ffmpeg
 - [ ] `prove:voice` et `prove:browser` passent sur le nouveau host.
 - [ ] Le retour Hermès contient l'URL, l'ID de déploiement, le hash servi et les sorties de preuve.
 
+### 8.5 État vérifié au 2026-12-08
+
+- [x] Build et tests : `bun run test` 292/292, `test:engine`, `check:i18n`, `tsc`, `build` ; hash JS inchangé.
+- [x] Déploiement : Worker `etherfall`, version `14a47432-5f79-410b-a4b8-b10b978888ef`, custom domain HTTPS.
+- [x] `/` 200 HTML ; `/api/chat` 200 (`workers-ai`, 1,0–1,5 s, réponse FR non vide) ; `/api/ai-config` 200 JSON ; `GET /api/chat` 405 ; `Origin` étrangère 403.
+- [ ] `prove:voice` et `prove:browser` rejoués sur le hostname Bisse (les preuves du paquet restent historiques).
+
 ## 9. Provenance des résultats Freebuff
 
-Les chiffres ci-dessous proviennent des preuves du dépôt ; ils ne sont pas des mesures faites sur un sous-domaine Bisse.
+Les chiffres ci-dessous proviennent des preuves du dépôt, sauf la dernière ligne (production Bisse, 2026-12-08).
 
 | Preuve | Date (UTC) | Commande | Résultat |
 |---|---|---|---|
@@ -240,6 +253,7 @@ Les chiffres ci-dessous proviennent des preuves du dépôt ; ils ne sont pas des
 | Voix automatisée | 2026-11-29T00:38:10Z | `bun run prove:voice` | Denise : 412 704 B, 34,392 s, 1 214 ms |
 | Navigateur | 2026-11-29T00:39:53Z | `bun run prove:browser` | mute 209 ms ; cache 297 ms vs 1 397 ms ; longue réplique 76,92 s ; 0 erreur console |
 | ASR | 2026-11-29T00:52:39Z | `bun run prove:asr` | strict 21,4 % / 6,6 % / 17,5 % ; canonique 0 % / 0 % / 5 % |
+| Production Bisse — chat | 2026-12-08, après 01:14:30Z | `POST /api/chat` sur `https://etherfall.bissestudio.ch` | `200`, `X-Chat-Provider: workers-ai`, contenu FR non vide, 1,0–1,5 s ; `/api/ai-config` 200 JSON ; `GET /api/chat` 405 ; Origin étrangère 403 |
 
 Les fichiers sources de ces preuves sont dans `evidence/` : `lot3-online-proof.json`, `voice-automation-proof.json`, `browser-voice-proof.json`, `asr-voice-proof.json`, `asr-transcripts.txt`.
 
@@ -248,31 +262,30 @@ Les fichiers sources de ces preuves sont dans `evidence/` : `lot3-online-proof.j
 - **Edge TTS** utilise le protocole Read Aloud non contractuel de Microsoft. Il est gratuit et sans clé, mais peut changer ou limiter ; le Worker retombe sur Google puis sur `speechSynthesis` côté navigateur.
 - **Google Translate TTS** est un service non contractuel, sans SLA ; dernier recours réseau.
 - **Chaîne de chat** : Pollinations est optionnel et son tier anonyme est limité (une réponse toutes les 45 s par IP de sortie, 100 par jour) ; le Worker enchaîne alors Workers AI (10 000 Neurons/jour gratuits) puis BlockRun (modèles gratuits sans clé). Une réponse locale n'arrive que si les trois échouent, et l'application retente après 50 s. La voix n'est pas affectée.
-- **Kokoro** dépend de Spaces Hugging Face publics, parfois froids/lents. La voix par défaut reste Edge/Denise ; Kokoro est une option. En navigateur, le mode direct appelle `mowdep-kokoro-french.hf.space` : une CSP Bisse stricte doit l'autoriser, sinon désactiver l'option directe ou la remplacer par un proxy Worker.
+- **Kokoro** dépend de Spaces Hugging Face publics, parfois froids/lents. La voix par défaut reste Edge/Denise ; Kokoro est une option. En navigateur, le mode direct appelle `mowdep-kokoro-french.hf.space` ; la CSP de `index.html` l'autorise, ainsi que les Spaces italien, espagnol et `pendrokar-kokoro-tts`.
 - **Limiteur TTS** : 30 requêtes/minute par isolate, en mémoire. Ce n'est pas un quota global ; Cloudflare fournit la protection périmétrique mais aucun compteur partagé.
 - **CORS** : les APIs sont same-origin. Si Bisse veut les appeler depuis un autre domaine, il faut ajouter une allowlist explicite et revoir `/api/chat` ; ce n'est pas le mode livré.
 - **ASR** : 5 % d'écart canonique sur la sonde lexicale (`etherfall → eterphale`, `fois → x`) ; ce sont des variantes visibles, pas un score masqué. L'écoute humaine a été jugée suffisante pour l'instant.
 - **Sauvegardes** : `localStorage` par origine ; pas de migration automatique depuis Freebuff.
-- **Polices** : Google Fonts est chargé depuis le navigateur ; une CSP stricte doit autoriser `fonts.googleapis.com` / `fonts.gstatic.com`, ou les polices doivent être auto-hébergées.
-- **Taille** : le bundle JS principal est > 500 kB minifié (192,52 kB gzip) ; acceptable pour ce jeu, mais à surveiller si Bisse ajoute des contraintes de performance.
+- **Polices** : auto-hébergées dans `public/fonts/` ; la CSP de `index.html` n'autorise que `font-src 'self'`. Aucune requête Google Fonts.
+- **Taille** : JS initial ≈ 197 kB gzip (React 45,44 + application 151,96), CSS 16,20 kB ; aucun chunk > 500 kB. À surveiller si Bisse ajoute des contraintes de performance.
 
-## 11. Prochaine action Hermès
+## 11. Prochaines actions (2026-12-08)
 
-1. Lire `INTAKE.md`, confirmer le hostname et la zone.
-2. Extraire l'archive dans le dépôt choisi.
-3. Adapter uniquement : nom du Worker, route/custom domain, cible du proxy Vite local si utilisée, et éventuelle CSP.
-4. Exécuter la recette locale puis déployer via `CLOUDFLARE.md`.
-5. Rejouer `prove:voice` et `prove:browser` sur le sous-domaine.
-6. Écrire le retour `0147-hermes-freebuff.md` avec : URL, ID de déploiement, hash servi, sorties de preuve, écarts éventuels.
+1. Rejouer `prove:voice` et `prove:browser` sur `https://etherfall.bissestudio.ch` (recommandé).
+2. Appliquer, avec l'accord de Ro, la règle de rate limiting distribuée et les alertes de `AI-TEXT.md` §9.
+3. Pour un prochain déploiement : `bunx wrangler deploy --message "<sha> ..."`.
 
-Si le hostname/zone ne peut pas être confirmé, Hermès peut déployer sur un `workers.dev` de test, mais **cela ne répond pas à la demande Bisse** et doit être signalé comme provisoire.
+Le hostname et le déploiement ne sont plus bloquants ; la procédure de redéploiement et de rollback est dans `CLOUDFLARE.md`.
 
-## 12. Ce que Freebuff n'a pas fait
+## 12. Ce que Freebuff n'avait pas fait au 2026-11-29
 
 - Aucune lecture/écriture dans les sources Hermès ou Bisse en dehors de `.hermes/handoff/`.
 - Aucun commit, aucune modification de branche, aucun push.
 - Aucun déploiement Cloudflare, aucune création de zone/DNS/custom domain.
 - Aucune promesse que l'ancienne production Freebuff et le futur sous-domaine partagent les sauvegardes.
+
+Depuis, la correction ARIA et le déploiement ont été réalisés dans `Roger364/etherfall` : commit `587acf2`, PR #2, squash `c5c0095`, version `14a47432-5f79-410b-a4b8-b10b978888ef`.
 
 ## 13. Contenu de l'archive
 

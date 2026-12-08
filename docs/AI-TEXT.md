@@ -119,6 +119,7 @@ Les tests couvrent les bornes, les profils, le rejet des modèles libres, la pr�
 - Aucun budget global de dépense ni dashboard de taux de repli pour l’instant.
 - La validation du lore est structurelle (marqueurs, rôles, longueur) ; elle ne garantit pas qu’un chiffre inventé sera détecté.
 - En daily challenge, `effectiveTextSettings()` remplace les réglages personnels par les valeurs par défaut et désactive l’IA : `askAria()` ne fait aucun appel réseau et `localAnswer()` produit la même réponse pour tous les joueurs.
+- Les échecs de fournisseurs attendus (402/429 Pollinations) sont journalisés en `error` ; ils peuvent dominer les taux d’erreur et les alertes.
 
 ## 9. Limite de débit distribuée recommandée
 
@@ -137,3 +138,7 @@ Puis, dans l’observabilité :
 - retenue de 100 % des traces Worker (`head_sampling_rate: 1`, déjà activé dans `wrangler.jsonc`).
 
 Cette règle est volontairement décrite et non appliquée ici : elle dépend du compte Cloudflare et ne doit pas être modifiée depuis le dépôt sans accord de Ro.
+
+## 10. État en production (2026-12-08)
+
+Le site `https://etherfall.bissestudio.ch` sert la chaîne sur le Worker `etherfall` (version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`). Deux requêtes fraîches ont répondu `200` avec `X-Chat-Provider: workers-ai`, un contenu français non vide et 1,0–1,5 s ; `/api/ai-config` expose les `providers`. BlockRun n’a pas encore été forcé depuis l’egress Cloudflare : il est couvert par les tests locaux, pas par une preuve de production.
