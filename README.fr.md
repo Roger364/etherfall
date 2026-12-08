@@ -18,7 +18,7 @@ ARIA est la guide du jeu. Ses réponses passent par la route same-origin `/api/c
 2. **Workers AI** — binding `AI` déclaré dans `wrangler.jsonc` (10 000 Neurons/jour sur le plan Free, aucune clé).
 3. **BlockRun** — modèles gratuits, sans clé.
 
-La première réponse non vide gagne. Si les trois échouent, le jeu répond localement et retente plus tard. La chaîne est bornée à 19 s et couverte par `tests/worker-chat.test.ts` ; le détail est dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md). La jambe BlockRun a été forcée depuis l'egress Cloudflare le 2026-12-08 (`200`, `X-Chat-Provider: blockrun`), puis la production est revenue au défaut `workers-ai` ; les commandes de drill et de restauration sont dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md) §10.
+La première réponse non vide gagne. Si les trois échouent, le jeu répond localement et retente plus tard. La chaîne est bornée à 19 s et couverte par `tests/worker-chat.test.ts` ; le détail est dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md). Le repli BlockRun a été forcé depuis l'egress Cloudflare le 2026-12-08 (`200`, `X-Chat-Provider: blockrun`), puis la production est revenue au défaut `workers-ai` ; les commandes de drill et de restauration sont dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md) §10.
 
 ## Stack
 

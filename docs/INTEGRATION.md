@@ -243,7 +243,7 @@ VOICE_PROOF_BASE="$HOST" bun run prove:asr   # optionnel, Python + ffmpeg
 
 ## 9. Provenance des résultats Freebuff
 
-Les chiffres ci-dessous proviennent des preuves du dépôt, sauf la dernière ligne (production Bisse, 2026-12-08).
+Les chiffres ci-dessous proviennent des preuves du dépôt, sauf les deux dernières lignes (production Bisse, 2026-12-08).
 
 | Preuve | Date (UTC) | Commande | Résultat |
 |---|---|---|---|
@@ -287,7 +287,7 @@ Le hostname et le déploiement ne sont plus bloquants ; la procédure de redépl
 - Aucun déploiement Cloudflare, aucune création de zone/DNS/custom domain.
 - Aucune promesse que l'ancienne production Freebuff et le futur sous-domaine partagent les sauvegardes.
 
-Depuis, la correction ARIA et le déploiement ont été réalisés dans `Roger364/etherfall` : commit `587acf2`, PR #2, squash `c5c0095`, version `14a47432-5f79-410b-a4b8-b10b978888ef`. Le 2026-12-08, le levier `CHAT_DISABLED_PROVIDERS` (PR #5, `9df0448`) et la preuve BlockRun ont été ajoutés ; l'état actuel est décrit au §8.5 et dans `AI-TEXT.md` §10.
+Depuis, la correction ARIA et le déploiement ont été réalisés dans `Roger364/etherfall` : commit `587acf2`, PR #2, squash `c5c0095`, version `14a47432-5f79-410b-a4b8-b10b978888ef`. Le 2026-12-08, le levier `CHAT_DISABLED_PROVIDERS` (PR #5, `9df0448`) et la preuve BlockRun ont été documentés dans la PR #8 ; l'état actuel est décrit au §8.5 et dans `AI-TEXT.md` §10.
 
 ## 13. Contenu de l'archive
 
