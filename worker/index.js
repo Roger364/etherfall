@@ -1317,11 +1317,30 @@ function voiceConfig() {
   );
 }
 
+// Free chat chain. Pollinations keeps its keyless lane (one reply every 45 s
+// per egress IP); Workers AI adds an account-scoped lane (10,000 Neurons/day,
+// no key) whenever the AI binding exists; BlockRun is the keyless last resort
+// (free models, per-IP limit). A provider that answers instantly with an empty
+// or quota-refused reply falls through to the next one. Only a fully failed
+// chain becomes a 200 fallback marker, which the client turns into a local
+// answer and retries after its cooldown.
+const CHAT_DEADLINE_MS = 19000;
+const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const BLOCKRUN_MODELS = ['nvidia/mistral-nemotron', 'poolside/laguna-xs-2.1'];
+// The per-provider caps sum to CHAT_DEADLINE_MS: an early provider that stalls
+// for its whole slice still leaves a reserved slice for every later one.
+const CHAT_PROVIDERS = [
+  { id: 'pollinations', model: 'openai-fast', timeoutMs: 6000 },
+  { id: 'workers-ai', model: WORKERS_AI_MODEL, timeoutMs: 8000 },
+  { id: 'blockrun', model: BLOCKRUN_MODELS[0], timeoutMs: 5000 },
+];
+
 function aiConfig() {
   return new Response(
     JSON.stringify({
       version: 1,
       models: AI_MODELS,
+      providers: CHAT_PROVIDERS.map((provider) => provider.id),
       defaults: AI_TEXT_DEFAULTS,
     }),
     {
@@ -1334,8 +1353,188 @@ function aiConfig() {
   );
 }
 
-// The anonymous Pollinations tier allows one reply every 45 s per egress IP.
-// Quota failures become a local answer, and the client retries after 50 s.
+function withTimeout(promise, ms, label) {
+  // The losing promise keeps running; swallow its late rejection so a timed
+  // out provider cannot surface as an unhandled rejection in the isolate.
+  promise.catch(() => {});
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function fetchTextWithTimeout(url, options, ms, label) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    // Read the body under the same signal: a provider that sends headers and
+    // then stalls must not hold the chain past its per-provider budget.
+    const text = await response.text();
+    return { response, text };
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error(`${label} timed out`);
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function messageText(value) {
+  if (typeof value === 'string') return value.trim();
+  if (!Array.isArray(value)) return '';
+  return value
+    .map((part) => {
+      if (typeof part === 'string') return part;
+      return part && typeof part.text === 'string' ? part.text : '';
+    })
+    .join(' ')
+    .trim();
+}
+
+function completionContent(text) {
+  try {
+    const data = JSON.parse(text);
+    return messageText(data?.choices?.[0]?.message?.content);
+  } catch {
+    return '';
+  }
+}
+
+async function pollinationsChat(payload, env, timeoutMs) {
+  const { response, text } = await fetchTextWithTimeout(
+    'https://text.pollinations.ai/openai',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': BASE_HEADERS['User-Agent'],
+        ...(env?.POLLINATIONS_TOKEN
+          ? { Authorization: `Bearer ${env.POLLINATIONS_TOKEN}` }
+          : {}),
+      },
+      body: JSON.stringify(payload),
+    },
+    timeoutMs,
+    'Pollinations',
+  );
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const content = completionContent(text);
+  if (!content) throw new Error('empty reply');
+  return content;
+}
+
+async function workersAiChat(payload, env, timeoutMs) {
+  if (!env?.AI || typeof env.AI.run !== 'function') {
+    throw new Error('AI binding unavailable');
+  }
+  const result = await withTimeout(
+    env.AI.run(WORKERS_AI_MODEL, {
+      messages: payload.messages,
+      max_tokens: payload.max_tokens,
+      temperature: payload.temperature,
+    }),
+    timeoutMs,
+    'Workers AI',
+  );
+  const content =
+    messageText(result?.response) || messageText(result?.choices?.[0]?.message?.content);
+  if (!content) throw new Error('empty reply');
+  return content;
+}
+
+async function blockrunModelChat(model, payload, timeoutMs) {
+  const { response, text } = await fetchTextWithTimeout(
+    'https://blockrun.ai/api/v1/chat/completions',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': BASE_HEADERS['User-Agent'],
+      },
+      body: JSON.stringify({
+        model,
+        messages: payload.messages,
+        temperature: payload.temperature,
+        // Free BlockRun models run in thinking mode by default and can spend
+        // the whole budget before writing; keep a floor above the app's 80-320.
+        max_tokens: Math.max(payload.max_tokens, 240),
+        reasoning: { enabled: false },
+      }),
+    },
+    timeoutMs,
+    `BlockRun ${model}`,
+  );
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const content = completionContent(text);
+  if (!content) throw new Error('empty reply');
+  return { content, model, maxTokens: Math.max(payload.max_tokens, 240) };
+}
+
+async function blockrunChat(payload, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  let lastError = new Error('BlockRun unavailable');
+  for (const model of BLOCKRUN_MODELS) {
+    // 3 s per model: a stalled first model cannot eat the whole 5 s lane and
+    // make the second one unreachable.
+    const budget = Math.min(3000, deadline - Date.now());
+    if (budget < 1500) break;
+    try {
+      return await blockrunModelChat(model, payload, budget);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+async function runChatProvider(provider, payload, env, timeoutMs) {
+  if (provider.id === 'pollinations') {
+    return {
+      content: await pollinationsChat(payload, env, timeoutMs),
+      model: provider.model,
+      maxTokens: payload.max_tokens,
+    };
+  }
+  if (provider.id === 'workers-ai') {
+    return {
+      content: await workersAiChat(payload, env, timeoutMs),
+      model: provider.model,
+      maxTokens: payload.max_tokens,
+    };
+  }
+  return blockrunChat(payload, timeoutMs);
+}
+
+function chatCompletionResponse(result, provider, payload) {
+  return new Response(
+    JSON.stringify({
+      id: `chatcmpl-${crypto.randomUUID()}`,
+      object: 'chat.completion',
+      created: Math.floor(Date.now() / 1000),
+      model: result.model,
+      provider: provider.id,
+      choices: [
+        { index: 0, message: { role: 'assistant', content: result.content }, finish_reason: 'stop' },
+      ],
+    }),
+    {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Chat-Provider': provider.id,
+        'X-Chat-Model': result.model,
+        'X-Chat-Tokens': String(result.maxTokens),
+        'X-Chat-Messages': String(payload.messages.length),
+      },
+    },
+  );
+}
+
 async function chat(request, env) {
   if (request.method !== 'POST') {
     return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
@@ -1398,44 +1597,30 @@ async function chat(request, env) {
       },
     });
 
-  try {
-    const upstream = await fetchWithTimeout(
-      'https://text.pollinations.ai/openai',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          'User-Agent': BASE_HEADERS['User-Agent'],
-          ...(env?.POLLINATIONS_TOKEN
-            ? { Authorization: `Bearer ${env.POLLINATIONS_TOKEN}` }
-            : {}),
-        },
-        body,
-      },
-      12000,
-    );
-    if (!upstream.ok) {
-      // Quota and transient failures become a quiet local answer in the app;
-      // the browser must not see a failed request or a console error.
-      console.error(JSON.stringify({ event: 'chat_upstream_failed', status: upstream.status }));
-      return fallback(upstream.status);
+  const deadline = Date.now() + CHAT_DEADLINE_MS;
+  const failures = [];
+
+  for (const provider of CHAT_PROVIDERS) {
+    const budget = Math.min(provider.timeoutMs, deadline - Date.now());
+    if (budget < 1500) {
+      failures.push(`${provider.id}: deadline exhausted`);
+      continue;
     }
-    const text = await upstream.text();
-    return new Response(text, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'X-Chat-Model': payload.model,
-        'X-Chat-Tokens': String(payload.max_tokens),
-        'X-Chat-Messages': String(payload.messages.length),
-      },
-    });
-  } catch (error) {
-    console.error(JSON.stringify({ event: 'chat_proxy_failed', error: String(error) }));
-    return fallback('network');
+    try {
+      const result = await runChatProvider(provider, payload, env, budget);
+      return chatCompletionResponse(result, provider, payload);
+    } catch (error) {
+      failures.push(
+        `${provider.id}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      console.error(
+        JSON.stringify({ event: 'chat_provider_failed', provider: provider.id, error: String(error) }),
+      );
+    }
   }
+
+  console.error(JSON.stringify({ event: 'chat_all_providers_failed', failures }));
+  return fallback('unavailable');
 }
 
 async function tts(request) {

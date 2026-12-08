@@ -125,9 +125,19 @@ bunx wrangler deploy
 
 Droits utiles du token : lecture de zone, édition des Workers Scripts et des Workers Routes/DNS pour le custom domain. Utiliser un token dédié, révocable, limité à la zone Bisse.
 
-### 4.3 Secret optionnel
+### 4.3 Fournisseurs de chat
 
-Le chat LLM peut utiliser un jeton Pollinations pour être plus fiable. Il est **facultatif** ; la voix et le jeu fonctionnent sans lui.
+Le chat LLM enchaîne trois fournisseurs gratuits. Le premier qui répond avec un texte non vide gagne ; le détail est dans `docs/AI-TEXT.md`.
+
+| Ordre | Fournisseur | Clé | Quota |
+|---|---|---|---|
+| 1 | Pollinations `text.pollinations.ai/openai` | aucune, `POLLINATIONS_TOKEN` améliore le débit | 1 réponse / 45 s / IP de sortie, 100 / jour / IP sans jeton |
+| 2 | Workers AI, binding `AI`, modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | aucune (binding du compte) | 10 000 Neurons / jour, plan Free |
+| 3 | BlockRun `blockrun.ai/api/v1/chat/completions` | aucune | modèles gratuits, limite par IP |
+
+Le binding Workers AI est déclaré dans `wrangler.jsonc` : `"ai": { "binding": "AI" }`. Aucune activation supplémentaire n'est nécessaire au déploiement ; en local, `wrangler dev` utilise le binding distant et consomme le quota du compte.
+
+Le chat LLM peut aussi utiliser un jeton Pollinations pour être plus fiable. Il est **facultatif** ; la voix et le jeu fonctionnent sans lui.
 
 ```bash
 bunx wrangler secret put POLLINATIONS_TOKEN
@@ -136,7 +146,7 @@ bunx wrangler secret put POLLINATIONS_TOKEN
 - Ne jamais mettre le jeton dans `wrangler.jsonc`, `index.html`, le bundle JS ou un fichier commité.
 - Le secret est lu côté Worker via `env.POLLINATIONS_TOKEN`.
 - Le secret survit aux déploiements suivants ; le poser une fois après le premier déploiement suffit.
-- Sans jeton, `/api/chat` renvoie `{"fallback":true}` quand le tier anonyme est épuisé ; l'application répond localement.
+- Sans jeton, le Worker passe à Workers AI puis à BlockRun quand le tier anonyme est épuisé. `{"fallback":true}` n'arrive que si les trois fournisseurs échouent ; l'application répond alors localement.
 
 ## 5. Vérification locale avant Cloudflare
 
@@ -154,6 +164,10 @@ curl -fsS -D - \
   'http://127.0.0.1:8787/api/tts?voice=fr-FR-DeniseNeural&rate=1&q=Bonjour%20commandant.' \
   -o /tmp/etherfall-tts.mp3
 stat -c '%s' /tmp/etherfall-tts.mp3
+curl -fsS -D - -X POST http://127.0.0.1:8787/api/chat \
+  -H 'Origin: http://127.0.0.1:8787' \
+  -H 'Content-Type: application/json' \
+  --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
 ```
 
 `wrangler dev` sert le Worker et les assets. Il ne faut pas confondre avec `bun run dev` (Vite), dont le proxy pointe désormais vers le Worker local (`http://127.0.0.1:8787`). Pour tester le jeu complet en local avec le Worker, utiliser `http://127.0.0.1:8787` après le build.
@@ -210,7 +224,10 @@ Le Worker journalise les échecs TTS (`kokoro`, `edge`, `google`) et les échecs
 - `429` TTS : limite locale de 30 req/min par isolate ; attendre `Retry-After`.
 - `502 TTS unavailable` : les trois fournisseurs ont échoué ; vérifier `wrangler tail` et la connectivité sortante.
 - `403` chat : `Origin` différente du hostname ; appeler l'API same-origin.
-- `fallback: true` : quota/indisponibilité Pollinations ; comportement normal sans jeton.
+- `X-Chat-Provider` : fournisseur qui a répondu (`pollinations`, `workers-ai`, `blockrun`).
+- `fallback: true` : les trois fournisseurs ont échoué (quota, réseau, binding `AI` absent) ; comportement normal, l'application répond localement et retente après 50 s.
+- `chat_provider_failed` dans `wrangler tail` : un fournisseur a échoué, le suivant a pris le relais ; seul `chat_all_providers_failed` est une panne complète.
+- `/api/ai-config` renvoie `text/html` après déploiement : une ancienne entrée SPA peut rester en cache edge. Vérifier avec un cache-buster (`?v=<timestamp>`) et purger l'URL si nécessaire ; `/api/chat` n'est pas mis en cache (`Cache-Control: no-store`).
 
 ## 9. Rollback
 

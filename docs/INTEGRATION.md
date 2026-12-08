@@ -50,6 +50,8 @@ Navigateur
   │                                             └─► Google Translate TTS
   ├─ GET /api/voice-config ───────────► Worker ──► URL Gradio Kokoro directe
   └─ POST /api/chat ──────────────────► Worker ──► Pollinations (optionnel)
+                                                ├─► Workers AI (binding AI, gratuit)
+                                                └─► BlockRun (gratuit, sans clé)
 ```
 
 | Élément | Détail |
@@ -59,8 +61,8 @@ Navigateur
 | Assets | binding `ASSETS`, dossier `./dist`, `not_found_handling: single-page-application` |
 | Routes Worker | `/api/tts`, `/api/chat`, `/api/voice-config`, puis `env.ASSETS.fetch(request)` |
 | Persistance | `localStorage` uniquement ; rien côté serveur |
-| Secrets | aucun secret obligatoire ; `POLLINATIONS_TOKEN` est optionnel |
-| Réseau | appels sortants du Worker vers Edge/Google/Pollinations ; Kokoro direct depuis le navigateur si sélectionné |
+| Secrets | aucun secret obligatoire ; `POLLINATIONS_TOKEN` est optionnel ; Workers AI et BlockRun ne demandent aucune clé |
+| Réseau | appels sortants du Worker vers Edge/Google/Pollinations/BlockRun et Workers AI ; Kokoro direct depuis le navigateur si sélectionné |
 
 Le Worker ne fait aucun CORS : les APIs sont prévues pour être appelées **same-origin**. `/api/chat` refuse explicitement une `Origin` différente.
 
@@ -143,6 +145,7 @@ bunx wrangler deploy
 - Config : `wrangler.jsonc` (`main: worker/index.js`, assets `./dist`, binding `ASSETS`, SPA fallback).
 - Custom domain : `etherfall.<zone>` (nom exact à confirmer) via `routes` + `custom_domain: true`, ou via Workers → Custom Domains dans le dashboard.
 - Secret optionnel : `bunx wrangler secret put POLLINATIONS_TOKEN` (jamais dans le client, jamais dans le dépôt).
+- Binding `AI` (Workers AI) déclaré dans `wrangler.jsonc` ; 10 000 Neurons/jour inclus dans le plan Free, aucune clé.
 - Aucun KV, D1, R2, Durable Object, cron ou queue n'est nécessaire.
 
 ## 7. Configuration runtime
@@ -150,7 +153,9 @@ bunx wrangler deploy
 | Nom | Obligatoire | Usage |
 |---|---|---|
 | `ASSETS` | oui (géré par Wrangler) | Sert `dist/` et le fallback SPA |
-| `POLLINATIONS_TOKEN` | non | Améliore la fiabilité de `/api/chat` ; sans lui, l'application répond en local après quota/indisponibilité |
+| `POLLINATIONS_TOKEN` | non | Améliore la fiabilité de `/api/chat` ; sans lui, le Worker enchaîne Workers AI puis BlockRun |
+| `AI` | non | Binding Workers AI, fallback gratuit sans clé (10 000 Neurons/jour) |
+| BlockRun | **aucune** | Modèles gratuits, sans clé ni compte |
 | Clé TTS | **aucune** | Edge, Google et Kokoro sont sans clé |
 
 La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne bloque ni le jeu ni la voix.
@@ -199,7 +204,7 @@ curl -fsS -X POST "$HOST/api/chat" \
   --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
 ```
 
-Attendu : `200` JSON (`choices` ou `{"fallback":true}`). Sans jeton, un fallback est normal : l'application bascule sur sa réponse locale. Une requête avec une `Origin` étrangère doit renvoyer `403`.
+Attendu : `200` JSON avec `choices[0].message.content` non vide et un en-tête `X-Chat-Provider` (`pollinations`, `workers-ai` ou `blockrun`). `{"fallback":true}` ne doit apparaître que si les trois fournisseurs échouent ; l'application bascule alors sur sa réponse locale. Une requête avec une `Origin` étrangère doit renvoyer `403`.
 
 ### 8.3 Preuves de voix sur le nouveau host
 
@@ -242,7 +247,7 @@ Les fichiers sources de ces preuves sont dans `evidence/` : `lot3-online-proof.j
 
 - **Edge TTS** utilise le protocole Read Aloud non contractuel de Microsoft. Il est gratuit et sans clé, mais peut changer ou limiter ; le Worker retombe sur Google puis sur `speechSynthesis` côté navigateur.
 - **Google Translate TTS** est un service non contractuel, sans SLA ; dernier recours réseau.
-- **Pollinations** est optionnel. Le tier anonyme est limité (environ une réponse toutes les 45 s par IP de sortie) ; l'application transforme les échecs en réponse locale et retente après 50 s. Sans jeton, le chat peut être irrégulier ; la voix n'est pas affectée.
+- **Chaîne de chat** : Pollinations est optionnel et son tier anonyme est limité (une réponse toutes les 45 s par IP de sortie, 100 par jour) ; le Worker enchaîne alors Workers AI (10 000 Neurons/jour gratuits) puis BlockRun (modèles gratuits sans clé). Une réponse locale n'arrive que si les trois échouent, et l'application retente après 50 s. La voix n'est pas affectée.
 - **Kokoro** dépend de Spaces Hugging Face publics, parfois froids/lents. La voix par défaut reste Edge/Denise ; Kokoro est une option. En navigateur, le mode direct appelle `mowdep-kokoro-french.hf.space` : une CSP Bisse stricte doit l'autoriser, sinon désactiver l'option directe ou la remplacer par un proxy Worker.
 - **Limiteur TTS** : 30 requêtes/minute par isolate, en mémoire. Ce n'est pas un quota global ; Cloudflare fournit la protection périmétrique mais aucun compteur partagé.
 - **CORS** : les APIs sont same-origin. Si Bisse veut les appeler depuis un autre domaine, il faut ajouter une allowlist explicite et revoir `/api/chat` ; ce n'est pas le mode livré.

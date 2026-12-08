@@ -59,16 +59,21 @@ Changer un réglage individuel repasse automatiquement le profil en `personnalis
   n'appelle pas `/api/ai-config` : il combine les défauts embarqués
   (`DEFAULT_TEXT_SETTINGS`) et les réglages de `localStorage`.
 - `GET /api/ai-config` (same-origin, cache 5 minutes, aucun secret) expose les
-  défauts et l'allowlist de modèles à des clients tiers ou à un futur client ;
-  l'endpoint existe mais n'est pas consommé par le client actuel (décision M3).
-- Le client envoie un objet normalisé ; le Worker re-valide le modèle, les bornes numériques, les rôles et la taille du payload avant de transmettre à `text.pollinations.ai/openai`.
+  défauts, l'allowlist de modèles et `providers` (l'ordre de la chaîne de repli)
+  à des clients tiers ou à un futur client ; l'endpoint existe mais n'est pas
+  consommé par le client actuel (décision M3).
+- Le client envoie un objet normalisé ; le Worker re-valide le modèle, les bornes numériques, les rôles et la taille du payload, puis essaie les fournisseurs dans l'ordre :
+  1. `text.pollinations.ai/openai` (tier anonyme, jeton `POLLINATIONS_TOKEN` facultatif) ;
+  2. le binding Workers AI `AI`, modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (10 000 Neurons/jour inclus dans le plan Free) ;
+  3. BlockRun, `blockrun.ai/api/v1/chat/completions`, modèles gratuits sans clé ni compte.
+- Le premier fournisseur qui renvoie un texte non vide gagne ; l'en-tête `X-Chat-Provider` indique lequel a répondu (`pollinations`, `workers-ai` ou `blockrun`). Un 402/429 ou une réponse vide passe immédiatement au suivant, dans une enveloppe totale de 19 s.
 
-Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si elle existe, reste dans l’environnement du Worker.
+Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si elle existe, reste dans l’environnement du Worker ; Workers AI passe par le binding du compte et BlockRun ne demande aucune clé.
 
 ## 5. Repli hors-ligne
 
 - `enabled=false` : aucun appel réseau, `localAnswer()` est utilisé.
-- Réponse `{"fallback":true}` du Worker : aucun appel supplémentaire pendant `retryMs`, puis `localAnswer()` est utilisé avec un badge `local`.
+- Réponse `{"fallback":true}` du Worker : les trois fournisseurs ont échoué (quota, réseau, binding absent). Aucun appel supplémentaire pendant `retryMs`, puis `localAnswer()` est utilisé avec un badge `local`.
 - Le bouton « Tester localement » du panneau utilise uniquement `localAnswer()` : zéro requête réseau.
 
 `localAnswer()` applique les mêmes bornes de longueur que la réponse LLM, et varie ses ouvertures selon le ton choisi.
@@ -87,13 +92,30 @@ Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si ell
 bun run test:assistant   # config, prompt, texte local
 bun run check:i18n       # 836 clés UI, 5 langues
 bun run build
+bunx wrangler dev --port 8787
 ```
 
-Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite, la longueur des réponses locales et le repli forcé en daily challenge.
+Puis, dans un autre terminal, vérifier la chaîne réelle :
+
+```bash
+curl -i -X POST http://127.0.0.1:8787/api/chat \
+  -H 'Origin: http://127.0.0.1:8787' \
+  -H 'Content-Type: application/json' \
+  --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
+```
+
+Attendu : `200`, `X-Chat-Provider: workers-ai` ou `blockrun` quand le tier anonyme Pollinations est épuisé, et un contenu non vide. Sans binding `AI`, le Worker saute directement à BlockRun.
+
+Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite, la longueur des réponses locales et le repli forcé en daily challenge. `tests/worker-chat.test.ts` couvre la chaîne du Worker : quota Pollinations, réponse vide de Workers AI, réservation du créneau BlockRun après deux timeouts, panne totale et garde same-origin.
 
 ## 8. Limites connues
 
 - Le rate limiting est en mémoire par isolate : contournable à l’échelle du edge.
+- Pollinations anonyme : une réponse toutes les 45 s par IP de sortie, et 100 réponses par jour et par IP ; ces plafonds sont partagés par les visiteurs d'un même point de sortie Cloudflare.
+- Workers AI : 10 000 Neurons par jour et par compte (réinitialisés à 00:00 UTC) ; au-delà, le Worker passe à BlockRun.
+- BlockRun : modèles gratuits sans clé, limite par IP et capacité variable ; un `429 FREE_MODEL_FAILED` ou une réponse vide fait essayer le second modèle gratuit, chacun disposant de 3 s au plus dans le créneau BlockRun de 5 s. Les conditions des modèles gratuits peuvent autoriser l'hôte à utiliser les prompts pour améliorer son service : n'y envoyer aucune donnée sensible (l'état de colonie n'en contient pas).
+- Un timeout Workers AI n'annule pas l'appel déjà lancé (le binding n'expose pas d'annulation) : les Neurons engagés ne sont pas récupérés.
+- La chaîne complète est bornée à 19 s, sous le délai d'abandon de 22 s du client.
 - Aucun budget global de dépense ni dashboard de taux de repli pour l’instant.
 - La validation du lore est structurelle (marqueurs, rôles, longueur) ; elle ne garantit pas qu’un chiffre inventé sera détecté.
 - En daily challenge, `effectiveTextSettings()` remplace les réglages personnels par les valeurs par défaut et désactive l’IA : `askAria()` ne fait aucun appel réseau et `localAnswer()` produit la même réponse pour tous les joueurs.
