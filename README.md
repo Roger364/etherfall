@@ -18,7 +18,7 @@ ARIA is the in-game guide. Its replies come from the same-origin `/api/chat` rou
 2. **Workers AI** — the `AI` binding declared in `wrangler.jsonc` (10,000 Neurons/day on the Free plan, no key).
 3. **BlockRun** — free models, no key.
 
-The first non-empty answer wins. If all three fail, the game answers locally and retries later. The chain is bounded to 19 s and covered by `tests/worker-chat.test.ts`; details are in [`docs/AI-TEXT.md`](docs/AI-TEXT.md).
+The first non-empty answer wins. If all three fail, the game answers locally and retries later. The chain is bounded to 19 s and covered by `tests/worker-chat.test.ts`; details are in [`docs/AI-TEXT.md`](docs/AI-TEXT.md). The BlockRun leg was forced from Cloudflare egress on 2026-12-08 (`200`, `X-Chat-Provider: blockrun`), then production returned to the `workers-ai` default; drill and restoration commands are in [`docs/AI-TEXT.md`](docs/AI-TEXT.md) §10.
 
 ## Stack
 
@@ -35,7 +35,7 @@ bun install
 bun run dev          # http://localhost:5173
 bun run build        # tsc --noEmit && vite build
 bun run preview      # preview the production build
-bun run test         # 292 Vitest tests
+bun run test         # 295 Vitest tests
 bun run test:engine  # engine tests
 bun run test:assistant
 bun run test:voice

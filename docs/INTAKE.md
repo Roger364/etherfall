@@ -1,6 +1,6 @@
 # Etherfall — formulaire d'admission Bisse / Hermès
 
-> **État au 2026-12-08 : répondu, déployé et vérifié.** Le jeu est en ligne sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`). Voir la PR #2.
+> **État au 2026-12-08 : répondu, déployé et vérifié.** Le jeu est en ligne sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version active `dc020bb5-54ae-41ff-9099-2380590e39f6`, code `9df0448`, 295 tests). BlockRun a été forcé depuis Cloudflare puis la production est revenue au défaut `workers-ai` ; preuve et commandes dans `AI-TEXT.md` §10. Voir les PR #2 et #5.
 
 ## 1. Question bloquante — résolue
 
@@ -53,7 +53,7 @@ Worker name : etherfall
 CSP : définie dans index.html
 POLLINATIONS_TOKEN : non (optionnel)
 migration des sauvegardes : non
-remarques : déployé le 2026-12-08, version 14a47432-5f79-410b-a4b8-b10b978888ef, commit c5c0095
+remarques : déployé le 2026-12-08, version active dc020bb5-54ae-41ff-9099-2380590e39f6, code 9df0448, 295 tests
 ```
 
 La procédure de redéploiement, de vérification et de rollback est dans `CLOUDFLARE.md`.

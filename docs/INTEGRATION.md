@@ -7,9 +7,9 @@
 | Date | 2026-11-29T02:15:00+01:00 |
 | Objet | Reprendre le jeu complet **ÆTHERFALL** et le publier sur un sous-domaine Cloudflare |
 | État Freebuff | Paquet source + preuves livré le 2026-11-29 ; **aucune source Hermès/Bisse modifiée ; aucun déploiement Cloudflare à cette date** |
-| Bloqueur | **Résolu le 2026-12-08** : déployé sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version `14a47432…`, commit `c5c0095`) |
+| Bloqueur | **Résolu le 2026-12-08** : déployé sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version active `dc020bb5…`, code `9df0448`) |
 
-> **Mise à jour 2026-12-08** — Le hostname est confirmé et le jeu est en ligne. La chaîne ARIA est Pollinations → Workers AI → BlockRun. Les preuves de voix n'ont pas encore été rejouées sur ce hostname ; voir §8.5.
+> **Mise à jour 2026-12-08** — Le hostname est confirmé et le jeu est en ligne. La chaîne ARIA est Pollinations → Workers AI → BlockRun. BlockRun a été forcé depuis l'egress Cloudflare le 2026-12-08 (`200`, `X-Chat-Provider: blockrun`), puis la production est revenue au défaut `workers-ai` ; preuve et commandes dans `AI-TEXT.md` §10. Les preuves de voix n'ont pas encore été rejouées sur ce hostname ; voir §8.5.
 
 ## 1. Résultat attendu
 
@@ -129,7 +129,7 @@ b8158971465ca55d146a3bee180ffb09a4f5cf5dd5c0eefb80a67acf65c1c280  dist/assets/in
 f5d220247844efd66b47046164753c6cdc6bde08690e984b3bac7ae1c82c85e8  dist/assets/style-B8HIwzB2.css
 ```
 
-`bun run test` exécute 292 tests Vitest, dont `tests/worker-chat.test.ts`. Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 394,94 kB (151,96 kB gzip).
+`bun run test` exécute 295 tests Vitest, dont `tests/worker-chat.test.ts`. Le split React/application supprime l'avertissement « chunk > 500 kB » : le plus gros chunk fait désormais 394,94 kB (151,96 kB gzip).
 
 ### Développement local
 
@@ -170,7 +170,7 @@ La voix par défaut ne dépend d'aucun secret. Le chat LLM est optionnel et ne b
 ### 8.1 Build et tests locaux (recette à exécuter)
 
 - [ ] `bun install --frozen-lockfile` réussit sans modifier le lockfile.
-- [ ] `bun run test` → exit 0 (292 tests).
+- [ ] `bun run test` → exit 0 (295 tests).
 - [ ] `bun run test:voice` → exit 0.
 - [ ] `bun run test:engine` → exit 0.
 - [ ] `bun run test:assistant` → exit 0.
@@ -235,9 +235,10 @@ VOICE_PROOF_BASE="$HOST" bun run prove:asr   # optionnel, Python + ffmpeg
 
 ### 8.5 État vérifié au 2026-12-08
 
-- [x] Build et tests : `bun run test` 292/292, `test:engine`, `check:i18n`, `tsc`, `build` ; hash JS inchangé.
-- [x] Déploiement : Worker `etherfall`, version `14a47432-5f79-410b-a4b8-b10b978888ef`, custom domain HTTPS.
-- [x] `/` 200 HTML ; `/api/chat` 200 (`workers-ai`, 1,0–1,5 s, réponse FR non vide) ; `/api/ai-config` 200 JSON ; `GET /api/chat` 405 ; `Origin` étrangère 403.
+- [x] Build et tests : `bun run test` 295/295, `test:engine`, `check:i18n`, `tsc`, `build` ; hash JS inchangé.
+- [x] Déploiement : Worker `etherfall`, version active `dc020bb5-54ae-41ff-9099-2380590e39f6`, code `9df0448`, custom domain HTTPS.
+- [x] `/` 200 HTML ; `/api/chat` 200 (`workers-ai`, réponse FR non vide) ; `/api/ai-config` 200 JSON ; `GET /api/chat` 405 ; `Origin` étrangère 403.
+- [x] Repli BlockRun : secret `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai`, `POST /api/chat` 200 (`blockrun`, réponse FR non vide) ; secret supprimé, retour à `workers-ai` et `/api/ai-config` inchangé.
 - [ ] `prove:voice` et `prove:browser` rejoués sur le hostname Bisse (les preuves du paquet restent historiques).
 
 ## 9. Provenance des résultats Freebuff
@@ -254,6 +255,7 @@ Les chiffres ci-dessous proviennent des preuves du dépôt, sauf la dernière li
 | Navigateur | 2026-11-29T00:39:53Z | `bun run prove:browser` | mute 209 ms ; cache 297 ms vs 1 397 ms ; longue réplique 76,92 s ; 0 erreur console |
 | ASR | 2026-11-29T00:52:39Z | `bun run prove:asr` | strict 21,4 % / 6,6 % / 17,5 % ; canonique 0 % / 0 % / 5 % |
 | Production Bisse — chat | 2026-12-08, après 01:14:30Z | `POST /api/chat` sur `https://etherfall.bissestudio.ch` | `200`, `X-Chat-Provider: workers-ai`, contenu FR non vide, 1,0–1,5 s ; `/api/ai-config` 200 JSON ; `GET /api/chat` 405 ; Origin étrangère 403 |
+| Production Bisse — repli BlockRun | 2026-12-08 | secret `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai` + `POST /api/chat` | `200`, `X-Chat-Provider: blockrun`, contenu FR non vide ; secret supprimé, retour `workers-ai` |
 
 Les fichiers sources de ces preuves sont dans `evidence/` : `lot3-online-proof.json`, `voice-automation-proof.json`, `browser-voice-proof.json`, `asr-voice-proof.json`, `asr-transcripts.txt`.
 
@@ -285,7 +287,7 @@ Le hostname et le déploiement ne sont plus bloquants ; la procédure de redépl
 - Aucun déploiement Cloudflare, aucune création de zone/DNS/custom domain.
 - Aucune promesse que l'ancienne production Freebuff et le futur sous-domaine partagent les sauvegardes.
 
-Depuis, la correction ARIA et le déploiement ont été réalisés dans `Roger364/etherfall` : commit `587acf2`, PR #2, squash `c5c0095`, version `14a47432-5f79-410b-a4b8-b10b978888ef`.
+Depuis, la correction ARIA et le déploiement ont été réalisés dans `Roger364/etherfall` : commit `587acf2`, PR #2, squash `c5c0095`, version `14a47432-5f79-410b-a4b8-b10b978888ef`. Le 2026-12-08, le levier `CHAT_DISABLED_PROVIDERS` (PR #5, `9df0448`) et la preuve BlockRun ont été ajoutés ; l'état actuel est décrit au §8.5 et dans `AI-TEXT.md` §10.
 
 ## 13. Contenu de l'archive
 

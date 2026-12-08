@@ -67,6 +67,7 @@ Changer un réglage individuel repasse automatiquement le profil en `personnalis
   2. le binding Workers AI `AI`, modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (10 000 Neurons/jour inclus dans le plan Free) ;
   3. BlockRun, `blockrun.ai/api/v1/chat/completions`, modèles gratuits sans clé ni compte.
 - Le premier fournisseur qui renvoie un texte non vide gagne ; l'en-tête `X-Chat-Provider` indique lequel a répondu (`pollinations`, `workers-ai` ou `blockrun`). Un 402/429 ou une réponse vide passe immédiatement au suivant, dans une enveloppe totale de 19 s.
+- Le levier d'exploitation `CHAT_DISABLED_PROVIDERS` (secret facultatif, liste séparée par des virgules) retire des fournisseurs de la chaîne sans modifier le code. Il est vide par défaut ; les identifiants inconnus sont ignorés et une liste qui désactive tout revient à la chaîne par défaut. `/api/ai-config` continue d'annoncer les trois fournisseurs.
 
 Aucun secret n’est exposé au navigateur. La clé `POLLINATIONS_TOKEN`, si elle existe, reste dans l’environnement du Worker ; Workers AI passe par le binding du compte et BlockRun ne demande aucune clé.
 
@@ -104,9 +105,9 @@ curl -i -X POST http://127.0.0.1:8787/api/chat \
   --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
 ```
 
-Attendu : `200`, `X-Chat-Provider: workers-ai` ou `blockrun` quand le tier anonyme Pollinations est épuisé, et un contenu non vide. Sans binding `AI`, le Worker saute directement à BlockRun.
+Attendu : `200`, `X-Chat-Provider: workers-ai` ou `blockrun` quand le tier anonyme Pollinations est épuisé, et un contenu non vide. Sans binding `AI`, le Worker saute directement à BlockRun. Avec `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai`, la réponse doit être `200` avec `X-Chat-Provider: blockrun`.
 
-Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite, la longueur des réponses locales et le repli forcé en daily challenge. `tests/worker-chat.test.ts` couvre la chaîne du Worker : quota Pollinations, réponse vide de Workers AI, réservation du créneau BlockRun après deux timeouts, panne totale et garde same-origin.
+Les tests couvrent les bornes, les profils, le rejet des modèles libres, la présence du `CORE`, le marquage des données, le nettoyage de l’historique, la langue du brief, la détection de fuite, la longueur des réponses locales et le repli forcé en daily challenge. `tests/worker-chat.test.ts` couvre la chaîne du Worker : quota Pollinations, réponse vide de Workers AI, réservation du créneau BlockRun après deux timeouts, panne totale, deny-list (`blockrun` forcé, IDs inconnus, tout désactivé) et garde same-origin.
 
 ## 8. Limites connues
 
@@ -141,4 +142,56 @@ Cette règle est volontairement décrite et non appliquée ici : elle dépend du
 
 ## 10. État en production (2026-12-08)
 
-Le site `https://etherfall.bissestudio.ch` sert la chaîne sur le Worker `etherfall` (version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`). Deux requêtes fraîches ont répondu `200` avec `X-Chat-Provider: workers-ai`, un contenu français non vide et 1,0–1,5 s ; `/api/ai-config` expose les `providers`. BlockRun n’a pas encore été forcé depuis l’egress Cloudflare : il est couvert par les tests locaux, pas par une preuve de production.
+Le site `https://etherfall.bissestudio.ch` sert la chaîne sur le Worker `etherfall`. La version active est `dc020bb5-54ae-41ff-9099-2380590e39f6` ; elle contient le code Worker de `9df0448` (PR #5) et aucun secret de drill. Au moment de la preuve, `main` était `1c11297` (deux commits de tests au-dessus de `9df0448`).
+
+### 10.1 Preuve du relais BlockRun depuis Cloudflare
+
+Le 2026-12-08, le secret `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai` a été posé sur la version `e33cdebf-8643-4974-99d7-98aceb81f8ca`, puis un `POST /api/chat` same-origin a été émis. BlockRun était le seul fournisseur actif :
+
+```http
+HTTP/1.1 200 OK
+X-Chat-Provider: blockrun
+X-Chat-Model: nvidia/mistral-nemotron
+X-Chat-Tokens: 240
+```
+
+```json
+{"provider":"blockrun","choices":[{"message":{"role":"assistant","content":"La colonie connaît actuellement une phase de croissance stable et de prospérité."},"finish_reason":"stop"}]}
+```
+
+`wrangler tail` a journalisé la même requête (`CF-RAY: a66842c10acf566c-ZRH`) sur `scriptVersion: e33cdebf-8643-4974-99d7-98aceb81f8ca`, avec `response.status: 200` et aucune exception. `/api/ai-config` a continué de lister `pollinations`, `workers-ai` et `blockrun`.
+
+### 10.2 Restauration vérifiée
+
+Le secret a été supprimé ; la version active est `dc020bb5-54ae-41ff-9099-2380590e39f6` (même code, sans secret). Contrôles :
+
+- `wrangler secret list` → `[]` ;
+- `POST /api/chat` → `200`, `X-Chat-Provider: workers-ai`, modèle `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, contenu français non vide ; Pollinations répond `402` puis Workers AI prend le relais (visible dans `wrangler tail`) ;
+- `/api/ai-config` → `200`, trois fournisseurs ;
+- `/` → `200`, Origin étrangère → `403`, `GET /api/chat` → `405` ;
+- CI `main` verte (run `47971243193` sur `1c11297`), 295/295 tests.
+
+### 10.3 Drill et restauration
+
+```bash
+# Forcer BlockRun : Pollinations et Workers AI sont retirés de la chaîne.
+printf '%s' 'pollinations,workers-ai' | bunx wrangler secret put CHAT_DISABLED_PROVIDERS
+
+# Vérifier : attendre 200, X-Chat-Provider: blockrun et un contenu non vide.
+curl -sS -D - -X POST https://etherfall.bissestudio.ch/api/chat \
+  -H 'Origin: https://etherfall.bissestudio.ch' \
+  -H 'Content-Type: application/json' \
+  --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
+
+# Restaurer : supprimer le secret (confirmer avec « y »).
+printf 'y\n' | bunx wrangler secret delete CHAT_DISABLED_PROVIDERS
+
+# Vérifier le retour au défaut.
+bunx wrangler secret list
+curl -sS -D - -X POST https://etherfall.bissestudio.ch/api/chat \
+  -H 'Origin: https://etherfall.bissestudio.ch' \
+  -H 'Content-Type: application/json' \
+  --data '{"model":"openai-fast","messages":[{"role":"user","content":"Statut de la colonie ?"}],"max_tokens":80}'
+```
+
+`wrangler secret delete` n'accepte pas `--force` dans Wrangler 4.169.0 : la commande demande confirmation. Un `secret put`/`delete` crée une nouvelle version ; l'identifiant de version change, pas le code Worker. Le levier est inactif par défaut, les IDs inconnus sont ignorés, une liste qui désactive tout revient à la chaîne par défaut, et `/api/ai-config` reste inchangé.
