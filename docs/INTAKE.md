@@ -1,64 +1,59 @@
 # Etherfall — formulaire d'admission Bisse / Hermès
 
-## 1. Question bloquante (une seule)
+> **État au 2026-12-08 : répondu, déployé et vérifié.** Le jeu est en ligne sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version `14a47432-5f79-410b-a4b8-b10b978888ef`, commit `c5c0095`). Voir la PR #2.
+
+## 1. Question bloquante — résolue
 
 **Quel hostname exact et quelle zone Cloudflare doivent servir Etherfall ?**
-
-Réponse attendue, par exemple :
 
 ```text
 hostname : etherfall.bissestudio.ch
 zone     : bissestudio.ch
-compte   : <nom/ID du compte Cloudflare>
+compte   : Cloudflare Bisse
+worker   : etherfall
 ```
 
-Variantes acceptables :
+Le custom domain est actif : le Worker sert `/` et les APIs sur ce hostname, avec un certificat TLS managé. Aucun `workers.dev` provisoire n'est utilisé.
 
-- un autre sous-domaine de `bissestudio.ch` ;
-- un domaine Bisse différent, si sa zone est active dans le compte Cloudflare cible ;
-- un `workers.dev` **provisoire** pour tester, à condition de le signaler comme provisoire (cela ne répond pas à la demande de sous-domaine).
+## 2. Hypothèses de départ — validées
 
-Si la zone n'est pas dans le compte Cloudflare Bisse, l'indiquer : le déploiement `custom_domain` ne pourra pas être finalisé sans action DNS/zone.
-
-## 2. Hypothèses de départ (à corriger si faux)
-
-| Sujet | Hypothèse |
+| Sujet | Décision |
 |---|---|
 | Type d'intégration | Sous-domaine dédié, racine `/`, Worker dédié |
 | Nom du Worker | `etherfall` |
-| Dossier | `apps/etherfall` ou dépôt dédié |
-| Gestionnaire | **Bun** (`bun.lock` fourni) |
+| Dépôt | `Roger364/etherfall` (dépôt dédié, public) |
+| Gestionnaire | **Bun** (`bun.lock`) |
 | Build | `bun install --frozen-lockfile && bun run build` |
 | Assets | `dist/`, binding `ASSETS`, SPA fallback |
 | Custom domain | `custom_domain: true` dans `wrangler.jsonc` |
-| Secret | `POLLINATIONS_TOKEN` optionnel ; Workers AI (binding `AI`) et BlockRun sans clé ; pas de clé TTS |
+| Secret | `POLLINATIONS_TOKEN` optionnel ; Workers AI (`AI`) et BlockRun sans clé ; pas de clé TTS |
 | Sauvegardes | Nouvelle origine ; pas de migration des parties Freebuff |
-| CSP | À confirmer ; autoriser Google Fonts et, si Kokoro direct reste actif, `mowdep-kokoro-french.hf.space` |
-| Chat LLM | Optionnel ; chaîne Pollinations → Workers AI → BlockRun, réponse locale si les trois échouent |
+| CSP | Définie dans `index.html` : `default-src 'self'`, polices auto-hébergées, Kokoro direct autorisé |
+| Chat LLM | Activé ; Pollinations → Workers AI → BlockRun ; réponse locale si les trois échouent |
 
-## 3. Contexte utile (non bloquant)
+## 3. Contexte utile — réponses
 
-- Le dépôt/CI cible et le chemin exact :
-- Le compte Cloudflare et le token CI (nom du secret, pas la valeur) :
-- Un Worker ou un enregistrement DNS existe déjà sur ce hostname ? :
-- La politique CSP actuelle de Bisse :
-- Le chat LLM doit-il être activé en production ? :
-- Faut-il reprendre les sauvegardes de l'ancienne origine Freebuff ? :
-- Contraintes de marque/copie (titre, meta, portrait ARIA) :
+- **Dépôt / CI** : `Roger364/etherfall`, GitHub Actions (`.github/workflows/ci.yml`), Bun.
+- **Compte Cloudflare** : compte Bisse, zone `bissestudio.ch` ; le token CI reste dans les secrets GitHub, jamais dans le dépôt.
+- **Worker / DNS existant** : Worker `etherfall` et custom domain `etherfall.bissestudio.ch` ; aucun autre service sur ce hostname.
+- **CSP** : portée par la balise `meta` de `index.html` (pas d'en-tête global) ; elle autorise `'self'` et les quatre Spaces Kokoro.
+- **Chat LLM en production** : oui, activé.
+- **Sauvegardes Freebuff** : non migrées ; `localStorage` par origine.
+- **Marque / copie** : titre, meta et portrait ARIA du build courant.
 
-## 4. Réponse à renvoyer
+## 4. Réponse à renvoyer — remplie
 
 ```text
-hostname :
-zone :
-compte Cloudflare :
-dépôt/chemin :
-gestionnaire (Bun/npm) :
-Worker name :
-CSP : inchangée / à adapter / inconnue
-POLLINATIONS_TOKEN : oui / non
-migration des sauvegardes : oui / non
-remarques :
+hostname : etherfall.bissestudio.ch
+zone : bissestudio.ch
+compte Cloudflare : Bisse
+dépôt/chemin : Roger364/etherfall
+gestionnaire (Bun/npm) : Bun
+Worker name : etherfall
+CSP : définie dans index.html
+POLLINATIONS_TOKEN : non (optionnel)
+migration des sauvegardes : non
+remarques : déployé le 2026-12-08, version 14a47432-5f79-410b-a4b8-b10b978888ef, commit c5c0095
 ```
 
-Dès que la question 1 est répondue, Hermès peut suivre `CLOUDFLARE.md` sans autre décision de produit.
+La procédure de redéploiement, de vérification et de rollback est dans `CLOUDFLARE.md`.

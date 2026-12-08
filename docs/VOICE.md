@@ -98,9 +98,9 @@ La normalisation est **française uniquement** pour les remplacements de mots ; 
 
 ## 7. Preuves du paquet
 
-Toutes les preuves ci-dessous ont été faites sur l'ancienne origine Freebuff, avec le build `index-CmV90r1Z.js` (SHA-256 `61bf5dca…e7bf`). Elles devront être rejouées sur le sous-domaine Bisse.
+Toutes les preuves ci-dessous ont été faites sur l'ancienne origine Freebuff, avec le build `index-CmV90r1Z.js` (SHA-256 `61bf5dca…e7bf`). Le site est désormais en ligne sur `https://etherfall.bissestudio.ch`, mais ces preuves n'ont pas encore été rejouées sur ce hostname.
 
-Le build courant du dépôt est désormais `index-wX9BIERl.js` (SHA-256 `b8158971…c1c280`, avec `react-BdZgHC1P.js`) : ces preuves restent historiques et ne valident pas la version livrée.
+Le build courant du dépôt est `index-wX9BIERl.js` (SHA-256 `b8158971…c1c280`, avec `react-BdZgHC1P.js`) : ces preuves restent historiques et ne valident pas encore la version livrée sur le sous-domaine Bisse.
 
 ### 7.1 Voix automatisée — `bun run prove:voice`
 
@@ -147,8 +147,8 @@ Les deux écarts canoniques de la sonde lexicale sont **conservés et visibles**
 ## 9. Ce qu'il faut vérifier après déploiement
 
 ```bash
-VOICE_PROOF_BASE=https://<sous-domaine> bun run prove:voice
-VOICE_PROOF_BASE=https://<sous-domaine> bun run prove:browser
+VOICE_PROOF_BASE=https://etherfall.bissestudio.ch bun run prove:voice
+VOICE_PROOF_BASE=https://etherfall.bissestudio.ch bun run prove:browser
 ```
 
 Critères minimaux :
@@ -158,6 +158,8 @@ Critères minimaux :
 - première réponse sous quelques secondes (réseau Bisse) ;
 - mute sous 1 s, cache sans nouvelle requête ;
 - aucune erreur console, aucun fallback navigateur inattendu ;
+
+À ce jour (2026-12-08), ces deux commandes n'ont pas encore été exécutées contre le hostname Bisse.
 - réponse longue lue jusqu'au bout, sans troncature.
 
 Si Edge est bloqué depuis la zone/le réseau Bisse, le Worker doit basculer sur Google ; le vérifier dans `wrangler tail` et dans les en-têtes. Si les deux sont bloqués, `speechSynthesis` reste disponible mais la qualité n'est plus celle de Denise.
