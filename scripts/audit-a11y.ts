@@ -4,7 +4,9 @@ import { writeFileSync } from 'node:fs';
 
 async function main() {
   const browser = await chromium.launch();
-  const context = await browser.newContext();
+  // The intro uses a 0.9-1.6 s `rise` fade; sampling mid-animation reports
+  // false color-contrast failures. `reducedMotion` collapses animations in CSS.
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://localhost:4173', { waitUntil: 'networkidle' });
 
@@ -43,6 +45,13 @@ async function main() {
 
   for (const v of results.violations) {
     console.log(`  [${v.impact}] ${v.id}: ${v.description} (${v.nodes.length} nodes)`);
+    for (const node of v.nodes.slice(0, 3)) {
+      const data = node.any?.[0]?.data;
+      const colors = data
+        ? ` fg=${String(data.fgColor)} bg=${String(data.bgColor)} ratio=${String(data.contrastRatio)} expected=${String(data.expectedContrastRatio)}`
+        : '';
+      console.log(`    target=${JSON.stringify(node.target)}${colors}`);
+    }
   }
 
   await browser.close();
