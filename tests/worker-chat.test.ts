@@ -132,6 +132,54 @@ describe('worker /api/chat provider chain', () => {
     expect(models).toEqual(['nvidia/mistral-nemotron', 'poolside/laguna-xs-2.1']);
   });
 
+  it('serves BlockRun when the deny-list disables the other providers', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(completion('Relais BlockRun opérationnel.')));
+    vi.stubGlobal('fetch', fetchMock);
+    const aiRun = vi.fn();
+
+    const res = await worker.fetch(chatRequest(), {
+      AI: { run: aiRun },
+      CHAT_DISABLED_PROVIDERS: 'pollinations,workers-ai',
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('X-Chat-Provider')).toBe('blockrun');
+    const data = await res.json();
+    expect(data.choices[0].message.content).toBe('Relais BlockRun opérationnel.');
+    expect(aiRun).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe('https://blockrun.ai/api/v1/chat/completions');
+  });
+
+  it('keeps the full provider list in /api/ai-config while the deny-list is set', async () => {
+    const res = await worker.fetch(new Request('http://etherfall.test/api/ai-config'), {
+      CHAT_DISABLED_PROVIDERS: 'pollinations,workers-ai',
+    });
+
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    expect(data.providers).toEqual(['pollinations', 'workers-ai', 'blockrun']);
+  });
+
+  it('ignores unknown deny-list ids and restores the default chain if all are disabled', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ error: 'FREE_LIMIT' }, 402));
+    vi.stubGlobal('fetch', fetchMock);
+    const aiRun = vi.fn().mockResolvedValue({ response: 'La colonie est stable.' });
+
+    const res = await worker.fetch(chatRequest(), {
+      AI: { run: aiRun },
+      CHAT_DISABLED_PROVIDERS: 'unknown,workers-ai,blockrun,pollinations',
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('X-Chat-Provider')).toBe('workers-ai');
+    expect(aiRun).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the same-origin guard in front of the chain', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
