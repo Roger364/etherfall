@@ -140,7 +140,11 @@ Puis, dans l’observabilité :
 
 Cette règle est volontairement décrite et non appliquée ici : elle dépend du compte Cloudflare et ne doit pas être modifiée depuis le dépôt sans accord de Ro.
 
+<a id="release-status"></a>
+
 ## 10. État en production (2026-12-08)
+
+Ancre stable pour les liens publics : `#release-status`.
 
 Le site `https://etherfall.bissestudio.ch` sert la chaîne sur le Worker `etherfall`. La version active est `dc020bb5-54ae-41ff-9099-2380590e39f6` ; elle contient le code Worker de `9df0448` (PR #5) et aucun secret de drill. Au moment de la preuve, `main` était `1c11297` (deux commits de tests au-dessus de `9df0448`).
 
