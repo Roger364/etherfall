@@ -164,9 +164,16 @@ describe('worker /api/chat provider chain', () => {
   });
 
   it('ignores unknown deny-list ids and restores the default chain if all are disabled', async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(jsonResponse({ error: 'FREE_LIMIT' }, 402));
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('pollinations')) {
+        return Promise.resolve(jsonResponse({ error: 'FREE_LIMIT' }, 402));
+      }
+      if (url.includes('blockrun.ai')) {
+        return Promise.resolve(jsonResponse(completion('Relais BlockRun opérationnel.')));
+      }
+      return Promise.resolve(jsonResponse({ error: 'unexpected provider' }, 500));
+    });
     vi.stubGlobal('fetch', fetchMock);
     const aiRun = vi.fn().mockResolvedValue({ response: 'La colonie est stable.' });
 
@@ -176,6 +183,17 @@ describe('worker /api/chat provider chain', () => {
     });
     expect(unknownOnly.status).toBe(200);
     expect(unknownOnly.headers.get('X-Chat-Provider')).toBe('workers-ai');
+
+    // A broken "unknown disables everything" implementation would fall back to
+    // the default chain and answer workers-ai here; the mixed case must reach
+    // BlockRun instead.
+    const mixed = await worker.fetch(chatRequest(), {
+      AI: { run: aiRun },
+      CHAT_DISABLED_PROVIDERS: 'unknown,workers-ai',
+    });
+    expect(mixed.status).toBe(200);
+    expect(mixed.headers.get('X-Chat-Provider')).toBe('blockrun');
+    expect(aiRun).toHaveBeenCalledTimes(1);
 
     const allDisabled = await worker.fetch(chatRequest(), {
       AI: { run: aiRun },
