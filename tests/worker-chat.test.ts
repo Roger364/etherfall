@@ -166,18 +166,24 @@ describe('worker /api/chat provider chain', () => {
   it('ignores unknown deny-list ids and restores the default chain if all are disabled', async () => {
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(jsonResponse({ error: 'FREE_LIMIT' }, 402));
+      .mockResolvedValue(jsonResponse({ error: 'FREE_LIMIT' }, 402));
     vi.stubGlobal('fetch', fetchMock);
     const aiRun = vi.fn().mockResolvedValue({ response: 'La colonie est stable.' });
 
-    const res = await worker.fetch(chatRequest(), {
+    const unknownOnly = await worker.fetch(chatRequest(), {
+      AI: { run: aiRun },
+      CHAT_DISABLED_PROVIDERS: 'unknown',
+    });
+    expect(unknownOnly.status).toBe(200);
+    expect(unknownOnly.headers.get('X-Chat-Provider')).toBe('workers-ai');
+
+    const allDisabled = await worker.fetch(chatRequest(), {
       AI: { run: aiRun },
       CHAT_DISABLED_PROVIDERS: 'unknown,workers-ai,blockrun,pollinations',
     });
-
-    expect(res.status).toBe(200);
-    expect(res.headers.get('X-Chat-Provider')).toBe('workers-ai');
-    expect(aiRun).toHaveBeenCalledTimes(1);
+    expect(allDisabled.status).toBe(200);
+    expect(allDisabled.headers.get('X-Chat-Provider')).toBe('workers-ai');
+    expect(aiRun).toHaveBeenCalledTimes(2);
   });
 
   it('keeps the same-origin guard in front of the chain', async () => {
