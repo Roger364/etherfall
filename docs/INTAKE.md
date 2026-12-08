@@ -1,6 +1,6 @@
 # Etherfall — formulaire d'admission Bisse / Hermès
 
-> **État au 2026-12-08 : répondu, déployé et vérifié.** Le jeu est en ligne sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version active `dc020bb5-54ae-41ff-9099-2380590e39f6`, code `9df0448`, 295 tests). BlockRun a été forcé depuis Cloudflare puis la production est revenue au défaut `workers-ai` ; preuve et commandes dans `AI-TEXT.md` §10. Voir les PR #2 et #5.
+> **État au 2026-12-08 : répondu, déployé et vérifié.** Le jeu est en ligne sur `https://etherfall.bissestudio.ch` (Worker `etherfall`, version active `dc020bb5-54ae-41ff-9099-2380590e39f6`, code `9df0448`, 295 tests). BlockRun a été forcé depuis Cloudflare puis la production est revenue au défaut `workers-ai` ; preuve et commandes dans `AI-TEXT.md` §10. Voir les PR #2, #5 et #8.
 
 ## 1. Question bloquante — résolue
 

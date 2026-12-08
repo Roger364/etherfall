@@ -146,7 +146,7 @@ Le site `https://etherfall.bissestudio.ch` sert la chaîne sur le Worker `etherf
 
 ### 10.1 Preuve du relais BlockRun depuis Cloudflare
 
-Le 2026-12-08, le secret `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai` a été posé sur la version `e33cdebf-8643-4974-99d7-98aceb81f8ca`, puis un `POST /api/chat` same-origin a été émis. BlockRun était le seul fournisseur actif :
+Le 2026-12-08, le secret `CHAT_DISABLED_PROVIDERS=pollinations,workers-ai` a créé la version `e33cdebf-8643-4974-99d7-98aceb81f8ca`, puis un `POST /api/chat` same-origin a été émis. BlockRun était le seul fournisseur actif :
 
 ```http
 HTTP/1.1 200 OK
