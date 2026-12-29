@@ -20,6 +20,10 @@ ARIA est la guide du jeu. Ses réponses passent par la route same-origin `/api/c
 
 La première réponse non vide gagne. Si les trois échouent, le jeu répond localement et retente plus tard. La chaîne est bornée à 19 s et couverte par `tests/worker-chat.test.ts` ; le détail est dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md). Le repli BlockRun a été forcé depuis l'egress Cloudflare le 2026-12-08 (`200`, `X-Chat-Provider: blockrun`), puis la production est revenue au défaut `workers-ai` ; les commandes de drill et de restauration sont dans [`docs/AI-TEXT.md`](docs/AI-TEXT.md) §10.
 
+### Avis de confidentialité (ARIA)
+
+Les réponses d’ARIA sont générées par des fournisseurs tiers (Pollinations, Cloudflare Workers AI ou BlockRun). N’inscrivez pas de données personnelles ou confidentielles dans le chat : le texte envoyé est transmis au fournisseur qui répond et à Cloudflare (hébergement du jeu et de la route `/api/chat`). Aucun compte n’est créé et Bisse Studio ne conserve pas l’historique des conversations. La politique du fournisseur qui répond s’applique ; voir https://bissestudio.ch/privacy/ pour la vue d’ensemble.
+
 ## Stack
 
 - Vite, TypeScript, React 18
